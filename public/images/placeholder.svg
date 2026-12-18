@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">DUOMI placeholder</title>
+  <defs>
+    <linearGradient id="ph-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3F0FC"/>
+      <stop offset="1" stop-color="#F2F8FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#ph-bg)"/>
+  <g transform="translate(320 240)">
+    <ellipse cx="0" cy="86" rx="120" ry="22" fill="#0B1F3A" opacity="0.1"/>
+    <rect x="-120" y="-80" width="240" height="170" rx="60" fill="#FFFFFF" stroke="#B9D7F8" stroke-width="3"/>
+    <ellipse cx="0" cy="-62" rx="96" ry="26" fill="#E7F1FB" stroke="#B9D7F8" stroke-width="3"/>
+    <circle cx="0" cy="-66" r="34" fill="#0B1F3A"/>
+    <circle cx="0" cy="-66" r="22" fill="#2E86F0"/>
+    <circle cx="0" cy="-66" r="8" fill="#FFFFFF"/>
+    <circle cx="4" cy="-70" r="3" fill="#FFB547"/>
+    <text x="0" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="6" fill="#0B1F3A" opacity="0.75">DUOMI</text>
+  </g>
+  <text x="320" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="15" fill="#67798F">Image currently unavailable</text>
+</svg>

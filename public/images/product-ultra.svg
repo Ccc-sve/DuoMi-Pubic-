@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="title desc">
+  <title id="title">DUOMI ULTRA robot vacuum illustration</title>
+  <desc id="desc">Original vector artwork of a flagship robot vacuum with an AI vision turret, orange accents, and its self-cleaning station that empties dust and washes the mop.</desc>
+  <defs>
+    <linearGradient id="ultraBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEAF7"/>
+    </linearGradient>
+    <radialGradient id="ultraFace" cx="34%" cy="22%" r="95%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E7F1FB"/>
+    </radialGradient>
+    <linearGradient id="ultraTurret" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E86F0"/>
+      <stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <linearGradient id="ultraStation" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16406F"/>
+      <stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <linearGradient id="ultraBag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FEF3DC"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- floor shadows -->
+  <ellipse cx="280" cy="452" rx="200" ry="38" fill="#0B1F3A" opacity="0.13"/>
+  <ellipse cx="512" cy="486" rx="112" ry="22" fill="#0B1F3A" opacity="0.13"/>
+
+  <!-- self-cleaning station -->
+  <g>
+    <!-- base tray -->
+    <rect x="430" y="404" width="204" height="62" rx="22" fill="#123252" stroke="#0B1F3A" stroke-width="2"/>
+    <rect x="448" y="418" width="168" height="26" rx="13" fill="#1F5E9E" opacity="0.8"/>
+    <!-- water droplet lights -->
+    <path d="M452 396c4 6 10 9 10 15a10 10 0 0 1-20 0c0-6 6-9 10-15z" fill="#5FA8F5"/>
+    <circle cx="466" cy="412" r="4" fill="#FFB547"/>
+    <!-- tower -->
+    <rect x="452" y="130" width="160" height="282" rx="30" fill="url(#ultraStation)" stroke="#0B1F3A" stroke-width="2"/>
+    <rect x="452" y="130" width="160" height="60" rx="30" fill="#1B548F"/>
+    <!-- dust bag window -->
+    <rect x="474" y="208" width="116" height="132" rx="18" fill="#0A1A30" stroke="#2E86F0" stroke-width="2" opacity="0.9"/>
+    <rect x="488" y="222" width="88" height="104" rx="14" fill="url(#ultraBag)"/>
+    <g fill="#8a5a00" opacity="0.55">
+      <circle cx="514" cy="246" r="3"/>
+      <circle cx="538" cy="258" r="3"/>
+      <circle cx="522" cy="278" r="3"/>
+      <circle cx="548" cy="292" r="3"/>
+      <circle cx="506" cy="302" r="3"/>
+    </g>
+    <!-- mop wash icon -->
+    <rect x="474" y="356" width="116" height="34" rx="10" fill="#0A1A30" opacity="0.9"/>
+    <path d="M486 373h92" stroke="#5FA8F5" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 8"/>
+    <!-- orange accent line -->
+    <rect x="452" y="192" width="160" height="6" fill="#F59E0B"/>
+  </g>
+
+  <!-- AI vision beams -->
+  <g fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <circle cx="272" cy="252" r="96" stroke-dasharray="34 160"/>
+    <circle cx="272" cy="252" r="134" stroke-dasharray="48 210" opacity="0.5"/>
+  </g>
+
+  <!-- robot body -->
+  <g>
+    <rect x="60" y="246" width="424" height="206" rx="88" fill="url(#ultraBody)" stroke="#C4D9EE" stroke-width="2"/>
+    <ellipse cx="272" cy="278" rx="172" ry="44" fill="url(#ultraFace)" stroke="#C4D9EE" stroke-width="2"/>
+    <ellipse cx="272" cy="278" rx="148" ry="34" fill="none" stroke="#F59E0B" stroke-width="5" opacity="0.9"/>
+    <!-- AI + LiDAR turret -->
+    <circle cx="272" cy="262" r="62" fill="#0B1F3A"/>
+    <circle cx="272" cy="262" r="48" fill="url(#ultraTurret)"/>
+    <circle cx="272" cy="262" r="29" fill="#B9D7F8" opacity="0.9"/>
+    <circle cx="272" cy="262" r="13" fill="#FFFFFF"/>
+    <circle cx="276" cy="258" r="4.5" fill="#F59E0B"/>
+    <!-- edge sensors -->
+    <circle cx="118" cy="278" r="7" fill="#9DB8D4"/>
+    <circle cx="426" cy="278" r="7" fill="#9DB8D4"/>
+    <!-- brand -->
+    <text x="272" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="27" letter-spacing="6" fill="#0B1F3A" opacity="0.8">DUOMI</text>
+    <text x="272" y="409" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="11" letter-spacing="4" fill="#C77700">ULTRA · AI + LiDAR</text>
+    <!-- mop pad hint -->
+    <rect x="130" y="446" width="284" height="8" rx="4" fill="#5FA8F5" opacity="0.5"/>
+    <!-- bumper -->
+    <rect x="108" y="424" width="328" height="20" rx="10" fill="#0B1F3A" opacity="0.07"/>
+    <!-- wheels -->
+    <circle cx="156" cy="416" r="30" fill="#123252"/>
+    <circle cx="156" cy="416" r="15" fill="#1F5E9E"/>
+    <circle cx="388" cy="416" r="30" fill="#123252"/>
+    <circle cx="388" cy="416" r="15" fill="#1F5E9E"/>
+    <!-- soft highlight -->
+    <path d="M118 260 q154 -34 308 0" stroke="#FFFFFF" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Smart Navigation illustration</title>
+  <desc id="desc">A floor plan with a cleaning path that zigzags through the rooms, ending at the robot on its dock.</desc>
+  <defs>
+    <linearGradient id="navBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2F8FE"/>
+      <stop offset="1" stop-color="#E3F0FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- room -->
+  <rect x="40" y="40" width="560" height="400" rx="26" fill="url(#navBg)" stroke="#B9D7F8" stroke-width="3"/>
+  <!-- walls / furniture -->
+  <rect x="66" y="66" width="120" height="180" rx="14" fill="#FFFFFF" stroke="#B9D7F8" stroke-width="2"/>
+  <rect x="250" y="66" width="120" height="90" rx="14" fill="#FFFFFF" stroke="#B9D7F8" stroke-width="2"/>
+  <rect x="440" y="66" width="134" height="120" rx="14" fill="#FFFFFF" stroke="#B9D7F8" stroke-width="2"/>
+  <rect x="250" y="240" width="120" height="80" rx="14" fill="#FFFFFF" stroke="#B9D7F8" stroke-width="2"/>
+  <rect x="440" y="300" width="134" height="114" rx="14" fill="#FFFFFF" stroke="#B9D7F8" stroke-width="2"/>
+  <text x="126" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#8CA0B5" font-weight="600">Sofa</text>
+  <text x="310" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#8CA0B5" font-weight="600">Bed</text>
+  <text x="507" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#8CA0B5" font-weight="600">Desk</text>
+  <text x="310" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#8CA0B5" font-weight="600">Cabinet</text>
+  <text x="507" y="360" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#8CA0B5" font-weight="600">Table</text>
+
+  <!-- dock -->
+  <rect x="88" y="360" width="76" height="30" rx="12" fill="#0B1F3A"/>
+  <circle cx="104" cy="375" r="4" fill="#F59E0B"/>
+  <circle cx="148" cy="375" r="4" fill="#F59E0B"/>
+
+  <!-- robot on dock -->
+  <g>
+    <circle cx="126" cy="350" r="26" fill="#0B1F3A"/>
+    <circle cx="126" cy="350" r="19" fill="#2E86F0"/>
+    <circle cx="126" cy="350" r="7" fill="#FFFFFF"/>
+    <circle cx="129" cy="347" r="2.5" fill="#FFB547"/>
+  </g>
+
+  <!-- cleaning path -->
+  <g fill="none" stroke="#2E86F0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 14">
+    <path d="M126 310 C 200 300, 240 260, 210 180 C 195 140, 220 110, 260 130 C 320 160, 330 220, 300 250 C 270 280, 290 340, 330 330 C 400 310, 420 260, 400 150 C 390 90, 430 60, 480 100 C 530 140, 520 210, 470 240 C 430 264, 440 340, 500 370 C 530 385, 540 430, 470 430 C 400 430, 380 380, 350 390" stroke="#5FA8F5" stroke-width="4"/>
+  </g>
+  <!-- waypoint dots -->
+  <g fill="#F59E0B">
+    <circle cx="260" cy="130" r="6"/>
+    <circle cx="480" cy="100" r="6"/>
+    <circle cx="500" cy="370" r="6"/>
+  </g>
+  <!-- start marker -->
+  <circle cx="126" cy="310" r="9" fill="#F59E0B"/>
+  <path d="M126 306v8M122 310h8" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
