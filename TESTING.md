@@ -72,6 +72,14 @@ The audit found and fixed three real issues during development: the desktop
 navbar overflowed at 1280 px (links tightened), and several inline text links
 were below the 24 px touch target (padding added).
 
+**Safari / WebKit pass.** `npm run screenshots:webkit` runs the same audit in
+Playwright's WebKit engine (the Safari rendering engine). It caught a real
+layout bug: product images were sized with `height: 100%` inside a CSS grid
+box, which browsers ignore for auto-sized rows — the tall ULTRA product image
+overflowed its card and overlapped the text (reported by a user on Safari).
+All media boxes now use absolutely-positioned images inside fixed-height
+frames; measured image overflow is 0 px in both Chromium and WebKit.
+
 The GitHub Actions deployment was also run on the real repository and the
 published Pages URL was verified (HTTP 200 for the page and its assets).
 

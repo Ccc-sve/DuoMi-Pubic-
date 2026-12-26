@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "screenshots": "node scripts/visual-check.mjs",
+    "screenshots:webkit": "node scripts/visual-check.mjs --webkit",
     "audit:contrast": "node scripts/contrast-audit.mjs",
     "audit:axe": "node scripts/axe-audit.mjs"
   },
