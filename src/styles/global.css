@@ -681,8 +681,20 @@ button {
 
 .hero--cover {
   position: relative;
+  /* The hero shows the cover photo in its own warm colours: no full-screen
+     navy wash. A soft left-to-right scrim keeps the headline readable while
+     the image itself stays visible (dark solid underneath as a fallback). */
+  background-color: #0a1220;
+  background-image: linear-gradient(
+      90deg,
+      rgba(8, 12, 18, 0.74) 0%,
+      rgba(8, 12, 18, 0.36) 40%,
+      rgba(8, 12, 18, 0) 70%
+    ),
+    var(--hero-image);
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   padding: 120px 0 96px;
   color: #fff;
 }
@@ -734,6 +746,15 @@ button {
 @media (max-width: 900px) {
   .hero--cover {
     padding: 72px 0 64px;
+    /* On narrow screens the text spans the whole image, so use a vertical
+       scrim instead of the left-side gradient. */
+    background-image: linear-gradient(
+        180deg,
+        rgba(8, 12, 18, 0.72) 0%,
+        rgba(8, 12, 18, 0.52) 55%,
+        rgba(8, 12, 18, 0.7) 100%
+      ),
+      var(--hero-image);
   }
 }
 

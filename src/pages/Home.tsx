@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import type { CSSProperties } from 'react';
 import { PRODUCTS } from '../data/products';
 import { REVIEWS } from '../data/reviews';
 import { ProductCard } from '../components/ProductCard';
@@ -18,6 +19,9 @@ const NO_HOMEWORK = [
 
 export function Home() {
   const { t } = useI18n();
+  // Absolute URL for the CSS variable: relative URL() inside an external
+  // stylesheet resolves against the CSS file, not the page.
+  const heroImageUrl = new URL(HERO_IMAGE, document.baseURI).href;
 
   return (
     <>
@@ -25,9 +29,7 @@ export function Home() {
       <section
         className="hero hero--cover"
         aria-labelledby="hero-title"
-        style={{
-          backgroundImage: `linear-gradient(rgba(7, 21, 38, 0.8), rgba(7, 21, 38, 0.8)), url(${HERO_IMAGE})`,
-        }}
+        style={{ '--hero-image': `url("${heroImageUrl}")` } as CSSProperties}
       >
         <div className="container">
           <div className="hero__box">
