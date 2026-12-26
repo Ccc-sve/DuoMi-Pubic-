@@ -969,8 +969,10 @@ button {
   position: relative;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  width: min(920px, 100%);
-  max-height: min(88vh, 720px);
+  grid-template-rows: minmax(0, 1fr);
+  width: 920px;
+  max-width: calc(100vw - 40px);
+  height: min(88vh, 720px);
   background: var(--surface);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -1010,7 +1012,7 @@ button {
   position: relative;
   border-bottom: 0;
   border-right: 1px solid var(--line);
-  min-height: 280px;
+  min-height: 0;
 }
 
 .modal__media img {
@@ -1024,6 +1026,7 @@ button {
 .modal__body {
   padding: 30px 32px;
   overflow-y: auto;
+  min-height: 0;
 }
 
 .modal__price-row {
@@ -1130,6 +1133,8 @@ button {
 @media (max-width: 760px) {
   .modal {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
     max-height: 92vh;
     overflow-y: auto;
   }
@@ -1145,6 +1150,10 @@ button {
     inset: 16px;
     width: calc(100% - 32px);
     height: calc(100% - 32px);
+  }
+
+  .modal__body {
+    overflow-y: visible;
   }
 }
 
