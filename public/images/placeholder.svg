@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
-  <title id="title">DUOMI placeholder</title>
+  <title id="title">Duomi placeholder</title>
   <defs>
     <linearGradient id="ph-bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#E3F0FC"/>
@@ -15,7 +15,7 @@
     <circle cx="0" cy="-66" r="22" fill="#2E86F0"/>
     <circle cx="0" cy="-66" r="8" fill="#FFFFFF"/>
     <circle cx="4" cy="-70" r="3" fill="#FFB547"/>
-    <text x="0" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="6" fill="#0B1F3A" opacity="0.75">DUOMI</text>
+    <text x="0" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="6" fill="#0B1F3A" opacity="0.75">Duomi</text>
   </g>
   <text x="320" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="15" fill="#67798F">Image currently unavailable</text>
 </svg>

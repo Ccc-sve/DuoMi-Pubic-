@@ -125,8 +125,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           </div>
 
           <p className="modal__note">
-            Simulated store for the LEM313 coursework project — adding to cart is a demonstration
-            only; no real purchase takes place.
+            Delivery costs RM12 — free when you spend RM200 or more.
           </p>
         </div>
       </div>
