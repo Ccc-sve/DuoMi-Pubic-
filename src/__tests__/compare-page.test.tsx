@@ -13,17 +13,17 @@ function answer(question: string, option: string) {
   fireEvent.click(radio);
 }
 
-describe('Compare Models page', () => {
+describe('Compare models page', () => {
   it('starts with an idle state and a disabled button', () => {
     renderApp(<CompareModels />, '/compare');
     expect(screen.getByText('Your recommendation will appear here')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Get My Recommendation' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Get my recommendation' })).toBeDisabled();
     expect(screen.getByText('0 of 5 questions answered')).toBeInTheDocument();
   });
 
   it('enables the button only after all five questions are answered', () => {
     renderApp(<CompareModels />, '/compare');
-    const button = screen.getByRole('button', { name: 'Get My Recommendation' });
+    const button = screen.getByRole('button', { name: 'Get my recommendation' });
     answer('What is your budget?', 'Below RM500');
     expect(button).toBeDisabled();
     answer('How often will you use it?', 'Every day');
@@ -44,18 +44,16 @@ describe('Compare Models page', () => {
     answer('What is your main need?', 'Basic cleaning');
     answer('Do you want self-cleaning features?', 'Yes');
 
-    await user.click(screen.getByRole('button', { name: 'Get My Recommendation' }));
+    await user.click(screen.getByRole('button', { name: 'Get my recommendation' }));
 
-    expect(screen.getByText('Your Smart Recommendation')).toBeInTheDocument();
-    expect(screen.getAllByText('DUOMI ULTRA').length).toBeGreaterThan(0);
+    expect(screen.getByText('Your recommendation')).toBeInTheDocument();
+    expect(screen.getAllByText('Duomi ULTRA').length).toBeGreaterThan(0);
     expect(screen.getByText('Above your budget — see the note below.')).toBeInTheDocument();
     expect(screen.getByText('More affordable alternative')).toBeInTheDocument();
-    expect(screen.getByText(/DUOMI PRO · RM999/)).toBeInTheDocument();
+    expect(screen.getByText(/Duomi PRO · RM999/)).toBeInTheDocument();
     expect(screen.getAllByText(/exceeds your budget/).length).toBeGreaterThan(0);
     // The comparison table highlights the ULTRA column.
     expect(screen.getAllByText('Best Match for You').length).toBeGreaterThanOrEqual(2);
-    // Transparent labelling: rule-based, not AI.
-    expect(screen.getByText('Rule-based matcher — not AI')).toBeInTheDocument();
   });
 
   it('recommends the LITE for basic low-budget needs without a warning', async () => {
@@ -68,10 +66,10 @@ describe('Compare Models page', () => {
     answer('What is your main need?', 'Basic cleaning');
     answer('Do you want self-cleaning features?', 'No');
 
-    await user.click(screen.getByRole('button', { name: 'Get My Recommendation' }));
+    await user.click(screen.getByRole('button', { name: 'Get my recommendation' }));
 
-    expect(screen.getByText('Your Smart Recommendation')).toBeInTheDocument();
-    expect(screen.getAllByText('DUOMI LITE').length).toBeGreaterThan(0);
+    expect(screen.getByText('Your recommendation')).toBeInTheDocument();
+    expect(screen.getAllByText('Duomi LITE').length).toBeGreaterThan(0);
     expect(screen.queryByText('Above your budget — see the note below.')).not.toBeInTheDocument();
   });
 
@@ -84,12 +82,12 @@ describe('Compare Models page', () => {
     answer('How large is your cleaning area?', 'Medium');
     answer('What is your main need?', 'Smarter navigation');
     answer('Do you want self-cleaning features?', 'No');
-    await user.click(screen.getByRole('button', { name: 'Get My Recommendation' }));
-    expect(screen.getByText('Your Smart Recommendation')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Get my recommendation' }));
+    expect(screen.getByText('Your recommendation')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Start over/ }));
     expect(screen.getByText('Your recommendation will appear here')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Get My Recommendation' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Get my recommendation' })).toBeDisabled();
     expect(screen.getByText('0 of 5 questions answered')).toBeInTheDocument();
   });
 
@@ -102,7 +100,7 @@ describe('Compare Models page', () => {
     answer('How large is your cleaning area?', 'Large');
     answer('What is your main need?', 'Full automatic cleaning');
     answer('Do you want self-cleaning features?', 'Yes');
-    await user.click(screen.getByRole('button', { name: 'Get My Recommendation' }));
+    await user.click(screen.getByRole('button', { name: 'Get my recommendation' }));
 
     const summary = screen.getByText('How your answers matched');
     expect(summary).toBeInTheDocument();

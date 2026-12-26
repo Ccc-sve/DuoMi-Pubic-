@@ -5,6 +5,8 @@ import { filterProducts } from '../utils/filterProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Icon } from '../components/Icons';
 
+const BANNER_IMAGE = './images/products-banner.jpg';
+
 export function Products() {
   const [search, setSearch] = useState('');
   const [price, setPrice] = useState('all');
@@ -52,13 +54,18 @@ export function Products() {
 
   return (
     <>
-      <header className="page-head">
+      <header
+        className="page-head page-head--image"
+        style={{
+          backgroundImage: `linear-gradient(rgba(7, 21, 38, 0.78), rgba(7, 21, 38, 0.78)), url(${BANNER_IMAGE})`,
+        }}
+      >
         <div className="container">
-          <p className="kicker kicker--light">Our Products</p>
-          <h1>Three DUOMIs, zero confusion</h1>
+          <p className="kicker kicker--light">Our products</p>
+          <h1>Three robot vacuums, from RM499</h1>
           <p className="page-head__lede">
-            Search, filter by price or feature, and read every spec before you decide. Prices are
-            fixed, features are real (in our fictional universe), and there is no fine print.
+            Search, filter by price or feature, and read every spec before you decide. Simple to
+            advanced — pick the model that fits your home.
           </p>
         </div>
       </header>
@@ -94,7 +101,7 @@ export function Products() {
             </div>
 
             <fieldset className="filter-group">
-              <legend className="filter-label">Price</legend>
+              <legend className="filter-label">Budget</legend>
               <div className="filter-options">
                 {PRICE_FILTERS.map((option) => (
                   <label key={option.id} className="filter-option">
@@ -112,7 +119,7 @@ export function Products() {
             </fieldset>
 
             <fieldset className="filter-group">
-              <legend className="filter-label">Features</legend>
+              <legend className="filter-label">Must-have</legend>
               <div className="filter-options">
                 {FEATURE_FILTERS.map((option) => (
                   <label key={option.id} className="filter-option">
@@ -151,14 +158,18 @@ export function Products() {
                   <Icon name="search" size={34} />
                 </span>
                 <h2>No models match those filters</h2>
-                <p>
-                  Try a different keyword, relax the price range, or untick a feature or two.
-                </p>
+                <p>Try a different keyword, relax the price range, or untick a feature or two.</p>
                 <button type="button" className="btn btn-primary" onClick={clearAll}>
                   <Icon name="refresh" size={16} /> Reset all filters
                 </button>
               </div>
             )}
+
+            <p className="products__delivery">
+              <Icon name="info" size={15} />
+              Prices are in Malaysian ringgit. Delivery costs RM12 — it is free when you spend
+              RM200 or more.
+            </p>
           </div>
         </div>
       </section>

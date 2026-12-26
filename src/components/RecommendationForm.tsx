@@ -36,10 +36,7 @@ export function RecommendationForm({ onResult }: RecommendationFormProps) {
     <form className="matcher" onSubmit={handleSubmit} aria-label="Smart Model Matching questionnaire">
       <div className="matcher__head">
         <h3>Smart Model Matching</h3>
-        <p>
-          Five quick questions. Our transparent, rule-based matcher compares your answers against
-          every DUOMI model — no AI, no guessing games.
-        </p>
+        <p>Answer a few questions and we will recommend the best robot vacuum for you.</p>
         <p className="matcher__progress" aria-live="polite">
           <span className="matcher__progress-bar" style={{ width: `${(answeredCount / QUESTIONS.length) * 100}%` }} />
           <span className="matcher__progress-text">
@@ -85,7 +82,7 @@ export function RecommendationForm({ onResult }: RecommendationFormProps) {
 
       <div className="matcher__submit">
         <button type="submit" className="btn btn-accent btn-lg" disabled={!complete}>
-          Get My Recommendation
+          Get my recommendation
         </button>
         {!complete && (
           <p className="matcher__hint-text">

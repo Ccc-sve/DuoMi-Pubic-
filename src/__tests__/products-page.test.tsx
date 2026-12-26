@@ -4,12 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { Products } from '../pages/Products';
 import { renderApp } from '../test/utils';
 
-describe('Our Products page', () => {
+describe('Our products page', () => {
   it('lists all three models by default', () => {
     renderApp(<Products />, '/products');
-    expect(screen.getByText('DUOMI LITE')).toBeInTheDocument();
-    expect(screen.getByText('DUOMI PRO')).toBeInTheDocument();
-    expect(screen.getByText('DUOMI ULTRA')).toBeInTheDocument();
+    expect(screen.getByText('Duomi LITE')).toBeInTheDocument();
+    expect(screen.getByText('Duomi PRO')).toBeInTheDocument();
+    expect(screen.getByText('Duomi ULTRA')).toBeInTheDocument();
     expect(screen.getByText(/Showing/)).toHaveTextContent('3');
   });
 
@@ -18,9 +18,9 @@ describe('Our Products page', () => {
     renderApp(<Products />, '/products');
 
     await user.type(screen.getByRole('searchbox'), 'lidar');
-    expect(screen.getByText('DUOMI PRO')).toBeInTheDocument();
-    expect(screen.getByText('DUOMI ULTRA')).toBeInTheDocument();
-    expect(screen.queryByText('DUOMI LITE')).not.toBeInTheDocument();
+    expect(screen.getByText('Duomi PRO')).toBeInTheDocument();
+    expect(screen.getByText('Duomi ULTRA')).toBeInTheDocument();
+    expect(screen.queryByText('Duomi LITE')).not.toBeInTheDocument();
     expect(screen.getByText(/Showing/)).toHaveTextContent('2');
   });
 
@@ -28,20 +28,20 @@ describe('Our Products page', () => {
     const user = userEvent.setup();
     renderApp(<Products />, '/products');
 
-    await user.click(screen.getByRole('radio', { name: 'Below RM600' }));
-    expect(screen.getByText('DUOMI LITE')).toBeInTheDocument();
-    expect(screen.queryByText('DUOMI PRO')).not.toBeInTheDocument();
-    expect(screen.queryByText('DUOMI ULTRA')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Below RM500' }));
+    expect(screen.getByText('Duomi LITE')).toBeInTheDocument();
+    expect(screen.queryByText('Duomi PRO')).not.toBeInTheDocument();
+    expect(screen.queryByText('Duomi ULTRA')).not.toBeInTheDocument();
   });
 
   it('filters by features', async () => {
     const user = userEvent.setup();
     renderApp(<Products />, '/products');
 
-    await user.click(screen.getByRole('checkbox', { name: 'Automatic mop cleaning' }));
-    expect(screen.getByText('DUOMI ULTRA')).toBeInTheDocument();
-    expect(screen.queryByText('DUOMI PRO')).not.toBeInTheDocument();
-    expect(screen.queryByText('DUOMI LITE')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: 'Washes its own mop' }));
+    expect(screen.getByText('Duomi ULTRA')).toBeInTheDocument();
+    expect(screen.queryByText('Duomi PRO')).not.toBeInTheDocument();
+    expect(screen.queryByText('Duomi LITE')).not.toBeInTheDocument();
   });
 
   it('shows an empty state with a working reset button', async () => {
@@ -52,8 +52,8 @@ describe('Our Products page', () => {
     expect(screen.getByText('No models match those filters')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Reset all filters/ }));
-    expect(screen.getByText('DUOMI LITE')).toBeInTheDocument();
-    expect(screen.getByText('DUOMI PRO')).toBeInTheDocument();
-    expect(screen.getByText('DUOMI ULTRA')).toBeInTheDocument();
+    expect(screen.getByText('Duomi LITE')).toBeInTheDocument();
+    expect(screen.getByText('Duomi PRO')).toBeInTheDocument();
+    expect(screen.getByText('Duomi ULTRA')).toBeInTheDocument();
   });
 });

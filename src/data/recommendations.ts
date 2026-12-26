@@ -209,19 +209,19 @@ type Lines = Record<ProductId, string>;
 
 const BUDGET_LINES: Record<string, Lines> = {
   below500: {
-    lite: 'Your budget is below RM500 and the DUOMI LITE costs RM499 — it fits without stretching.',
-    pro: 'The DUOMI PRO at RM999 goes above your budget of below RM500 — worth it if smarter navigation matters more than the price cap.',
-    ultra: 'You asked for features only the DUOMI ULTRA offers, but at RM1,999 it is far above your budget of below RM500.',
+    lite: 'Your budget is below RM500 and the Duomi LITE costs RM499 — it fits without stretching.',
+    pro: 'The Duomi PRO at RM999 goes above your budget of below RM500 — worth it if smarter navigation matters more than the price cap.',
+    ultra: 'You asked for features only the Duomi ULTRA offers, but at RM1,999 it is far above your budget of below RM500.',
   },
   mid: {
-    lite: 'At RM499, the DUOMI LITE sits comfortably inside your RM500 – RM1,000 budget, leaving you room to spare.',
-    pro: 'The DUOMI PRO costs RM999 — right inside your RM500 – RM1,000 budget.',
-    ultra: 'You asked for features only the DUOMI ULTRA offers, but at RM1,999 it is above your RM500 – RM1,000 budget.',
+    lite: 'At RM499, the Duomi LITE sits comfortably inside your RM500 – RM1,000 budget, leaving you room to spare.',
+    pro: 'The Duomi PRO costs RM999 — right inside your RM500 – RM1,000 budget.',
+    ultra: 'You asked for features only the Duomi ULTRA offers, but at RM1,999 it is above your RM500 – RM1,000 budget.',
   },
   above1000: {
-    lite: 'At RM499, the DUOMI LITE is a smart, economical pick that stays far below your budget.',
-    pro: 'At RM999, the DUOMI PRO is comfortably within your budget.',
-    ultra: 'At RM1,999, the DUOMI ULTRA fits within your budget of above RM1,000.',
+    lite: 'At RM499, the Duomi LITE is a smart, economical pick that stays far below your budget.',
+    pro: 'At RM999, the Duomi PRO is comfortably within your budget.',
+    ultra: 'At RM1,999, the Duomi ULTRA fits within your budget of above RM1,000.',
   },
 };
 

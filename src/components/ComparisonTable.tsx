@@ -7,7 +7,7 @@ interface ComparisonTableProps {
 }
 
 /**
- * Side-by-side comparison of the three DUOMI models.
+ * Side-by-side comparison of the three Duomi models.
  * Rows mirror the product data exactly — no extra specifications are invented.
  * On small screens the table scrolls horizontally with a sticky first column.
  */
@@ -17,7 +17,7 @@ export function ComparisonTable({ highlightedId }: ComparisonTableProps) {
       <div className="cmp__scroll" role="region" aria-label="Product comparison table" tabIndex={0}>
         <table className="cmp__table">
           <caption className="visually-hidden">
-            Side-by-side comparison of the DUOMI LITE, PRO and ULTRA models
+            Side-by-side comparison of the Duomi LITE, PRO and ULTRA models
           </caption>
           <thead>
             <tr>

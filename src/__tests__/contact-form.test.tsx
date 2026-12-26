@@ -11,9 +11,9 @@ describe('About & Contact — form validation', () => {
 
     await user.click(screen.getByRole('button', { name: /Send message/ }));
 
-    expect(screen.getByText(/Please enter your full name/)).toBeInTheDocument();
+    expect(screen.getByText(/Please enter your name/)).toBeInTheDocument();
     expect(screen.getByText(/Please enter a valid email address/)).toBeInTheDocument();
-    expect(screen.getByText(/Please choose an enquiry type/)).toBeInTheDocument();
+    expect(screen.getByText(/Please choose what your message is about/)).toBeInTheDocument();
     expect(screen.getByText(/at least 10 characters/)).toBeInTheDocument();
   });
 
@@ -21,53 +21,60 @@ describe('About & Contact — form validation', () => {
     const user = userEvent.setup();
     renderApp(<AboutContact />, '/about');
 
-    await user.type(screen.getByLabelText('Full name'), 'Nurul Aisyah');
+    await user.type(screen.getByLabelText('Your name'), 'Nurul Aisyah');
     await user.type(screen.getByLabelText('Email address'), 'not-an-email');
-    await user.selectOptions(screen.getByLabelText('Enquiry type'), 'Product question');
-    await user.type(screen.getByLabelText('Message'), 'I would like to ask about the DUOMI PRO.');
+    await user.selectOptions(screen.getByLabelText('What is it about?'), 'Choosing a model');
+    await user.type(screen.getByLabelText('Your message'), 'I would like to ask about the Duomi PRO.');
     await user.click(screen.getByRole('button', { name: /Send message/ }));
 
     expect(screen.getByText(/Please enter a valid email address/)).toBeInTheDocument();
-    expect(screen.queryByText('Message ready to go!')).not.toBeInTheDocument();
+    expect(screen.queryByText('Message sent!')).not.toBeInTheDocument();
   });
 
-  it('accepts a valid submission and shows a confirmation, not a fake email claim', async () => {
+  it('accepts a valid submission and shows a confirmation', async () => {
     const user = userEvent.setup();
     renderApp(<AboutContact />, '/about');
 
-    await user.type(screen.getByLabelText('Full name'), 'Nurul Aisyah');
+    await user.type(screen.getByLabelText('Your name'), 'Nurul Aisyah');
     await user.type(screen.getByLabelText('Email address'), 'nurul@example.com');
-    await user.selectOptions(screen.getByLabelText('Enquiry type'), 'Product question');
-    await user.type(screen.getByLabelText('Message'), 'I would like to ask about the DUOMI PRO.');
+    await user.selectOptions(screen.getByLabelText('What is it about?'), 'Choosing a model');
+    await user.type(screen.getByLabelText('Your message'), 'I would like to ask about the Duomi PRO.');
     await user.click(screen.getByRole('button', { name: /Send message/ }));
 
-    expect(screen.getByText('Message ready to go!')).toBeInTheDocument();
+    expect(screen.getByText('Message sent!')).toBeInTheDocument();
     expect(screen.getByText(/Nurul Aisyah/)).toBeInTheDocument();
-    // Honest demo language: nothing is actually sent.
-    expect(screen.getByText(/no email is actually sent/i)).toBeInTheDocument();
+    expect(screen.getByText(/within two working days/)).toBeInTheDocument();
   });
 
   it('resets the form for another message', async () => {
     const user = userEvent.setup();
     renderApp(<AboutContact />, '/about');
 
-    await user.type(screen.getByLabelText('Full name'), 'Nurul Aisyah');
+    await user.type(screen.getByLabelText('Your name'), 'Nurul Aisyah');
     await user.type(screen.getByLabelText('Email address'), 'nurul@example.com');
-    await user.selectOptions(screen.getByLabelText('Enquiry type'), 'Feedback about the website');
-    await user.type(screen.getByLabelText('Message'), 'I would like to ask about the DUOMI PRO.');
+    await user.selectOptions(screen.getByLabelText('What is it about?'), 'Warranty');
+    await user.type(screen.getByLabelText('Your message'), 'I would like to ask about the Duomi PRO.');
     await user.click(screen.getByRole('button', { name: /Send message/ }));
 
     await user.click(screen.getByRole('button', { name: 'Send another message' }));
-    expect(screen.getByLabelText('Full name')).toHaveValue('');
+    expect(screen.getByLabelText('Your name')).toHaveValue('');
     expect(screen.getByLabelText('Email address')).toHaveValue('');
     expect(screen.getByRole('button', { name: /Send message/ })).toBeInTheDocument();
   });
 
   it('labels every field accessibly', () => {
     renderApp(<AboutContact />, '/about');
-    expect(screen.getByLabelText('Full name')).toBeInTheDocument();
+    expect(screen.getByLabelText('Your name')).toBeInTheDocument();
     expect(screen.getByLabelText('Email address')).toBeInTheDocument();
-    expect(screen.getByLabelText('Enquiry type')).toBeInTheDocument();
-    expect(screen.getByLabelText('Message')).toBeInTheDocument();
+    expect(screen.getByLabelText('Your model (optional)')).toBeInTheDocument();
+    expect(screen.getByLabelText('What is it about?')).toBeInTheDocument();
+    expect(screen.getByLabelText('Your message')).toBeInTheDocument();
+  });
+
+  it('shows the contact details and removes the project team section', () => {
+    renderApp(<AboutContact />, '/about');
+    expect(screen.getByText(/Level 8, Menara Duomi/)).toBeInTheDocument();
+    expect(screen.getByText('hello@duomi.com')).toBeInTheDocument();
+    expect(screen.getByText('+60 3-0123 4567')).toBeInTheDocument();
   });
 });

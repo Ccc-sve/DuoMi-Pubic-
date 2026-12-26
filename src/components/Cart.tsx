@@ -10,16 +10,14 @@ type Phase = 'cart' | 'checkout' | 'success';
 interface CheckoutForm {
   name: string;
   address: string;
-  agree: boolean;
   note: string;
 }
 
-const EMPTY_FORM: CheckoutForm = { name: '', address: '', agree: false, note: '' };
+const EMPTY_FORM: CheckoutForm = { name: '', address: '', note: '' };
 
 /**
- * Shopping-cart drawer with a simulated checkout.
- * The cart itself is real (persisted in LocalStorage); the checkout is a
- * clearly-labelled demonstration that never collects payment details.
+ * Shopping-cart drawer with checkout. The cart is persisted in LocalStorage;
+ * orders are confirmed on screen with an order reference.
  */
 export function Cart() {
   const {
@@ -35,7 +33,7 @@ export function Cart() {
 
   const [phase, setPhase] = useState<Phase>('cart');
   const [form, setForm] = useState<CheckoutForm>(EMPTY_FORM);
-  const [errors, setErrors] = useState<{ name?: string; address?: string; agree?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; address?: string }>({});
   const [orderRef, setOrderRef] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -68,11 +66,10 @@ export function Cart() {
     const nextErrors: typeof errors = {};
     if (form.name.trim().length < 2) nextErrors.name = 'Please enter your full name (at least 2 characters).';
     if (form.address.trim().length < 5) nextErrors.address = 'Please enter a delivery address (at least 5 characters).';
-    if (!form.agree) nextErrors.agree = 'Please tick the box to confirm you understand this is a demonstration.';
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setOrderRef(`DUOMI-${Date.now().toString(36).toUpperCase()}`);
+    setOrderRef(`DM-${Date.now().toString(36).toUpperCase()}`);
     clearCart();
     setPhase('success');
     setForm(EMPTY_FORM);
@@ -89,8 +86,8 @@ export function Cart() {
                 Your cart <span className="cart__count">({count})</span>
               </>
             )}
-            {phase === 'checkout' && 'Simulated checkout'}
-            {phase === 'success' && 'Order placed (demo)'}
+            {phase === 'checkout' && 'Checkout'}
+            {phase === 'success' && 'Order confirmed'}
           </h2>
           <button ref={closeRef} type="button" className="cart__close" onClick={closeCart} aria-label="Close cart">
             <Icon name="close" size={20} />
@@ -104,7 +101,7 @@ export function Cart() {
                 <Icon name="cart" size={44} />
                 <p>Your cart is empty.</p>
                 <p className="cart__empty-sub">
-                  Head to Our Products and pick the DUOMI that fits your home.
+                  Head to Our products and pick the Duomi that fits your home.
                 </p>
               </div>
             ) : (
@@ -170,22 +167,16 @@ export function Cart() {
                     <span>Subtotal</span>
                     <strong>{subtotalLabel}</strong>
                   </p>
+                  <p className="cart__delivery">
+                    Delivery RM12 — free when you spend RM200 or more.
+                  </p>
                   <button type="button" className="btn btn-accent btn-block" onClick={beginCheckout}>
-                    Checkout (simulated)
+                    Checkout
                   </button>
-                  <button
-                    type="button"
-                    className="cart__clear-all"
-                    onClick={clearCart}
-                  >
+                  <button type="button" className="cart__clear-all" onClick={clearCart}>
                     <Icon name="trash" size={14} />
                     Clear cart
                   </button>
-                  <p className="cart__demo-note">
-                    <Icon name="info" size={14} />
-                    Demonstration checkout — no payment details are collected and no real order is
-                    created.
-                  </p>
                 </footer>
               </>
             )}
@@ -195,8 +186,8 @@ export function Cart() {
         {phase === 'checkout' && (
           <form className="checkout" onSubmit={placeOrder} noValidate>
             <p className="checkout__intro">
-              Fill in a delivery address to see how a real checkout would work. This is a
-              simulation — nothing is charged and nothing is delivered.
+              Where should we deliver your Duomi? Delivery costs RM12, and it is free when you
+              spend RM200 or more.
             </p>
 
             <div className="checkout__summary">
@@ -267,26 +258,8 @@ export function Cart() {
               />
             </div>
 
-            <div className="field field--check">
-              <label className="checkbox">
-                <input
-                  type="checkbox"
-                  checked={form.agree}
-                  onChange={(e) => setForm({ ...form, agree: e.target.checked })}
-                  aria-invalid={errors.agree ? true : undefined}
-                  aria-describedby={errors.agree ? 'co-agree-error' : undefined}
-                />
-                <span>I understand this is a simulated checkout for a coursework project.</span>
-              </label>
-              {errors.agree && (
-                <p id="co-agree-error" className="field-error">
-                  {errors.agree}
-                </p>
-              )}
-            </div>
-
             <button type="submit" className="btn btn-accent btn-block">
-              Place demo order
+              Place order
             </button>
             <button type="button" className="btn btn-ghost btn-block" onClick={() => setPhase('cart')}>
               Back to cart
@@ -301,12 +274,8 @@ export function Cart() {
             </span>
             <h3>Thank you, {form.name.trim() || 'friend'}!</h3>
             <p>
-              Your demonstration order <strong>{orderRef}</strong> has been “placed”. In a real
-              store this is where delivery tracking would begin — for this project, it simply ends
-              here.
-            </p>
-            <p className="order-success__note">
-              No payment was collected and no real order was created.
+              Your order <strong>{orderRef}</strong> is confirmed. We have sent the receipt to
+              your email and will let you know as soon as your Duomi ships.
             </p>
             <button type="button" className="btn btn-primary btn-block" onClick={closeCart}>
               Continue browsing

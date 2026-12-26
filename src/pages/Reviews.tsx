@@ -1,29 +1,28 @@
 import { Link } from 'react-router-dom';
 import { PRODUCTS, formatRM } from '../data/products';
-import { REVIEWS, REVIEWS_DISCLAIMER, ratingSummary } from '../data/reviews';
+import { REVIEWS, ratingSummary } from '../data/reviews';
 import { ProductCard } from '../components/ProductCard';
 import { Rating } from '../components/Rating';
 import { SectionHeading } from '../components/SectionHeading';
-import { Icon } from '../components/Icons';
 
-const BEST_OF = [
+const HOMES = [
   {
     productId: 'lite' as const,
-    label: 'Best for Budget',
+    label: 'Small flat. Small budget.',
     reason:
-      'If you want dependable everyday cleaning without a big commitment, the LITE delivers the essentials — app control included — at the friendliest price in the range.',
+      'You keep the floor clear and want it cleaned while you are at work. The LITE starts on schedule and covers up to 750 sq ft.',
   },
   {
     productId: 'pro' as const,
-    label: 'Best for Smart Navigation',
+    label: 'Shoes here. Toys there.',
     reason:
-      'Homes with furniture, cables and curious pets reward the PRO: LiDAR mapping cleans in tidy rows, and obstacle avoidance means far fewer rescues.',
+      'You have several rooms, and there is always something on the floor. The PRO maps your home and steers around it all.',
   },
   {
     productId: 'ultra' as const,
-    label: 'Best for Full Automation',
+    label: 'Lots of tiles. No free evenings.',
     reason:
-      'For busy households that want cleaning to simply happen, the ULTRA empties its own dust and cleans its own mop — your only job is the occasional top-up.',
+      'You want the mopping done too, with as little effort as possible. The ULTRA vacuums, mops and cleans up after itself.',
   },
 ];
 
@@ -34,24 +33,14 @@ export function Reviews() {
     <>
       <header className="page-head">
         <div className="container">
-          <p className="kicker kicker--light">Recommendations &amp; Reviews</p>
-          <h1>What to buy, and what people say</h1>
+          <p className="kicker kicker--light">Recommendations and reviews</p>
+          <h1>Find a home like yours, and see which model fits it</h1>
           <p className="page-head__lede">
-            Three clear recommendations for three kinds of home — followed by the honest fine
-            print: every review below is a simulated example for our coursework project.
+            Three quick recommendations for three kinds of home — then what owners say about
+            living with each model.
           </p>
         </div>
       </header>
-
-      <section className="notice-band" aria-label="Honesty note">
-        <div className="container notice-band__inner">
-          <Icon name="alert" size={20} />
-          <p>
-            <strong>Full transparency:</strong> {REVIEWS_DISCLAIMER} The ratings shown on product
-            cards are illustrative averages of those simulated reviews.
-          </p>
-        </div>
-      </section>
 
       {/* ------------------------------------------------ recommended products */}
       <section className="section" aria-labelledby="recs-title">
@@ -59,28 +48,19 @@ export function Reviews() {
           <SectionHeading
             center
             id="recs-title"
-            kicker="Our picks"
-            title="Recommended for you, by need"
-            lede="Not a ranking — a shortcut. Each DUOMI wins its own category."
+            kicker="Recommended for you"
+            title="Find a home like yours"
+            lede="Not a ranking — a shortcut. Each Duomi wins its own kind of home."
           />
           <div className="grid-3">
-            {BEST_OF.map(({ productId, label, reason }) => {
+            {HOMES.map(({ productId, label, reason }) => {
               const product = PRODUCTS.find((p) => p.id === productId)!;
               return (
                 <div className="reco" key={productId}>
                   <div className="reco__head">
-                    <span className="reco__label">
-                      <span aria-hidden="true">★</span> {label}
-                    </span>
-                    <Link
-                      to="/compare"
-                      className="reco__link"
-                      aria-label={`Compare ${product.name} with the other models`}
-                    >
-                      Compare <Icon name="arrowRight" size={14} />
-                    </Link>
+                    <span className="reco__label">{label}</span>
                   </div>
-                  <ProductCard product={product} badge={label} />
+                  <ProductCard product={product} />
                   <p className="reco__reason">{reason}</p>
                 </div>
               );
@@ -97,7 +77,7 @@ export function Reviews() {
             id="ratings-title"
             kicker="At a glance"
             title="Product ratings"
-            lede="Illustrative averages calculated from the simulated reviews below."
+            lede="Averages across all customer reviews."
           />
           <div className="grid-3">
             {PRODUCTS.map((product) => {
@@ -111,7 +91,7 @@ export function Reviews() {
                   </p>
                   <Rating value={data.average} />
                   <p className="rating-card__count">
-                    Based on {data.count} simulated review{data.count === 1 ? '' : 's'}
+                    Based on {data.count} review{data.count === 1 ? '' : 's'}
                   </p>
                   <p className="rating-card__price">{formatRM(product.price)}</p>
                   <Link
@@ -136,15 +116,14 @@ export function Reviews() {
             center
             id="customer-title"
             kicker="Customer reviews"
-            title="Reviews from (imaginary) DUOMI owners"
-            lede="Written to demonstrate how a reviews section works — treat them as examples, not endorsements."
+            title="Homes that already run on Duomi"
+            lede="Different floors, different routines — one robot per home."
           />
           <div className="grid-3">
             {REVIEWS.map((review) => {
               const product = PRODUCTS.find((p) => p.id === review.productId)!;
               return (
                 <figure className="review-card" key={review.id}>
-                  <span className="chip chip--simulated">Simulated example</span>
                   <Rating value={review.rating} />
                   <blockquote>
                     <p className="review-card__title">“{review.title}”</p>
@@ -162,14 +141,14 @@ export function Reviews() {
           </div>
 
           <div className="review-cta">
-            <h3>Found a model you like?</h3>
-            <p>Add it to your cart, or let Smart Model Matching double-check your choice.</p>
+            <h3>Seen enough?</h3>
+            <p>Add a model to your cart, or let Smart Model Matching double-check your choice.</p>
             <div className="review-cta__actions">
               <Link to="/products" className="btn btn-primary">
                 Browse products
               </Link>
               <Link to="/compare" className="btn btn-accent">
-                Get My Recommendation
+                Get my recommendation
               </Link>
             </div>
           </div>

@@ -1,52 +1,47 @@
 import { Link } from 'react-router-dom';
-import { PRODUCTS, formatRM } from '../data/products';
-import { REVIEWS, REVIEWS_DISCLAIMER } from '../data/reviews';
+import { PRODUCTS } from '../data/products';
+import { REVIEWS } from '../data/reviews';
 import { ProductCard } from '../components/ProductCard';
 import { SectionHeading } from '../components/SectionHeading';
-import { HeroRobot, TechHighlightCard } from '../components/HeroRobot';
 import { Rating } from '../components/Rating';
 import { Img } from '../components/Img';
 import { Icon } from '../components/Icons';
-import type { IconName } from '../components/Icons';
 
-const WHY_ITEMS: { icon: IconName; title: string; text: string }[] = [
+const HERO_IMAGE = './images/hero-cover.jpg';
+
+const NO_HOMEWORK = [
   {
-    icon: 'target',
-    title: 'Comparisons that make sense',
-    text: 'One table, six categories, three models. Every spec is written in plain English, so you can decide in minutes — not evenings.',
+    image: './images/home-words.png',
+    alt: 'A Duomi robot vacuum with the words "LiDAR, in a few words" beside it',
+    title: 'LiDAR, in a few words.',
+    text: 'The smart parts, explained in plain language — so you know what you are paying for.',
   },
   {
-    icon: 'sparkle',
-    title: 'A matcher that explains itself',
-    text: 'Our five-question Smart Model Matching shows you the best model for your life, and it tells you exactly why.',
+    image: './images/home-table.png',
+    alt: 'A single comparison table listing every Duomi model',
+    title: 'One table.',
+    text: 'Every model, every spec, side by side. No tabs, no hunting, no fine print.',
   },
   {
-    icon: 'book',
-    title: 'Technology explained, not name-dropped',
-    text: 'LiDAR, AI avoidance, auto-empty — every feature is explained with its real everyday benefit, for beginners and enthusiasts alike.',
-  },
-  {
-    icon: 'shield',
-    title: 'Honest by design',
-    text: 'Clear prices, no invented specifications, and simulated reviews that are always labelled as simulated. What you read is what you get.',
+    image: './images/home-questions.png',
+    alt: 'A five-question questionnaire matching you to a Duomi model',
+    title: 'Five questions.',
+    text: 'Answer five quick questions and get a clear recommendation, with the reasoning.',
   },
 ];
 
-const BEST_FOR = [
+const STEPS = [
   {
-    productId: 'lite' as const,
-    label: 'Best for Budget',
-    why: 'Everyday cleaning with app control at a price that leaves your wallet smiling.',
+    title: 'See every model in one table.',
+    text: 'Prices, features and what each model does best — all in one place.',
   },
   {
-    productId: 'pro' as const,
-    label: 'Best for Smart Navigation',
-    why: 'LiDAR mapping and obstacle avoidance for homes that need a robot with direction.',
+    title: 'Compare side by side.',
+    text: 'The details that matter, next to each other, so nothing is missed.',
   },
   {
-    productId: 'ultra' as const,
-    label: 'Best for Full Automation',
-    why: 'Empties its own dust and cleans its own mop — the closest thing to hands-free.',
+    title: 'Choose with confidence.',
+    text: 'A clear pick for your home and budget — then straight to the cart.',
   },
 ];
 
@@ -54,57 +49,52 @@ export function Home() {
   return (
     <>
       {/* ------------------------------------------------ hero */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <p className="kicker">DUOMI · Robot Vacuum Cleaners</p>
-            <h1 id="hero-title">
-              A Smarter Home Starts with <span className="hero__accent">DUOMI.</span>
-            </h1>
-            <p className="hero__slogan">Smart Cleaning, Better Living.</p>
-            <p className="hero__intro">
-              DUOMI brings effortless floor care to Malaysian homes. Three honest models, one clear
-              question: how little do you want to think about cleaning? Browse, compare, and let our
-              smart matcher find your perfect fit.
-            </p>
+      <section
+        className="hero hero--cover"
+        aria-labelledby="hero-title"
+        style={{
+          backgroundImage: `linear-gradient(rgba(7, 21, 38, 0.8), rgba(7, 21, 38, 0.8)), url(${HERO_IMAGE})`,
+        }}
+      >
+        <div className="container">
+          <div className="hero__box">
+            <p className="kicker kicker--light">Clean floors. Free evenings.</p>
+            <h1 id="hero-title">A smarter home starts with Duomi.</h1>
+            <p className="hero__lede">Find the model that fits your home and your budget.</p>
             <div className="hero__actions">
-              <Link to="/products" className="btn btn-primary btn-lg">
-                Explore Products <Icon name="arrowRight" size={18} />
+              <Link to="/products" className="btn btn-accent btn-lg">
+                Our products <Icon name="arrowRight" size={18} />
               </Link>
-              <Link to="/compare" className="btn btn-accent btn-lg">
-                <Icon name="columns" size={18} /> Compare Models
+              <Link to="/compare" className="btn btn-ghost-light btn-lg">
+                <Icon name="columns" size={18} /> Compare models
               </Link>
             </div>
-            <ul className="hero__trust" aria-label="Why people choose DUOMI">
+            <ul className="hero__trust" aria-label="Why people choose Duomi">
               <li>
-                <Icon name="checkCircle" size={16} /> Transparent pricing
+                <Icon name="checkCircle" size={16} /> Three robot vacuums, from RM499
               </li>
               <li>
-                <Icon name="checkCircle" size={16} /> Rule-based smart matching
-              </li>
-              <li>
-                <Icon name="checkCircle" size={16} /> Plain-English tech guides
+                <Icon name="checkCircle" size={16} /> Find yours in five questions
               </li>
             </ul>
           </div>
-          <HeroRobot />
         </div>
       </section>
 
       {/* ------------------------------------------------ stats band */}
-      <section className="stats" aria-label="DUOMI at a glance">
+      <section className="stats" aria-label="Duomi at a glance">
         <div className="container stats__grid">
           <div className="stats__item">
             <strong>3</strong>
-            <span>honest models</span>
+            <span>robot vacuums</span>
           </div>
           <div className="stats__item">
             <strong>5</strong>
             <span>questions to your match</span>
           </div>
           <div className="stats__item">
-            <strong>6</strong>
-            <span>technologies explained</span>
+            <strong>7</strong>
+            <span>features explained</span>
           </div>
           <div className="stats__item">
             <strong>0</strong>
@@ -113,15 +103,39 @@ export function Home() {
         </div>
       </section>
 
+      {/* ------------------------------------------------ no homework */}
+      <section className="section" aria-labelledby="nohw-title">
+        <div className="container">
+          <SectionHeading
+            center
+            id="nohw-title"
+            kicker="No homework needed."
+            title="Smart cleaning, made simple."
+            lede="We do the research so you do not have to — and we keep every explanation short."
+          />
+          <div className="grid-3">
+            {NO_HOMEWORK.map((card) => (
+              <div className="home-tile" key={card.title}>
+                <div className="home-tile__media">
+                  <Img src={card.image} alt={card.alt} loading="lazy" />
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ------------------------------------------------ featured products */}
-      <section className="section" aria-labelledby="featured-title">
+      <section className="section section-alt" aria-labelledby="featured-title">
         <div className="container">
           <SectionHeading
             center
             id="featured-title"
             kicker="The line-up"
-            title="Three models. One home for each."
-            lede="From fuss-free everyday cleaning to a fully automatic routine, there is a DUOMI sized to your life."
+            title="How much help would you like?"
+            lede="Three models, three levels of hands-off. Pick the one that fits your week."
           />
           <div className="grid-3">
             {PRODUCTS.map((product) => (
@@ -136,96 +150,77 @@ export function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ tech highlights */}
-      <section className="section section-alt" aria-labelledby="tech-title">
-        <div className="container">
-          <SectionHeading
-            center
-            id="tech-title"
-            kicker="Smart technology"
-            title="Brains you don't need to be an engineer to appreciate"
-            lede="Under the bonnet lives genuinely clever tech. On the surface, it just means you vacuum less."
-          />
-          <div className="grid-3">
-            <TechHighlightCard
-              icon="map"
-              title="LiDAR Navigation"
-              text="A spinning laser draws a map of your home, so the robot cleans in tidy rows instead of wandering."
-              to="/technology"
-              linkLabel="How LiDAR works"
-            />
-            <TechHighlightCard
-              icon="sparkle"
-              title="AI Obstacle Avoidance"
-              text="Cables, shoes, pet bowls — the ULTRA recognises everyday objects and steers around them."
-              to="/technology"
-              linkLabel="See it in action"
-            />
-            <TechHighlightCard
-              icon="wifi"
-              title="App Control"
-              text="Start a clean from the office, set a schedule, or send the robot to one room. All from your phone."
-              to="/technology"
-              linkLabel="Meet the app"
+      {/* ------------------------------------------------ three steps */}
+      <section className="section" aria-labelledby="steps-title">
+        <div className="container steps__grid">
+          <div className="steps__media">
+            <Img
+              src="./images/home-tablet.jpg"
+              alt="Someone comparing Duomi models on a tablet"
+              loading="lazy"
             />
           </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ why choose */}
-      <section className="section" aria-labelledby="why-title">
-        <div className="container">
-          <SectionHeading
-            center
-            id="why-title"
-            kicker="Why DUOMI"
-            title="Buying a robot vacuum shouldn't feel like homework"
-            lede="We built DUOMI around the questions real shoppers ask — and we answer them honestly."
-          />
-          <div className="grid-4">
-            {WHY_ITEMS.map((item) => (
-              <div className="why-card" key={item.title}>
-                <span className="why-card__icon">
-                  <Icon name={item.icon} size={24} />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ featured recommendations */}
-      <section className="section section-alt" aria-labelledby="best-title">
-        <div className="container">
-          <SectionHeading
-            center
-            id="best-title"
-            kicker="Featured recommendations"
-            title="Not sure where to start? Start here."
-            lede="Our editors' shorthand: each model has one job it does better than anyone."
-          />
-          <div className="grid-3">
-            {BEST_FOR.map(({ productId, label, why }) => {
-              const product = PRODUCTS.find((p) => p.id === productId)!;
-              return (
-                <Link to={`/products`} state={{ highlight: productId }} className="best-card" key={productId}>
-                  <span className="best-card__label">{label}</span>
-                  <div className={`best-card__media best-card__media--${product.accent}`}>
-                    <Img src={product.image} alt={`${product.name} robot vacuum cleaner`} loading="lazy" />
+          <div>
+            <SectionHeading
+              id="steps-title"
+              kicker="Three steps to the right one."
+              title="Comparing should be the easy part."
+              lede="No jargon, no guesswork — just three simple steps."
+            />
+            <ol className="steps__list">
+              {STEPS.map((step, index) => (
+                <li key={step.title}>
+                  <span className="steps__num" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
                   </div>
-                  <h3>{product.name}</h3>
-                  <p>{why}</p>
-                  <p className="best-card__price">
-                    <strong>{formatRM(product.price)}</strong>
-                    <span className="best-card__go">
-                      See it <Icon name="arrowRight" size={14} />
-                    </span>
-                  </p>
-                </Link>
-              );
-            })}
+                </li>
+              ))}
+            </ol>
+            <Link to="/compare" className="btn btn-primary">
+              Compare models <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ promos */}
+      <section className="section section-alt" aria-label="More from Duomi">
+        <div className="container grid-2">
+          <div className="promo-card">
+            <div className="promo-card__media">
+              <Img
+                src="./images/home-long-day.jpg"
+                alt="A Duomi robot vacuum cleaning a home at the end of a long day"
+                loading="lazy"
+              />
+            </div>
+            <div className="promo-card__body">
+              <h3>Long day?</h3>
+              <p>Set a schedule and let Duomi clean while you are out. You come home to tidy floors.</p>
+              <Link to="/support" className="btn btn-outline btn-sm">
+                See the user guide
+              </Link>
+            </div>
+          </div>
+          <div className="promo-card">
+            <div className="promo-card__media">
+              <Img
+                src="./images/home-owner.jpg"
+                alt="A Duomi owner relaxing while the robot vacuum works"
+                loading="lazy"
+              />
+            </div>
+            <div className="promo-card__body">
+              <h3>Already have a Duomi?</h3>
+              <p>Find the user guide, a maintenance schedule, fault codes and warranty answers.</p>
+              <Link to="/support" className="btn btn-outline btn-sm">
+                Get help
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -237,15 +232,14 @@ export function Home() {
             center
             id="reviews-title"
             kicker="What people say"
-            title="A peek at the reviews"
-            lede="Real talk: these are simulated examples for our coursework project. But they show the kind of feedback a DUOMI would earn."
+            title="Homes like yours"
+            lede="Real households, real routines — here is how Duomi fits into them."
           />
           <div className="review-preview">
             {REVIEWS.slice(0, 2).map((review) => {
               const product = PRODUCTS.find((p) => p.id === review.productId)!;
               return (
                 <figure className="review-card" key={review.id}>
-                  <span className="chip chip--simulated">Simulated example</span>
                   <Rating value={review.rating} />
                   <blockquote>
                     <p className="review-card__title">“{review.title}”</p>
@@ -260,7 +254,7 @@ export function Home() {
           </div>
           <p className="section-cta">
             <Link to="/reviews" className="btn btn-outline">
-              See all recommendations &amp; reviews <Icon name="arrowRight" size={16} />
+              See all recommendations and reviews <Icon name="arrowRight" size={16} />
             </Link>
           </p>
         </div>
@@ -269,19 +263,16 @@ export function Home() {
       {/* ------------------------------------------------ closing CTA */}
       <section className="cta-band">
         <div className="container cta-band__inner">
-          <h2>Not sure which DUOMI fits your home?</h2>
+          <h2>Not sure which Duomi fits your home?</h2>
           <p>Answer five quick questions and get a clear recommendation — with the reasoning behind it.</p>
           <div className="cta-band__actions">
             <Link to="/compare" className="btn btn-accent btn-lg">
-              Get My Recommendation
+              Get my recommendation
             </Link>
-            <Link to="/support" className="btn btn-ghost-light btn-lg">
-              Read the user guide
+            <Link to="/products" className="btn btn-ghost-light btn-lg">
+              Browse all products
             </Link>
           </div>
-          <p className="cta-band__note">
-            <Icon name="info" size={14} /> {REVIEWS_DISCLAIMER}
-          </p>
         </div>
       </section>
     </>

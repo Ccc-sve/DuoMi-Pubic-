@@ -195,7 +195,7 @@ for (const viewport of [
     await page.getByRole('button', { name: /Open shopping cart/i }).click();
     await page.waitForTimeout(500);
     await auditState(page, 'desktop cart drawer');
-    await page.getByRole('button', { name: /Checkout \(simulated\)/ }).click();
+    await page.getByRole('button', { name: /Checkout/ }).click();
     await page.waitForTimeout(400);
     await auditState(page, 'desktop checkout');
     await page.getByRole('button', { name: 'Close cart' }).click();

@@ -3,7 +3,6 @@ import { ComparisonTable } from '../components/ComparisonTable';
 import { RecommendationForm } from '../components/RecommendationForm';
 import { RecommendationResultPanel } from '../components/RecommendationResult';
 import { SectionHeading } from '../components/SectionHeading';
-import { Icon } from '../components/Icons';
 import type { RecommendationResult } from '../data/recommendations';
 
 const STORAGE_KEY = 'duomi-recommendation-v1';
@@ -56,11 +55,11 @@ export function CompareModels() {
     <>
       <header className="page-head">
         <div className="container">
-          <p className="kicker kicker--light">Compare Models</p>
-          <h1>Find your DUOMI in five questions</h1>
+          <p className="kicker kicker--light">Compare models</p>
+          <h1>Answer five questions, or go straight to the table</h1>
           <p className="page-head__lede">
-            Answer a short questionnaire and our transparent, rule-based matcher recommends the
-            right model — then check the side-by-side table to confirm it for yourself.
+            Smart Model Matching recommends the right Duomi for your home — then the side-by-side
+            table lets you check every detail for yourself.
           </p>
         </div>
       </header>
@@ -80,7 +79,7 @@ export function CompareModels() {
             center
             id="comparison-title"
             kicker="Side by side"
-            title="Product comparison table"
+            title="Side by side"
             lede={
               result
                 ? 'Your best match is highlighted so you can spot the differences at a glance.'
@@ -91,46 +90,37 @@ export function CompareModels() {
         </div>
       </section>
 
-      <section className="section" aria-label="How Smart Model Matching works">
+      <section className="section" aria-label="How the matching works">
         <div className="container">
           <SectionHeading
             center
             id="method-title"
             kicker="Transparency"
-            title="How Smart Model Matching works"
-            lede="No black boxes. Here is exactly how your answers become a recommendation."
+            title="How the matching works"
+            lede="Here is exactly how your answers become a recommendation."
           />
-          <div className="grid-3">
+          <div className="grid-4">
             <div className="method-card">
               <span className="method-card__num">1</span>
-              <h3>Every answer scores the models</h3>
-              <p>
-                Each choice adds points to the models it suits. “Self-cleaning: yes”, for example,
-                only helps the ULTRA — it is the only model with that feature.
-              </p>
+              <h3>Your budget sets the limit</h3>
+              <p>We only suggest a model you can afford — and we say so if the feature match goes over.</p>
             </div>
             <div className="method-card">
               <span className="method-card__num">2</span>
-              <h3>The highest score wins</h3>
-              <p>
-                The model with the most points becomes your recommendation, and the runner-up is
-                shown as the alternative.
-              </p>
+              <h3>Every answer adds points</h3>
+              <p>Each choice adds points to the models it suits. “Self-cleaning: yes”, for example, only helps the ULTRA.</p>
             </div>
             <div className="method-card">
               <span className="method-card__num">3</span>
-              <h3>Budget gets an honest flag</h3>
-              <p>
-                If the best feature match exceeds your budget, we say so clearly and offer the best
-                model that fits instead — no surprise prices.
-              </p>
+              <h3>The highest score wins</h3>
+              <p>The model with the most points becomes your recommendation, with the runner-up shown as the alternative.</p>
+            </div>
+            <div className="method-card">
+              <span className="method-card__num">4</span>
+              <h3>On a tie, we suggest the cheaper model</h3>
+              <p>If two models score the same, the more affordable one wins — no surprise prices, ever.</p>
             </div>
           </div>
-          <p className="method-note">
-            <Icon name="info" size={16} />
-            “Smart Recommendation” is a rule-based matching tool built for this project. It is not
-            an AI system — it simply scores your answers against fixed, published rules.
-          </p>
         </div>
       </section>
     </>

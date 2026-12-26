@@ -19,7 +19,7 @@ export function RecommendationResultPanel({ result, onReset }: RecommendationRes
         <h3>Your recommendation will appear here</h3>
         <p>
           Answer the five questions on the left and press
-          <strong> Get My Recommendation</strong>. You will see the best model for you, why it
+          <strong> Get my recommendation</strong>. You will see the best model for you, why it
           matches, and a more affordable alternative — plus a side-by-side comparison below.
         </p>
         <ol className="rec__steps">
@@ -37,11 +37,7 @@ export function RecommendationResultPanel({ result, onReset }: RecommendationRes
   return (
     <div className="rec" aria-live="polite">
       <div className="rec__head">
-        <h3>Your Smart Recommendation</h3>
-        <span className="chip chip--info">
-          <Icon name="info" size={14} />
-          Rule-based matcher — not AI
-        </span>
+        <h3>Your recommendation</h3>
       </div>
 
       <div className={`rec__top${result.overBudget ? ' rec__top--over' : ''}`}>

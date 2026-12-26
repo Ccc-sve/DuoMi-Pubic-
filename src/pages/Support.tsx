@@ -2,128 +2,66 @@ import { Link } from 'react-router-dom';
 import { FAQS } from '../data/faqs';
 import { FAQAccordion } from '../components/FAQAccordion';
 import { SectionHeading } from '../components/SectionHeading';
+import { Img } from '../components/Img';
 import { Icon } from '../components/Icons';
-import type { IconName } from '../components/Icons';
 import { sectionLink } from '../components/ScrollToTop';
 
-interface GuideStep {
-  id: string;
-  icon: IconName;
-  title: string;
-  intro: string;
-  steps: string[];
-}
+const BANNER_IMAGE = './images/support-underside.png';
 
-const USER_GUIDE: GuideStep[] = [
+const SETUP_STEPS = [
   {
-    id: 'getting-started',
-    icon: 'bot',
-    title: 'Getting Started',
-    intro: 'From box to first clean in about fifteen minutes.',
-    steps: [
-      'Unbox your DUOMI and remove all protective films from the sensors and brushes.',
-      'Place the dock against a wall with open space on both sides, plug it in, and park the robot on it to charge.',
-      'Clear the floor of loose cables and small objects for the first run.',
-      'Press start (or use the app) and let the robot explore — the first run builds its picture of your home.',
-    ],
+    image: './images/support-step-1.png',
+    alt: 'Placing the charging dock against a wall',
+    title: 'Place the dock.',
+    text: 'Find a spot against a wall, with open space on both sides.',
   },
   {
-    id: 'connecting-app',
-    icon: 'wifi',
-    title: 'Connecting to the App',
-    intro: 'One phone, full control of your cleaning.',
-    steps: [
-      'Download the DUOMI app and create your account.',
-      'Tap “Add a device” and keep your phone on the same Wi-Fi network as the robot.',
-      'Follow the on-screen pairing steps until the robot appears in your device list.',
-      'Check the live map fills in during the next clean — that means it is working.',
-    ],
+    image: './images/support-step-2.png',
+    alt: 'The robot charging on its dock',
+    title: 'Charge the robot.',
+    text: 'Plug in the dock and park your Duomi on it to charge.',
   },
   {
-    id: 'daily-cleaning',
-    icon: 'zap',
-    title: 'Daily Cleaning',
-    intro: 'Small habits that keep every run smooth.',
-    steps: [
-      'Set a schedule in the app that suits your routine — many owners clean while they are out.',
-      'Do a quick floor check: cables, socks and pet toys are the usual suspects.',
-      'After the run, glance at the cleaning map in the app to spot any skipped corners.',
-      'Empty the dust bin after each run on the LITE and PRO (the ULTRA does this itself).',
-    ],
+    image: './images/support-step-3.png',
+    alt: 'A clear floor with cables tidied away',
+    title: 'Clear the floor.',
+    text: 'Move cables, socks and small objects out of the way.',
   },
   {
-    id: 'filter-maintenance',
-    icon: 'wrench',
-    title: 'Filter Maintenance',
-    intro: 'A clean filter keeps suction strong and air fresh.',
-    steps: [
-      'Every few weeks, remove the filter and tap out loose dust over a bin.',
-      'Rinse it under cool water when it looks dusty, and let it dry completely before refitting.',
-      'Replace the filter when it stays grey after cleaning or no longer fits snugly.',
-      'Only ever refit a dry filter — moisture can damage the robot.',
-    ],
+    image: './images/support-step-4.png',
+    alt: 'Pairing the robot with the app on a phone',
+    title: 'Connect the app.',
+    text: 'Download the Duomi app and pair it over your home Wi-Fi.',
   },
   {
-    id: 'mop-maintenance',
-    icon: 'refresh',
-    title: 'Mop Maintenance',
-    intro: 'Only the ULTRA mops — and it mostly maintains itself.',
-    steps: [
-      'Top up the clean-water tank and empty the dirty-water tank when prompted.',
-      'The station washes and dries the mop pad automatically after mopping runs.',
-      'Check the pad every few weeks and swap in a fresh one when it looks worn.',
-      'On the LITE and PRO there is no mop, so there is nothing to maintain here.',
-    ],
-  },
-];
-
-const WARRANTY_BLOCKS = [
-  {
-    icon: 'info' as IconName,
-    title: 'General warranty information',
-    body: [
-      'DUOMI is a fictional brand created for the LEM313 Assignment 2 project, so no official warranty exists. This section is included to show how a real product page presents warranty information.',
-      'A typical warranty for a robot vacuum covers manufacturing defects for a stated period from the purchase date — always check the manufacturer\u2019s official policy when buying a real product.',
-    ],
+    image: './images/support-step-5.png',
+    alt: 'The robot running its first clean',
+    title: 'Run the first clean.',
+    text: 'Let the robot explore and learn the layout of your home.',
   },
   {
-    icon: 'shield' as IconName,
-    title: 'Product care',
-    body: [
-      'Keep the dock and sensors clean, and wipe the robot body with a soft dry cloth — never submerge it in water.',
-      'Use the robot regularly: like many devices with batteries, it is happiest when used and recharged routinely.',
-      'Store the robot on its dock in a dry, room-temperature spot when not in use.',
-    ],
-  },
-  {
-    icon: 'wrench' as IconName,
-    title: 'Maintenance advice',
-    body: [
-      'Follow the filter and mop routines in the User Guide above — they are the two things that affect cleaning performance most.',
-      'Check the brushes for tangled hair every month and remove it gently by hand.',
-      'If cleaning performance drops, clean the sensors and filter before assuming anything is broken.',
-    ],
-  },
-  {
-    icon: 'message' as IconName,
-    title: 'Support enquiry instructions',
-    body: [
-      'For this project, “support” means our demonstration contact form on the About Us & Contact page.',
-      'Tell us which model you are asking about, describe the situation step by step, and mention what you have already tried — that is exactly the information a real support team would need.',
-    ],
+    image: './images/support-step-6.png',
+    alt: 'Setting a cleaning schedule in the app',
+    title: 'Set a schedule.',
+    text: 'Pick the days and times that suit your week — Duomi starts by itself.',
   },
 ];
 
 export function Support() {
   return (
     <>
-      <header className="page-head">
+      <header
+        className="page-head page-head--image"
+        style={{
+          backgroundImage: `linear-gradient(rgba(7, 21, 38, 0.78), rgba(7, 21, 38, 0.78)), url(${BANNER_IMAGE})`,
+        }}
+      >
         <div className="container">
           <p className="kicker kicker--light">Support</p>
-          <h1>Help for every step of ownership</h1>
+          <h1>We are here to help</h1>
           <p className="page-head__lede">
-            A practical user guide, an honest FAQ and care advice — written for beginners, useful
-            for everyone.
+            A six-step setup, a maintenance-friendly guide, answers to common questions and a
+            warranty that is easy to understand.
           </p>
         </div>
       </header>
@@ -134,28 +72,26 @@ export function Support() {
           <SectionHeading
             center
             id="user-guide"
-            kicker="User guide"
-            title="From unboxing to everyday routine"
-            lede="Five short guides cover everything a new owner needs. No manual-speak, just steps."
+            kicker="Set it up"
+            title="Get started in six steps"
+            lede="From unboxing to the first scheduled clean — about fifteen minutes."
           />
           <div className="guide-grid">
-            {USER_GUIDE.map((guide) => (
-              <article className="guide-card" key={guide.id} id={guide.id}>
-                <span className="guide-card__icon">
-                  <Icon name={guide.icon} size={24} />
+            {SETUP_STEPS.map((step, index) => (
+              <article className="guide-card" key={step.title}>
+                <span className="guide-card__icon" aria-hidden="true">
+                  {index + 1}
                 </span>
-                <h3>{guide.title}</h3>
-                <p className="guide-card__intro">{guide.intro}</p>
-                <ol className="guide-card__steps">
-                  {guide.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
+                <div className="guide-card__media">
+                  <Img src={step.image} alt={step.alt} loading="lazy" />
+                </div>
+                <h3>{step.title}</h3>
+                <p className="guide-card__intro">{step.text}</p>
               </article>
             ))}
           </div>
 
-          <div className="photo-strip" role="group" aria-label="Real robot vacuums up close">
+          <div className="photo-strip" role="group" aria-label="Real Duomis, up close">
             <figure className="photo-strip__item">
               <img
                 src="./images/photo-dock.jpg"
@@ -202,9 +138,9 @@ export function Support() {
           <SectionHeading
             center
             id="faq"
-            kicker="FAQ"
+            kicker="Questions and answers"
             title="Questions we hear the most"
-            lede="Tap a question to open the answer. Still stuck? Use the contact form on the About Us & Contact page."
+            lede="Tap a question to open the answer. Still stuck? Use the contact form on the About us and contact page."
           />
           <FAQAccordion items={FAQS} defaultOpenId="what-is-duomi" />
         </div>
@@ -216,28 +152,62 @@ export function Support() {
           <SectionHeading
             center
             id="warranty"
-            kicker="Warranty & care"
-            title="Keeping your DUOMI happy"
-            lede="Care advice that applies to any robot vacuum — and an honest note about warranties."
+            kicker="Warranty"
+            title="Covered, in plain words"
+            lede="Coverage starts on the day of delivery."
           />
-          <div className="grid-2">
-            {WARRANTY_BLOCKS.map((block) => (
-              <div className="warranty-card" key={block.title}>
-                <span className="warranty-card__icon">
-                  <Icon name={block.icon} size={22} />
-                </span>
-                <h3>{block.title}</h3>
-                {block.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            ))}
+          <div className="grid-3">
+            <div className="warranty-card">
+              <span className="warranty-card__icon">
+                <Icon name="shield" size={22} />
+              </span>
+              <h3>24 months — robot</h3>
+              <p>
+                The robot is covered against manufacturing defects for 24 months from the day of
+                delivery.
+              </p>
+            </div>
+            <div className="warranty-card">
+              <span className="warranty-card__icon">
+                <Icon name="zap" size={22} />
+              </span>
+              <h3>12 months — battery</h3>
+              <p>The battery is covered for 12 months from the day of delivery.</p>
+            </div>
+            <div className="warranty-card">
+              <span className="warranty-card__icon">
+                <Icon name="refresh" size={22} />
+              </span>
+              <h3>30 days — wear parts</h3>
+              <p>Mop pads, brushes and other wear parts are covered for 30 days.</p>
+            </div>
+          </div>
+          <div className="grid-2 warranty-extra">
+            <div className="warranty-card">
+              <span className="warranty-card__icon">
+                <Icon name="message" size={22} />
+              </span>
+              <h3>How to claim</h3>
+              <p>
+                Contact us with your model number and proof of purchase, and we will arrange a
+                repair, replacement or refund.
+              </p>
+            </div>
+            <div className="warranty-card">
+              <span className="warranty-card__icon">
+                <Icon name="checkCircle" size={22} />
+              </span>
+              <h3>Your rights</h3>
+              <p>
+                These terms add to — and never reduce — your rights under consumer law.
+              </p>
+            </div>
           </div>
           <p className="support-cta">
             <Icon name="message" size={18} />
-            Need more help?
+            Still stuck?
             <Link {...sectionLink('/about', 'contact')} className="btn btn-outline btn-sm">
-              Open the contact form
+              Contact us
             </Link>
           </p>
         </div>

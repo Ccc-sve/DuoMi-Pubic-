@@ -8,7 +8,7 @@ describe('navigation — every main link opens its page', () => {
   it('shows the home page by default', () => {
     renderApp(<App />, '/');
     expect(
-      screen.getByRole('heading', { level: 1, name: /A Smarter Home Starts with DUOMI/i })
+      screen.getByRole('heading', { level: 1, name: /A smarter home starts with Duomi/i })
     ).toBeInTheDocument();
   });
 
@@ -19,12 +19,12 @@ describe('navigation — every main link opens its page', () => {
     const nav = screen.getByRole('navigation', { name: 'Main navigation' });
 
     const cases: { link: string; heading: RegExp }[] = [
-      { link: 'Our Products', heading: /Three DUOMIs, zero confusion/i },
-      { link: 'Compare Models', heading: /Find your DUOMI in five questions/i },
-      { link: 'Smart Technology', heading: /The tech inside DUOMI, minus the jargon/i },
-      { link: 'Recommendations & Reviews', heading: /What to buy, and what people say/i },
-      { link: 'Support', heading: /Help for every step of ownership/i },
-      { link: 'About Us & Contact', heading: /The story behind DUOMI/i },
+      { link: 'Our products', heading: /Three robot vacuums, from RM499/i },
+      { link: 'Compare models', heading: /Answer five questions, or go straight to the table/i },
+      { link: 'Smart technology', heading: /See what each feature does, and what it does for you/i },
+      { link: 'Recommendations and reviews', heading: /Find a home like yours, and see which model fits it/i },
+      { link: 'Support', heading: /We are here to help/i },
+      { link: 'About us and contact', heading: /Who we are, and how to reach us/i },
     ];
 
     for (const { link, heading } of cases) {
@@ -35,7 +35,7 @@ describe('navigation — every main link opens its page', () => {
     // Back home again.
     await user.click(within(nav).getByRole('link', { name: 'Home' }));
     expect(
-      screen.getByRole('heading', { level: 1, name: /A Smarter Home Starts with DUOMI/i })
+      screen.getByRole('heading', { level: 1, name: /A smarter home starts with Duomi/i })
     ).toBeInTheDocument();
   });
 
@@ -46,13 +46,13 @@ describe('navigation — every main link opens its page', () => {
   });
 });
 
-describe('shopping flow — add to cart, adjust quantity, simulated checkout', () => {
+describe('shopping flow — add to cart, adjust quantity, checkout', () => {
   it('adds a product from a card and shows it in the cart drawer', async () => {
     const user = userEvent.setup();
     renderApp(<App />, '/products');
 
     const addButtons = screen.getAllByRole('button', { name: /Add to Cart/i });
-    await user.click(addButtons[0]); // DUOMI LITE
+    await user.click(addButtons[0]); // Duomi LITE
 
     // Navbar badge updates.
     const cartButton = screen.getByRole('button', { name: /Open shopping cart, 1 item/i });
@@ -60,7 +60,7 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
 
     await user.click(cartButton);
     const drawer = screen.getByRole('dialog', { name: 'Shopping cart' });
-    expect(within(drawer).getByText('DUOMI LITE')).toBeInTheDocument();
+    expect(within(drawer).getByText('Duomi LITE')).toBeInTheDocument();
     expect(within(drawer).getByText('RM499', { selector: '.cart__item-price' })).toBeInTheDocument();
   });
 
@@ -72,20 +72,20 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
     await user.click(screen.getByRole('button', { name: /Open shopping cart/i }));
     const drawer = screen.getByRole('dialog', { name: 'Shopping cart' });
 
-    await user.click(within(drawer).getByRole('button', { name: /Increase quantity of DUOMI LITE/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Increase quantity of Duomi LITE/ }));
     expect(within(drawer).getByText('RM998', { selector: '.cart__item-total' })).toBeInTheDocument();
 
-    await user.click(within(drawer).getByRole('button', { name: /Increase quantity of DUOMI LITE/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Increase quantity of Duomi LITE/ }));
     expect(within(drawer).getByText('RM1,497', { selector: '.cart__item-total' })).toBeInTheDocument();
 
-    await user.click(within(drawer).getByRole('button', { name: /Decrease quantity of DUOMI LITE/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Decrease quantity of Duomi LITE/ }));
     expect(within(drawer).getByText('RM998', { selector: '.cart__item-total' })).toBeInTheDocument();
 
-    await user.click(within(drawer).getByRole('button', { name: /Remove DUOMI LITE from cart/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Remove Duomi LITE from cart/ }));
     expect(within(drawer).getByText('Your cart is empty.')).toBeInTheDocument();
   });
 
-  it('completes a simulated checkout without collecting payment', async () => {
+  it('completes a checkout and confirms the order', async () => {
     const user = userEvent.setup();
     renderApp(<App />, '/products');
 
@@ -93,22 +93,17 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
     await user.click(screen.getByRole('button', { name: /Open shopping cart/i }));
     let drawer = screen.getByRole('dialog', { name: 'Shopping cart' });
 
-    await user.click(within(drawer).getByRole('button', { name: /Checkout \(simulated\)/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Checkout/ }));
 
-    // Demo checkout form.
+    // Checkout form.
     await user.type(within(drawer).getByLabelText('Full name'), 'Aisyah Tan');
-    await user.type(within(drawer).getByLabelText('Delivery address'), '12 Jalan Example, Kuala Lumpur');
-    await user.click(
-      within(drawer).getByRole('checkbox', {
-        name: /I understand this is a simulated checkout/,
-      })
-    );
-    await user.click(within(drawer).getByRole('button', { name: /Place demo order/ }));
+    await user.type(within(drawer).getByLabelText('Delivery address'), '12 Jalan Contoh, Kuala Lumpur');
+    await user.click(within(drawer).getByRole('button', { name: /Place order/ }));
 
     drawer = screen.getByRole('dialog', { name: 'Shopping cart' });
-    expect(within(drawer).getByText('Order placed (demo)')).toBeInTheDocument();
-    expect(within(drawer).getByText(/DUOMI-/)).toBeInTheDocument();
-    expect(within(drawer).getByText(/No payment was collected/)).toBeInTheDocument();
+    expect(within(drawer).getByText('Order confirmed')).toBeInTheDocument();
+    expect(within(drawer).getByText(/DM-/)).toBeInTheDocument();
+    expect(within(drawer).getByText(/is confirmed/i)).toBeInTheDocument();
 
     // The cart is cleared after ordering.
     await user.click(within(drawer).getByRole('button', { name: 'Continue browsing' }));
@@ -126,8 +121,8 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
     await user.click(addButtons[1]);
     await user.click(screen.getByRole('button', { name: /Open shopping cart/i }));
     const drawer = screen.getByRole('dialog', { name: 'Shopping cart' });
-    expect(within(drawer).getByText('DUOMI LITE')).toBeInTheDocument();
-    expect(within(drawer).getByText('DUOMI PRO')).toBeInTheDocument();
+    expect(within(drawer).getByText('Duomi LITE')).toBeInTheDocument();
+    expect(within(drawer).getByText('Duomi PRO')).toBeInTheDocument();
 
     await user.click(within(drawer).getByRole('button', { name: 'Clear cart' }));
     expect(within(drawer).getByText('Your cart is empty.')).toBeInTheDocument();
@@ -136,7 +131,7 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
     expect(screen.getByRole('button', { name: /Open shopping cart, 0 items/i })).toBeInTheDocument();
   });
 
-  it('validates the demo checkout form before placing an order', async () => {
+  it('validates the checkout form before placing an order', async () => {
     const user = userEvent.setup();
     renderApp(<App />, '/products');
 
@@ -144,11 +139,10 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
     await user.click(screen.getByRole('button', { name: /Open shopping cart/i }));
     const drawer = screen.getByRole('dialog', { name: 'Shopping cart' });
 
-    await user.click(within(drawer).getByRole('button', { name: /Checkout \(simulated\)/ }));
-    await user.click(within(drawer).getByRole('button', { name: /Place demo order/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Checkout/ }));
+    await user.click(within(drawer).getByRole('button', { name: /Place order/ }));
 
     expect(within(drawer).getByText(/Please enter your full name/)).toBeInTheDocument();
     expect(within(drawer).getByText(/Please enter a delivery address/)).toBeInTheDocument();
-    expect(within(drawer).getByText(/Please tick the box/)).toBeInTheDocument();
   });
 });

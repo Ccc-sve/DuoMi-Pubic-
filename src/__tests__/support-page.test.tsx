@@ -20,8 +20,8 @@ describe('Support page — FAQ accordion', () => {
     const user = userEvent.setup();
     renderApp(<Support />, '/support');
 
-    const firstQuestion = screen.getByRole('button', { name: /Is DUOMI a real brand/ });
-    const secondQuestion = screen.getByRole('button', { name: /How do I set up my DUOMI for the first time/ });
+    const firstQuestion = screen.getByRole('button', { name: /What is Duomi?/ });
+    const secondQuestion = screen.getByRole('button', { name: /How do I set up my Duomi for the first time/ });
 
     // First item is open by default.
     expect(firstQuestion).toHaveAttribute('aria-expanded', 'true');
@@ -38,7 +38,7 @@ describe('Support page — FAQ accordion', () => {
 
   it('answers are labelled and linked for screen readers', () => {
     renderApp(<Support />, '/support');
-    const firstQuestion = screen.getByRole('button', { name: /Is DUOMI a real brand/ });
+    const firstQuestion = screen.getByRole('button', { name: /What is Duomi?/ });
     const answerId = firstQuestion.getAttribute('aria-controls');
     expect(answerId).toBeTruthy();
     const answer = document.getElementById(answerId as string);
@@ -47,8 +47,21 @@ describe('Support page — FAQ accordion', () => {
     expect(answer?.getAttribute('aria-labelledby')).toBe(firstQuestion.id);
   });
 
-  it('warranty section stays honest about the fictional brand', () => {
+  it('shows the warranty terms from the design (24 / 12 / 30)', () => {
     renderApp(<Support />, '/support');
-    expect(screen.getByText(/no official warranty exists/i)).toBeInTheDocument();
+    expect(screen.getByText('24 months — robot')).toBeInTheDocument();
+    expect(screen.getByText('12 months — battery')).toBeInTheDocument();
+    expect(screen.getByText('30 days — wear parts')).toBeInTheDocument();
+    expect(screen.getAllByText(/starts on the day of delivery/i).length).toBeGreaterThan(0);
+  });
+
+  it('shows the six setup steps', () => {
+    renderApp(<Support />, '/support');
+    expect(screen.getByText('Place the dock.')).toBeInTheDocument();
+    expect(screen.getByText('Charge the robot.')).toBeInTheDocument();
+    expect(screen.getByText('Clear the floor.')).toBeInTheDocument();
+    expect(screen.getByText('Connect the app.')).toBeInTheDocument();
+    expect(screen.getByText('Run the first clean.')).toBeInTheDocument();
+    expect(screen.getByText('Set a schedule.')).toBeInTheDocument();
   });
 });

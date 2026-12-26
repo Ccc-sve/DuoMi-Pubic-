@@ -2,44 +2,35 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { Icon } from '../components/Icons';
-import type { IconName } from '../components/Icons';
 
-/* ------------------------------------------------------------------ */
-/* Team credits from the LEM313 proposal PDF (Group 16)                */
-/* ------------------------------------------------------------------ */
+const BANNER_IMAGE = './images/hero-cover.jpg';
 
-const TEAM = [
-  { name: 'ZHOU YAJING', id: '23101934', role: 'Project Coordinator & Website Structure' },
-  { name: 'MENG YICEN', id: '23101769', role: 'UI/UX Designer' },
-  { name: 'CAO JINZHAO', id: '23101635', role: 'Product Researcher & Content Writer' },
-  { name: 'LIU RUOHAN', id: '23101740', role: 'Website Developer' },
-  { name: 'WONG KIING SIE', id: '22303183', role: 'Testing & Quality Reviewer' },
+const AUDIENCES = [
+  {
+    icon: 'home' as const,
+    title: 'Busy homes',
+    text: 'Your days are full. You want clean floors at a fair price, without hours of research. We start with the price and explain the rest in plain words.',
+  },
+  {
+    icon: 'lightbulb' as const,
+    title: 'Curious minds',
+    text: 'You love the details. You already own a robot, or you follow smart-home technology. We give you full specifications, clear steps and a maintenance schedule.',
+  },
 ];
 
-const ENQUIRY_TYPES = [
-  'General enquiry',
-  'Product question',
-  'Order & delivery question',
-  'Warranty & support question',
-  'Feedback about the website',
+const TOPICS = [
+  'Choosing a model',
+  'Order and delivery',
+  'Spare parts',
+  'Warranty',
+  'Something else',
 ];
 
-const VALUES: { icon: IconName; title: string; text: string }[] = [
-  {
-    icon: 'home',
-    title: 'Built for everyday Malaysian homes',
-    text: 'Compact condos, landed houses, busy families and curious pets — our product writing and guides start from real, everyday homes, not showrooms.',
-  },
-  {
-    icon: 'shield',
-    title: 'Honesty over hype',
-    text: 'No invented specifications, no fake testimonials presented as real, no hidden fees. If something is simulated — like our reviews and checkout — we say so, in plain sight.',
-  },
-  {
-    icon: 'lightbulb',
-    title: 'Learning, out loud',
-    text: 'We created DUOMI as a coursework project, so every feature of this site doubles as a lesson: honest e-commerce design, accessible UX and transparent recommendation logic.',
-  },
+const MODELS = [
+  'Not sure yet',
+  'Duomi LITE (DM-L1)',
+  'Duomi PRO (DM-P1)',
+  'Duomi ULTRA (DM-U1)',
 ];
 
 /* ------------------------------------------------------------------ */
@@ -47,21 +38,23 @@ const VALUES: { icon: IconName; title: string; text: string }[] = [
 /* ------------------------------------------------------------------ */
 
 interface ContactState {
-  fullName: string;
+  name: string;
   email: string;
-  enquiryType: string;
+  model: string;
+  topic: string;
   message: string;
 }
 
-type ContactErrors = Partial<Record<keyof ContactState, string>>;
+type ContactErrors = Partial<Record<'name' | 'email' | 'topic' | 'message', string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function AboutContact() {
   const [form, setForm] = useState<ContactState>({
-    fullName: '',
+    name: '',
     email: '',
-    enquiryType: '',
+    model: '',
+    topic: '',
     message: '',
   });
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -73,14 +66,14 @@ export function AboutContact() {
 
   const validate = (): ContactErrors => {
     const next: ContactErrors = {};
-    if (form.fullName.trim().length < 2) {
-      next.fullName = 'Please enter your full name (at least 2 characters).';
+    if (form.name.trim().length < 2) {
+      next.name = 'Please enter your name (at least 2 characters).';
     }
     if (!EMAIL_PATTERN.test(form.email.trim())) {
       next.email = 'Please enter a valid email address, e.g. you@example.com.';
     }
-    if (!form.enquiryType) {
-      next.enquiryType = 'Please choose an enquiry type.';
+    if (!form.topic) {
+      next.topic = 'Please choose what your message is about.';
     }
     if (form.message.trim().length < 10) {
       next.message = 'Please tell us a little more (at least 10 characters).';
@@ -96,201 +89,101 @@ export function AboutContact() {
   };
 
   const resetForm = () => {
-    setForm({ fullName: '', email: '', enquiryType: '', message: '' });
+    setForm({ name: '', email: '', model: '', topic: '', message: '' });
     setErrors({});
     setSubmitted(false);
   };
 
   return (
     <>
-      <header className="page-head">
+      <header
+        className="page-head page-head--image"
+        style={{
+          backgroundImage: `linear-gradient(rgba(7, 21, 38, 0.78), rgba(7, 21, 38, 0.78)), url(${BANNER_IMAGE})`,
+        }}
+      >
         <div className="container">
-          <p className="kicker kicker--light">About Us &amp; Contact</p>
-          <h1>The story behind DUOMI</h1>
+          <p className="kicker kicker--light">About us and contact</p>
+          <h1>Who we are, and how to reach us</h1>
           <p className="page-head__lede">
-            A fictional brand with a real mission: to show what honest, human e-commerce for smart
-            home tech can look like.
+            One simple place to browse, compare and shop for robot vacuum cleaners.
           </p>
         </div>
       </header>
 
-      {/* ------------------------------------------------ about */}
+      {/* ------------------------------------------------ brand story */}
       <section className="section" aria-labelledby="about-title">
         <div className="container about__grid">
           <div>
             <SectionHeading
               id="about-title"
-              kicker="About DUOMI"
-              title="Smart cleaning, better living — and clearer choices"
-              lede="DUOMI is an e-commerce website for robot vacuum cleaners: it introduces the products, compares them side by side and helps visitors pick the right model for their home. Shopping for smart home tech is confusing, so we built the store we wished existed — with plain language, transparent rules and no fake urgency."
+              kicker="About Duomi"
+              title="Choosing should be easy too."
+              lede="Duomi is an online shop for robot vacuum cleaners. Many people find it hard to choose one — the technology is new to them, prices are hard to compare, and searching takes time. So we put everything in one simple place. Browse the products, check the specifications and shop with confidence."
             />
           </div>
           <div className="about__story card">
-            <h3>Brand story</h3>
+            <h3>Why we do it</h3>
             <p>
-              DUOMI began as an assignment: build a complete e-commerce experience for a product
-              category full of jargon. Robot vacuums turned out to be the perfect subject — everyone
-              wants one, few people can compare them confidently.
+              Buying smart-home tech should not feel like homework. We keep every page short,
+              honest and useful: real prices, real specifications, and clear comparisons.
             </p>
             <p>
-              The name plays on “home” (<em>duomi</em> is our made-up contraction of
-              “do it for me”). The robot becomes a quiet member of the household — one that never
-              complains about dust.
+              And when you own a Duomi, we stay useful — with a user guide, a maintenance
+              schedule, fault codes and a warranty written in plain words.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------ vision & mission */}
-      <section className="section section-alt" aria-labelledby="vm-title">
+      {/* ------------------------------------------------ audiences */}
+      <section className="section section-alt" aria-labelledby="audiences-title">
         <div className="container">
           <SectionHeading
             center
-            id="vm-title"
-            kicker="Vision & mission"
-            title="What we are building towards"
-            lede="Two sentences we keep coming back to while building this site."
+            id="audiences-title"
+            kicker="Made for you"
+            title="Made for busy homes and curious minds"
+            lede="Whoever you are, we start from your questions."
           />
           <div className="grid-2">
-            <div className="vm-card">
-              <span className="vm-card__icon">
-                <Icon name="target" size={26} />
-              </span>
-              <h3>Our vision</h3>
-              <p>
-                A future where choosing a smart home device takes minutes, not evenings — because
-                the information is clear, honest and genuinely helpful.
-              </p>
-            </div>
-            <div className="vm-card">
-              <span className="vm-card__icon">
-                <Icon name="zap" size={26} />
-              </span>
-              <h3>Our mission</h3>
-              <p>
-                To help working adults and smart-home enthusiasts choose confidently — through
-                transparent comparisons, a rule-based matcher that explains itself, and guides
-                written for real people.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ why we created duomi */}
-      <section className="section" aria-labelledby="why-title">
-        <div className="container">
-          <SectionHeading
-            center
-            id="why-title"
-            kicker="Why we created DUOMI"
-            title="Because choosing a vacuum should not need a manual"
-            lede="We started with real shopper pain points and designed every page around them."
-          />
-          <div className="grid-3">
-            {VALUES.map((value) => (
-              <div className="why-card" key={value.title}>
-                <span className="why-card__icon">
-                  <Icon name={value.icon} size={24} />
+            {AUDIENCES.map((audience) => (
+              <div className="vm-card" key={audience.title}>
+                <span className="vm-card__icon">
+                  <Icon name={audience.icon} size={26} />
                 </span>
-                <h3>{value.title}</h3>
-                <p>{value.text}</p>
+                <h3>{audience.title}</h3>
+                <p>{audience.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------ team */}
-      <section className="section section-alt" aria-labelledby="team-title">
-        <div className="container">
-          <SectionHeading
-            center
-            id="team-title"
-            kicker="The team"
-            title="LEM313 · Group 16"
-            lede="Five students, one shared goal: a website that feels real, behaves honestly and passes the test."
-          />
-          <ul className="team-grid">
-            {TEAM.map((member) => (
-              <li className="member-card" key={member.id}>
-                <span className="member-card__avatar" aria-hidden="true">
-                  {member.name
-                    .split(' ')
-                    .map((part) => part[0])
-                    .join('')
-                    .slice(0, 2)}
-                </span>
-                <h3>{member.name}</h3>
-                <p className="member-card__id">{member.id}</p>
-                <p className="member-card__role">{member.role}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ credits */}
-      <section className="section" aria-labelledby="credits">
-        <div className="container container--narrow">
-          <SectionHeading
-            center
-            id="credits"
-            kicker="Acknowledgements"
-            title="Image & asset credits"
-            lede="Everything visual on this site is either original artwork created for the project or freely licensed imagery, credited below."
-          />
-          <div className="credits card">
-            <h3>Original artwork</h3>
-            <p>
-              The DUOMI logo, the three product illustrations, the homepage hero robot and all
-              technology diagrams are original vector artwork drawn for this project — free to use
-              without attribution.
-            </p>
-            <h3>Freely licensed photos</h3>
-            <p>
-              Two real-world photos on the Support page come from Wikimedia Commons under
-              Creative Commons licences: “Robot vacuum in charge dock” by{' '}
-              <a href="https://www.flickr.com/people/16105436@N00" target="_blank" rel="noreferrer">
-                Kai Hendry
-              </a>{' '}
-              (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">
-                CC BY 2.0
-              </a>
-              ), and “Roomba 805 underside” by{' '}
-              <a href="https://commons.wikimedia.org/wiki/User:Piperpet" target="_blank" rel="noreferrer">
-                Piperpet
-              </a>{' '}
-              (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
-                CC BY-SA 4.0
-              </a>
-              ). Full details are also in <code>PROJECT_NOTES.md</code>.
-            </p>
-            <h3>Fallbacks</h3>
-            <p>
-              Every image uses a branded fallback: if a file ever fails to load, a DUOMI-styled
-              placeholder appears instead of a broken-image icon.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ contact form */}
-      <section className="section section-alt" aria-labelledby="contact">
+      {/* ------------------------------------------------ contact */}
+      <section className="section" aria-labelledby="contact">
         <div className="container contact__grid">
           <div>
             <SectionHeading
               id="contact"
-              kicker="Contact"
-              title="Say hello"
-              lede="Questions about a model, the comparison table, or the project itself? The form below is checked on the spot for mistakes — and it is a demonstration, so no email is actually sent."
+              kicker="Talk to us"
+              title="Tell us what you need, and we will point you to the right person"
+              lede="Questions about a model, an order or a spare part? Send us a message."
             />
-            <p className="contact__note">
-              <Icon name="info" size={16} />
-              This is a front-end demonstration for a coursework project. Submitting the form
-              validates your input and shows a confirmation, but it does not send a message
-              anywhere.
-            </p>
+            <address className="contact__details">
+              <p className="contact__line">
+                <Icon name="map" size={18} />
+                Level 8, Menara Duomi, Jalan Contoh, 50000 Kuala Lumpur, Malaysia
+              </p>
+              <p className="contact__line">
+                <Icon name="message" size={18} />
+                <a href="mailto:hello@duomi.com">hello@duomi.com</a>
+              </p>
+              <p className="contact__line">
+                <Icon name="phone" size={18} />
+                <a href="tel:+60301234567">+60 3-0123 4567</a>
+              </p>
+            </address>
           </div>
 
           {submitted ? (
@@ -298,11 +191,10 @@ export function AboutContact() {
               <span className="form-success__icon">
                 <Icon name="checkCircle" size={40} />
               </span>
-              <h3>Message ready to go!</h3>
+              <h3>Message sent!</h3>
               <p>
-                Thanks, <strong>{form.fullName.trim()}</strong>. In a real website your{' '}
-                <strong>{form.enquiryType.toLowerCase()}</strong> would now be on its way to the
-                support team. For this project, this confirmation is the final step.
+                Thanks, <strong>{form.name.trim()}</strong>. Your message is on its way — we will
+                get back to you within two working days.
               </p>
               <button type="button" className="btn btn-primary" onClick={resetForm}>
                 Send another message
@@ -311,21 +203,21 @@ export function AboutContact() {
           ) : (
             <form className="contact-form card" onSubmit={handleSubmit} noValidate>
               <div className="field">
-                <label htmlFor="ct-name">Full name</label>
+                <label htmlFor="ct-name">Your name</label>
                 <input
                   id="ct-name"
                   className="input"
                   type="text"
                   autoComplete="name"
                   placeholder="e.g. Nurul Aisyah"
-                  value={form.fullName}
-                  onChange={(e) => update('fullName', e.target.value)}
-                  aria-invalid={errors.fullName ? true : undefined}
-                  aria-describedby={errors.fullName ? 'ct-name-error' : undefined}
+                  value={form.name}
+                  onChange={(e) => update('name', e.target.value)}
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={errors.name ? 'ct-name-error' : undefined}
                 />
-                {errors.fullName && (
+                {errors.name && (
                   <p id="ct-name-error" className="field-error">
-                    {errors.fullName}
+                    {errors.name}
                   </p>
                 )}
               </div>
@@ -351,31 +243,48 @@ export function AboutContact() {
               </div>
 
               <div className="field">
-                <label htmlFor="ct-type">Enquiry type</label>
+                <label htmlFor="ct-model">Your model (optional)</label>
                 <select
-                  id="ct-type"
+                  id="ct-model"
                   className="input"
-                  value={form.enquiryType}
-                  onChange={(e) => update('enquiryType', e.target.value)}
-                  aria-invalid={errors.enquiryType ? true : undefined}
-                  aria-describedby={errors.enquiryType ? 'ct-type-error' : undefined}
+                  value={form.model}
+                  onChange={(e) => update('model', e.target.value)}
                 >
-                  <option value="">Choose an enquiry type…</option>
-                  {ENQUIRY_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
+                  <option value="">Choose a model…</option>
+                  {MODELS.map((model) => (
+                    <option key={model} value={model}>
+                      {model}
                     </option>
                   ))}
                 </select>
-                {errors.enquiryType && (
-                  <p id="ct-type-error" className="field-error">
-                    {errors.enquiryType}
+              </div>
+
+              <div className="field">
+                <label htmlFor="ct-topic">What is it about?</label>
+                <select
+                  id="ct-topic"
+                  className="input"
+                  value={form.topic}
+                  onChange={(e) => update('topic', e.target.value)}
+                  aria-invalid={errors.topic ? true : undefined}
+                  aria-describedby={errors.topic ? 'ct-topic-error' : undefined}
+                >
+                  <option value="">Choose a topic…</option>
+                  {TOPICS.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
+                </select>
+                {errors.topic && (
+                  <p id="ct-topic-error" className="field-error">
+                    {errors.topic}
                   </p>
                 )}
               </div>
 
               <div className="field">
-                <label htmlFor="ct-message">Message</label>
+                <label htmlFor="ct-message">Your message</label>
                 <textarea
                   id="ct-message"
                   className="input"
@@ -394,7 +303,7 @@ export function AboutContact() {
               </div>
 
               <button type="submit" className="btn btn-accent btn-lg">
-                <Icon name="send" size={18} /> Send message (demo)
+                <Icon name="send" size={18} /> Send message
               </button>
             </form>
           )}

@@ -89,18 +89,18 @@ describe('product search and filtering (specification §4)', () => {
     expect(results.map((p) => p.id)).toEqual(['ultra']);
   });
 
-  it('filters by price band "Below RM600"', () => {
-    const results = filterProducts(PRODUCTS, { search: '', price: 'under600', features: [] });
+  it('filters by price band "Below RM500"', () => {
+    const results = filterProducts(PRODUCTS, { search: '', price: 'under500', features: [] });
     expect(results.map((p) => p.id)).toEqual(['lite']);
   });
 
-  it('filters by price band "RM600 – RM1,500"', () => {
+  it('filters by price band "RM500 – RM1,000"', () => {
     const results = filterProducts(PRODUCTS, { search: '', price: 'mid', features: [] });
     expect(results.map((p) => p.id)).toEqual(['pro']);
   });
 
-  it('filters by price band "Above RM1,500"', () => {
-    const results = filterProducts(PRODUCTS, { search: '', price: 'over1500', features: [] });
+  it('filters by price band "Above RM1,000"', () => {
+    const results = filterProducts(PRODUCTS, { search: '', price: 'over1000', features: [] });
     expect(results.map((p) => p.id)).toEqual(['ultra']);
   });
 
@@ -121,7 +121,7 @@ describe('product search and filtering (specification §4)', () => {
   });
 
   it('exposes every filter the UI needs', () => {
-    expect(PRICE_FILTERS.map((f) => f.id)).toEqual(['all', 'under600', 'mid', 'over1500']);
-    expect(FEATURE_FILTERS.map((f) => f.id)).toEqual(['app', 'lidar', 'avoid', 'ai', 'dust', 'mop']);
+    expect(PRICE_FILTERS.map((f) => f.id)).toEqual(['all', 'under500', 'mid', 'over1000']);
+    expect(FEATURE_FILTERS.map((f) => f.id)).toEqual(['app', 'lidar', 'avoid', 'mop', 'dust']);
   });
 });

@@ -1,127 +1,115 @@
 import type { FaqItem } from '../types';
 
 /**
- * Support-page FAQ. These questions and answers are written for this
- * coursework project. Answers stay general on purpose: DUOMI is a fictional
- * brand, so we do not invent official specifications, warranty periods or
- * policies that a real company would publish.
+ * Support-page FAQ. Answers follow the approved design copy: delivery costs
+ * RM12 (free when you spend RM200 or more), warranty 24/12/30 months, and
+ * contact details hello@duomi.com / +60 3-0123 4567.
  */
 export const FAQS: FaqItem[] = [
   {
     id: 'what-is-duomi',
-    category: 'About the project',
-    question: 'Is DUOMI a real brand? Can I really buy from this website?',
+    category: 'About Duomi',
+    question: 'What is Duomi?',
     answer:
-      'DUOMI is a fictional brand created for the LEM313 Assignment 2 website project (Group 16). ' +
-      'The website is a working simulation of an e-commerce experience: browsing, filtering, comparing, ' +
-      'recommendations, the shopping cart and the checkout flow all actually function — but no real ' +
-      'orders are taken, no payments are processed, and you should never enter real card details.',
+      'Duomi is an online shop for robot vacuum cleaners. We put the products, the ' +
+      'specifications and the comparison tools in one simple place, so you can browse, ' +
+      'compare and shop with confidence.',
   },
   {
     id: 'first-setup',
     category: 'Setup & app',
-    question: 'How do I set up my DUOMI for the first time?',
+    question: 'How do I set up my Duomi for the first time?',
     answer:
-      'Place the charging dock against a wall with a little open space on both sides, plug it in and ' +
-      'set your DUOMI on it to charge. Then download the DUOMI app and follow the in-app pairing guide. ' +
-      'It will walk you through Wi-Fi setup, a quick tour of your home and your first cleaning run. ' +
-      'The full steps are in the User Guide section on this page.',
+      'Follow the six steps in the user guide on this page: place the dock, charge the robot, ' +
+      'clear the floor, connect the app, run the first clean and set a schedule. It takes ' +
+      'about fifteen minutes from unboxing to the first run.',
   },
   {
     id: 'connect-app',
     category: 'Setup & app',
-    question: 'How do I connect my DUOMI to the app?',
+    question: 'How do I connect my Duomi to the app?',
     answer:
-      'Install the DUOMI app on your phone, create an account and tap "Add a device". Keep your phone ' +
-      'on the same Wi-Fi network as the robot and follow the on-screen steps — the app will find your ' +
-      'DUOMI and pair with it. Once connected you can start and pause cleaning, set schedules and watch ' +
-      'the cleaning map fill in, from anywhere.',
+      'Download the Duomi app, create an account and tap "Add a device". Keep your phone ' +
+      'on the same Wi-Fi network as the robot and follow the on-screen steps. Once paired, ' +
+      'you can start and pause cleaning, set schedules and watch the map fill in from anywhere.',
   },
   {
     id: 'which-model',
     category: 'Choosing a model',
-    question: 'Which DUOMI model should I choose?',
+    question: 'Which Duomi is best for me?',
     answer:
-      'That depends on your budget, your home and how hands-off you want to be. The LITE (RM499) covers ' +
-      'basic cleaning with app control. The PRO (RM999) adds LiDAR navigation and obstacle avoidance. ' +
-      'The ULTRA (RM1,999) adds AI navigation, automatic dust collection and automatic mop cleaning. ' +
-      'For a personalised answer, try Smart Model Matching on the Compare Models page — it takes about a minute.',
-  },
-  {
-    id: 'floors',
-    category: 'Choosing a model',
-    question: 'Can the DUOMI clean both carpets and hard floors?',
-    answer:
-      'DUOMI models are designed for everyday household floors such as tiles, hardwood and laminate, ' +
-      'and they glide over low-pile rugs without trouble. For very thick carpets, tasselled rugs or ' +
-      'raised thresholds, the User Guide has simple preparation tips — a minute of tidying helps every ' +
-      'robot vacuum do its best work.',
+      'It depends on your home and how hands-off you want to be. The LITE (RM499) covers the ' +
+      'basics with app control and schedules. The PRO (RM999) adds a LiDAR map and obstacle ' +
+      'avoidance. The ULTRA (RM1,999) vacuums and mops, then empties its own dust and washes ' +
+      'its own mop. For a personalised answer, try Smart Model Matching on the Compare models page.',
   },
   {
     id: 'wifi',
     category: 'Setup & app',
-    question: 'Does the DUOMI need Wi-Fi to work?',
+    question: 'Can I use it without Wi-Fi?',
     answer:
-      'App control — scheduling, remote start, room targeting and the cleaning map — needs a home Wi-Fi ' +
-      'connection. The Getting Started and Connecting to the App sections of the User Guide explain the ' +
-      'setup, and the app will help you troubleshoot common connection issues.',
+      'You can start a quick clean from the button on the robot without Wi-Fi. App control — ' +
+      'schedules, room selection, maps and voice control — needs a home Wi-Fi connection.',
   },
   {
     id: 'obstacles',
     category: 'Everyday use',
-    question: 'Will the robot avoid my cables, shoes and pet bowls?',
+    question: 'Will it avoid my cables, shoes and pet bowls?',
     answer:
-      'The PRO and ULTRA include obstacle avoidance, and the ULTRA adds AI recognition to steer around ' +
-      'everyday objects like cables, shoes and pet bowls. The LITE is a basic cleaner, so it does best ' +
-      'on a reasonably tidy floor — a quick pick-up of loose cables before a run makes a big difference ' +
-      'for any robot vacuum.',
+      'The PRO and ULTRA see everyday objects and steer around them, and the ULTRA adds AI ' +
+      'recognition. The LITE is a basic cleaner, so it does best on a reasonably tidy floor — ' +
+      'a quick pick-up of loose cables before a run helps any robot do its best work.',
   },
   {
     id: 'filter-care',
     category: 'Maintenance',
-    question: 'How often should I clean or replace the filters?',
+    question: 'When should I replace the filters and brushes?',
     answer:
-      'As general care advice: check the filter every few weeks, tap out loose dust and rinse it when ' +
-      'it looks dusty, letting it dry fully before use. Replace the filter when it stays grey after ' +
-      'cleaning or no longer fits snugly. The Filter Maintenance section of the User Guide has the ' +
-      'step-by-step routine.',
+      'As a general guide: side brushes every 3–6 months, the main brush every 6–12 months, ' +
+      'washable filters every 6 months, mop pads every 3 months, and dock dust bags about ' +
+      'every 60 days. The maintenance schedule in the user guide keeps track of it for you.',
   },
   {
-    id: 'mop-care',
+    id: 'spare-parts',
     category: 'Maintenance',
-    question: 'How do I maintain the mop?',
+    question: 'Can I order spare parts?',
     answer:
-      'On the ULTRA, the station cleans and dries the mop pad automatically after mopping runs, so you ' +
-      'only need to check it occasionally and swap in a fresh pad when it wears. On models without a ' +
-      'mop (LITE and PRO), there is nothing to maintain. The Mop Maintenance section of the User Guide ' +
-      'covers the routine.',
-  },
-  {
-    id: 'warranty',
-    category: 'About the project',
-    question: 'What warranty does DUOMI offer?',
-    answer:
-      'Because DUOMI is a fictional brand created for coursework, there is no official warranty. The ' +
-      'Warranty section on this page explains what warranty information typically covers, so you can see ' +
-      'how a real product page handles it. For any real purchase, always check the manufacturer\u2019s ' +
-      'official warranty policy.',
+      'Yes. Our spare parts range covers every model: side brushes, the main brush, washable ' +
+      'filters, dock dust bags and mop pads. Each part lists which models it fits and how ' +
+      'often to replace it.',
   },
   {
     id: 'delivery',
-    category: 'About the project',
-    question: 'Do you deliver across Malaysia?',
+    category: 'Order & delivery',
+    question: 'How much is delivery?',
     answer:
-      'This is a simulated store, so no real delivery takes place. The checkout flow demonstrates what ' +
-      'a Malaysian delivery experience would look like — a delivery address form, an order summary and ' +
-      'an order confirmation — but it never creates a real order.',
+      'Delivery costs RM12, and it is free when you spend RM200 or more. We deliver across ' +
+      'Peninsular and East Malaysia.',
   },
   {
     id: 'payment',
-    category: 'About the project',
-    question: 'Is payment really processed at checkout?',
+    category: 'Order & delivery',
+    question: 'Can I pay by card?',
     answer:
-      'No. The checkout is a demonstration only: it shows an order summary and a confirmation screen, ' +
-      'but no payment is collected and no real transaction happens. Please never enter real payment ' +
-      'information on this website.',
+      'Yes. At checkout you can pay by credit or debit card, online banking or e-wallet. ' +
+      'Payment is collected securely when you place your order.',
+  },
+  {
+    id: 'warranty',
+    category: 'Warranty',
+    question: 'What warranty does Duomi offer?',
+    answer:
+      'The robot is covered for 24 months and the battery for 12 months. Mop pads, brushes ' +
+      'and other wear parts are covered for 30 days. Coverage starts on the day of delivery, ' +
+      'and the warranty section on this page explains how to claim and your rights.',
+  },
+  {
+    id: 'how-often',
+    category: 'Everyday use',
+    question: 'How often should I run my Duomi?',
+    answer:
+      'That is up to you. Most people set a schedule — daily for busy homes with pets, or a ' +
+      'few times a week for quieter ones. Pick the days and times in the app, and Duomi ' +
+      'starts by itself.',
   },
 ];
