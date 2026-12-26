@@ -7,6 +7,7 @@ import { useCart } from './context/CartContext';
 import { useI18n } from './i18n';
 import { Home } from './pages/Home';
 import { Products } from './pages/Products';
+import { ProductDetail } from './pages/ProductDetail';
 import { CompareModels } from './pages/CompareModels';
 import { SmartTechnology } from './pages/SmartTechnology';
 import { Reviews } from './pages/Reviews';
@@ -32,6 +33,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/compare" element={<CompareModels />} />
           <Route path="/technology" element={<SmartTechnology />} />
           <Route path="/reviews" element={<Reviews />} />

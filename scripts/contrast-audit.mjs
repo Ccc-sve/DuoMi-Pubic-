@@ -1,4 +1,4 @@
-﻿// WCAG AA contrast audit for the DUOMI site.
+// WCAG AA contrast audit for the DUOMI site.
 // Loads every page (plus key interaction states) in Chromium, computes the
 // real text/background contrast ratio for every visible text element and
 // reports anything below WCAG AA (4.5:1 normal text, 3:1 large text).
@@ -181,13 +181,14 @@ for (const viewport of [
     await page.waitForTimeout(900);
     await auditState(page, 'desktop compare result');
 
-    // product modal
+    // product detail page
     await page.evaluate(() => { window.location.hash = '#/products'; });
     await page.waitForTimeout(600);
-    await page.getByRole('button', { name: 'View Details' }).first().click();
+    await page.getByRole('link', { name: 'View Details' }).first().click();
     await page.waitForTimeout(500);
-    await auditState(page, 'desktop product modal');
-    await page.keyboard.press('Escape');
+    await auditState(page, 'desktop product detail');
+    await page.evaluate(() => { window.location.hash = '#/products'; });
+    await page.waitForTimeout(600);
 
     // cart drawer with item + checkout phase
     await page.getByRole('button', { name: /Add to Cart/i }).first().click();

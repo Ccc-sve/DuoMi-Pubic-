@@ -136,6 +136,7 @@ export const en: Record<string, string | string[]> = {
 
   /* product cards & modal */
   'card.viewDetails': 'View Details',
+  'detail.backToProducts': 'Back to products',
   'card.addToCart': 'Add to Cart',
   'card.added': 'Added',
   'card.announce': '{name} added to your cart.',

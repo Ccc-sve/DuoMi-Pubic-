@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { Product } from '../types';
 import { formatRM } from '../data/products';
 import { useCart } from '../context/CartContext';
@@ -6,7 +7,6 @@ import { useI18n } from '../i18n';
 import { Icon } from './Icons';
 import { Img } from './Img';
 import { Rating } from './Rating';
-import { ProductModal } from './ProductModal';
 
 interface ProductCardProps {
   product: Product;
@@ -19,7 +19,6 @@ interface ProductCardProps {
 export function ProductCard({ product, badge, highlighted = false }: ProductCardProps) {
   const { addToCart } = useCart();
   const { t, ta } = useI18n();
-  const [modalOpen, setModalOpen] = useState(false);
   const [added, setAdded] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 
@@ -67,9 +66,9 @@ export function ProductCard({ product, badge, highlighted = false }: ProductCard
         </ul>
 
         <div className="p-card__actions">
-          <button type="button" className="btn btn-outline" onClick={() => setModalOpen(true)}>
+          <Link to={`/products/${product.id}`} className="btn btn-outline">
             {t('card.viewDetails')}
-          </button>
+          </Link>
           <button
             type="button"
             className={`btn btn-accent${added ? ' btn--added' : ''}`}
@@ -80,8 +79,6 @@ export function ProductCard({ product, badge, highlighted = false }: ProductCard
           </button>
         </div>
       </div>
-
-      {modalOpen && <ProductModal product={product} onClose={() => setModalOpen(false)} />}
     </article>
   );
 }

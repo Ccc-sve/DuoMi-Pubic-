@@ -128,6 +128,7 @@ export const ms: Record<string, string | string[]> = {
   'feature.dust': 'Kosongkan habuk sendiri',
 
   'card.viewDetails': 'Lihat Butiran',
+  'detail.backToProducts': 'Kembali ke produk',
   'card.addToCart': 'Tambah ke Troli',
   'card.added': 'Ditambah',
   'card.announce': '{name} ditambah ke troli anda.',

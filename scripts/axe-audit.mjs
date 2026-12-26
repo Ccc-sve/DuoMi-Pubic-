@@ -1,4 +1,4 @@
-﻿// Full accessibility audit with axe-core (WCAG 2.0/2.1/2.2 A + AA rules).
+// Full accessibility audit with axe-core (WCAG 2.0/2.1/2.2 A + AA rules).
 // Runs against the production preview on every page and key interaction state.
 //
 // Usage: pnpm run preview (in another terminal), then: node scripts/axe-audit.mjs
@@ -69,13 +69,14 @@ for (const viewport of [
     await page.waitForTimeout(900);
     await runAxe(page, 'desktop compare result');
 
-    // product modal
+    // product detail page
     await page.evaluate(() => { window.location.hash = '#/products'; });
     await page.waitForTimeout(600);
-    await page.getByRole('button', { name: 'View Details' }).first().click();
+    await page.getByRole('link', { name: 'View Details' }).first().click();
     await page.waitForTimeout(500);
-    await runAxe(page, 'desktop product modal');
-    await page.keyboard.press('Escape');
+    await runAxe(page, 'desktop product detail');
+    await page.evaluate(() => { window.location.hash = '#/products'; });
+    await page.waitForTimeout(600);
 
     // cart drawer + checkout
     await page.getByRole('button', { name: /Add to Cart/i }).first().click();

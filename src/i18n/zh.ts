@@ -120,6 +120,7 @@ export const zh: Record<string, string | string[]> = {
   'feature.dust': '会自己倒垃圾',
 
   'card.viewDetails': '查看详情',
+  'detail.backToProducts': '返回产品列表',
   'card.addToCart': '加入购物车',
   'card.added': '已加入',
   'card.announce': '{name} 已加入购物车。',
