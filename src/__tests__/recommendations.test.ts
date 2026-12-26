@@ -57,7 +57,7 @@ describe('Smart Model Matching — rule-based recommendation engine', () => {
     expect(result.topId).toBe('ultra');
     expect(result.alternativeId).toBe('pro');
     expect(result.overBudget).toBe(true);
-    expect(result.note).toContain('exceeds your budget');
+    expect(result.note.key).toBe('rec.noteOver');
   });
 
   it('applies the same special rule for the RM500–RM1,000 budget band', () => {
@@ -105,16 +105,23 @@ describe('Smart Model Matching — rule-based recommendation engine', () => {
     expect(result.overBudget).toBe(false);
   });
 
-  it('produces one matched-answer row per question', () => {
+  it('produces one matched-answer row per question, keyed by ids', () => {
     const result = getRecommendation(base);
     expect(result.matchedAnswers).toHaveLength(5);
-    const budgetRow = result.matchedAnswers.find((r) => r.question === 'What is your budget?');
-    expect(budgetRow?.answer).toBe('RM500 – RM1,000');
+    const budgetRow = result.matchedAnswers.find((r) => r.questionId === 'budget');
+    expect(budgetRow?.answerValue).toBe('mid');
     expect(budgetRow?.favours).toBe('pro');
-    const selfCleanRow = result.matchedAnswers.find(
-      (r) => r.question === 'Do you want self-cleaning features?'
-    );
+    const selfCleanRow = result.matchedAnswers.find((r) => r.questionId === 'selfClean');
     expect(selfCleanRow?.favours).toBe('lite');
+  });
+
+  it('returns structured reasons with translation keys', () => {
+    const result = getRecommendation(base);
+    expect(result.reasons).toHaveLength(4);
+    for (const reason of result.reasons) {
+      expect(typeof reason.key).toBe('string');
+    }
+    expect(result.note.key).toMatch(/^rec\.note/);
   });
 
   it('throws a helpful error for incomplete answers', () => {

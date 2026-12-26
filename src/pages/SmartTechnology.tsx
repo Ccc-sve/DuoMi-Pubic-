@@ -1,24 +1,24 @@
 import { Link } from 'react-router-dom';
-import { TECH_GLOSSARY, TECH_SECTIONS } from '../data/technology';
+import { TECH_GLOSSARY_IDS, TECH_SECTIONS } from '../data/technology';
 import { getProduct } from '../data/products';
 import { Img } from '../components/Img';
 import { Icon } from '../components/Icons';
+import { useI18n } from '../i18n';
 
 export function SmartTechnology() {
+  const { t } = useI18n();
+
   return (
     <>
       <header className="page-head">
         <div className="container">
-          <p className="kicker kicker--light">Smart technology</p>
-          <h1>See what each feature does, and what it does for you</h1>
-          <p className="page-head__lede">
-            Every technology explained in plain words — what it is, why it helps, and which
-            models have it.
-          </p>
+          <p className="kicker kicker--light">{t('tech.kicker')}</p>
+          <h1>{t('tech.title')}</h1>
+          <p className="page-head__lede">{t('tech.lede')}</p>
         </div>
       </header>
 
-      <section className="section" aria-label="Technology sections">
+      <section className="section" aria-label={t('tech.title')}>
         <div className="container">
           <div className="tech-list">
             {TECH_SECTIONS.map((section, index) => (
@@ -28,23 +28,23 @@ export function SmartTechnology() {
                 id={section.id}
               >
                 <div className="tech-row__media">
-                  <Img src={section.image} alt={section.alt} loading="lazy" />
+                  <Img src={section.image} alt={t(`tech.${section.id}.title`)} loading="lazy" />
                 </div>
                 <div className="tech-row__body">
-                  <p className="kicker">{section.kicker}</p>
-                  <h2>{section.title}</h2>
-                  <p>{section.explain}</p>
-                  <h3 className="tech-row__sub">Why it matters to you</h3>
+                  <p className="kicker">{t(`tech.${section.id}.kicker`)}</p>
+                  <h2>{t(`tech.${section.id}.title`)}</h2>
+                  <p>{t(`tech.${section.id}.explain`)}</p>
+                  <h3 className="tech-row__sub">{t('tech.why')}</h3>
                   <ul className="benefit-list">
-                    {section.benefits.map((benefit) => (
-                      <li key={benefit}>
+                    {[1, 2, 3].map((n) => (
+                      <li key={n}>
                         <Icon name="checkCircle" size={18} />
-                        <span>{benefit}</span>
+                        <span>{t(`tech.${section.id}.b${n}`)}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="tech-row__models">
-                    <span className="tech-row__models-label">Available on</span>
+                    <span className="tech-row__models-label">{t('tech.available')}</span>
                     {section.modelIds.map((id) => {
                       const product = getProduct(id);
                       return (
@@ -66,17 +66,17 @@ export function SmartTechnology() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="Technical words, made simple">
+      <section className="section section-alt" aria-label={t('tech.glossary.title')}>
         <div className="container">
-          <h2 className="glossary-title">Technical words, made simple</h2>
+          <h2 className="glossary-title">{t('tech.glossary.title')}</h2>
           <div className="grid-3">
-            {TECH_GLOSSARY.map((entry) => (
-              <div className="why-card" key={entry.term}>
+            {TECH_GLOSSARY_IDS.map((id) => (
+              <div className="why-card" key={id}>
                 <span className="why-card__icon">
                   <Icon name="book" size={24} />
                 </span>
-                <h3>{entry.term}</h3>
-                <p>{entry.definition}</p>
+                <h3>{t(`tech.glossary.${id}.term`)}</h3>
+                <p>{t(`tech.glossary.${id}`)}</p>
               </div>
             ))}
           </div>
@@ -85,11 +85,11 @@ export function SmartTechnology() {
 
       <section className="cta-band">
         <div className="container cta-band__inner">
-          <h2>Know what you need?</h2>
-          <p>See every model side by side, or let five questions point you to the right one.</p>
+          <h2>{t('tech.cta.title')}</h2>
+          <p>{t('tech.cta.text')}</p>
           <div className="cta-band__actions">
             <Link to="/compare" className="btn btn-accent btn-lg">
-              Compare the models
+              {t('tech.cta.button')}
             </Link>
           </div>
         </div>

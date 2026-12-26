@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import {
-  QUESTIONS,
-  getRecommendation,
-} from '../data/recommendations';
+import { QUESTIONS, getRecommendation } from '../data/recommendations';
 import type { Answers, RecommendationResult } from '../data/recommendations';
+import { useI18n } from '../i18n';
 import { Icon } from './Icons';
 
 interface RecommendationFormProps {
   onResult: (result: RecommendationResult) => void;
+  /** Pre-fill the form (e.g. answers restored from LocalStorage). */
+  initialAnswers?: Partial<Answers>;
 }
 
 /**
@@ -16,8 +16,9 @@ interface RecommendationFormProps {
  * The button stays disabled until every question is answered, and a live
  * progress line tells the user how far along they are.
  */
-export function RecommendationForm({ onResult }: RecommendationFormProps) {
-  const [answers, setAnswers] = useState<Partial<Answers>>({});
+export function RecommendationForm({ onResult, initialAnswers = {} }: RecommendationFormProps) {
+  const { t } = useI18n();
+  const [answers, setAnswers] = useState<Partial<Answers>>(initialAnswers);
 
   const answeredCount = QUESTIONS.filter((q) => Boolean(answers[q.id])).length;
   const complete = answeredCount === QUESTIONS.length;
@@ -33,14 +34,14 @@ export function RecommendationForm({ onResult }: RecommendationFormProps) {
   };
 
   return (
-    <form className="matcher" onSubmit={handleSubmit} aria-label="Smart Model Matching questionnaire">
+    <form className="matcher" onSubmit={handleSubmit} aria-label={t('matcher.title')}>
       <div className="matcher__head">
-        <h3>Smart Model Matching</h3>
-        <p>Answer a few questions and we will recommend the best robot vacuum for you.</p>
+        <h3>{t('matcher.title')}</h3>
+        <p>{t('matcher.intro')}</p>
         <p className="matcher__progress" aria-live="polite">
           <span className="matcher__progress-bar" style={{ width: `${(answeredCount / QUESTIONS.length) * 100}%` }} />
           <span className="matcher__progress-text">
-            {answeredCount} of {QUESTIONS.length} questions answered
+            {t('matcher.progress', { answered: answeredCount, total: QUESTIONS.length })}
           </span>
         </p>
       </div>
@@ -51,27 +52,24 @@ export function RecommendationForm({ onResult }: RecommendationFormProps) {
             <span className="q__num" aria-hidden="true">
               {index + 1}
             </span>
-            <span>{question.question}</span>
+            <span>{t(`q.${question.id}`)}</span>
           </legend>
-          <p className="q__hint">{question.hint}</p>
+          <p className="q__hint">{t(`q.${question.id}.hint`)}</p>
           <div className="q__options">
-            {question.options.map((option) => {
-              const checked = answers[question.id] === option.value;
+            {question.values.map((value) => {
+              const checked = answers[question.id] === value;
               return (
-                <label
-                  key={option.value}
-                  className={`q__option${checked ? ' is-checked' : ''}`}
-                >
+                <label key={value} className={`q__option${checked ? ' is-checked' : ''}`}>
                   <input
                     type="radio"
                     name={question.id}
-                    value={option.value}
+                    value={value}
                     checked={checked}
-                    onChange={() => choose(question.id, option.value)}
+                    onChange={() => choose(question.id, value)}
                   />
                   <span className="q__option-card">
                     {checked && <Icon name="checkCircle" size={16} className="q__option-check" />}
-                    {option.label}
+                    {t(`q.${question.id}.${value}`)}
                   </span>
                 </label>
               );
@@ -82,13 +80,9 @@ export function RecommendationForm({ onResult }: RecommendationFormProps) {
 
       <div className="matcher__submit">
         <button type="submit" className="btn btn-accent btn-lg" disabled={!complete}>
-          Get my recommendation
+          {t('matcher.submit')}
         </button>
-        {!complete && (
-          <p className="matcher__hint-text">
-            Answer all five questions to see your personal match.
-          </p>
-        )}
+        {!complete && <p className="matcher__hint-text">{t('matcher.hint')}</p>}
       </div>
     </form>
   );

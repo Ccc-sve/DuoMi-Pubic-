@@ -2,35 +2,23 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { Icon } from '../components/Icons';
+import { useI18n } from '../i18n';
 
 const BANNER_IMAGE = './images/hero-cover.jpg';
 
 const AUDIENCES = [
-  {
-    icon: 'home' as const,
-    title: 'Busy homes',
-    text: 'Your days are full. You want clean floors at a fair price, without hours of research. We start with the price and explain the rest in plain words.',
-  },
-  {
-    icon: 'lightbulb' as const,
-    title: 'Curious minds',
-    text: 'You love the details. You already own a robot, or you follow smart-home technology. We give you full specifications, clear steps and a maintenance schedule.',
-  },
+  { icon: 'home' as const, titleKey: 'about.audiences.busy', textKey: 'about.audiences.busyP' },
+  { icon: 'lightbulb' as const, titleKey: 'about.audiences.curious', textKey: 'about.audiences.curiousP' },
 ];
 
-const TOPICS = [
-  'Choosing a model',
-  'Order and delivery',
-  'Spare parts',
-  'Warranty',
-  'Something else',
-];
+const TOPIC_KEYS = ['choosing', 'order', 'parts', 'warranty', 'other'];
 
-const MODELS = [
-  'Not sure yet',
-  'Duomi LITE (DM-L1)',
-  'Duomi PRO (DM-P1)',
-  'Duomi ULTRA (DM-U1)',
+const MODEL_OPTIONS = [
+  { value: '', key: 'form.modelChoose' },
+  { value: 'Duomi LITE (DM-L1)', key: null },
+  { value: 'Duomi PRO (DM-P1)', key: null },
+  { value: 'Duomi ULTRA (DM-U1)', key: null },
+  { value: 'Not sure yet', key: 'form.model.unsure' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -50,6 +38,7 @@ type ContactErrors = Partial<Record<'name' | 'email' | 'topic' | 'message', stri
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function AboutContact() {
+  const { t } = useI18n();
   const [form, setForm] = useState<ContactState>({
     name: '',
     email: '',
@@ -66,18 +55,10 @@ export function AboutContact() {
 
   const validate = (): ContactErrors => {
     const next: ContactErrors = {};
-    if (form.name.trim().length < 2) {
-      next.name = 'Please enter your name (at least 2 characters).';
-    }
-    if (!EMAIL_PATTERN.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address, e.g. you@example.com.';
-    }
-    if (!form.topic) {
-      next.topic = 'Please choose what your message is about.';
-    }
-    if (form.message.trim().length < 10) {
-      next.message = 'Please tell us a little more (at least 10 characters).';
-    }
+    if (form.name.trim().length < 2) next.name = t('form.error.name');
+    if (!EMAIL_PATTERN.test(form.email.trim())) next.email = t('form.error.email');
+    if (!form.topic) next.topic = t('form.error.topic');
+    if (form.message.trim().length < 10) next.message = t('form.error.message');
     return next;
   };
 
@@ -103,11 +84,9 @@ export function AboutContact() {
         }}
       >
         <div className="container">
-          <p className="kicker kicker--light">About us and contact</p>
-          <h1>Who we are, and how to reach us</h1>
-          <p className="page-head__lede">
-            One simple place to browse, compare and shop for robot vacuum cleaners.
-          </p>
+          <p className="kicker kicker--light">{t('about.kicker')}</p>
+          <h1>{t('about.title')}</h1>
+          <p className="page-head__lede">{t('about.lede')}</p>
         </div>
       </header>
 
@@ -117,21 +96,15 @@ export function AboutContact() {
           <div>
             <SectionHeading
               id="about-title"
-              kicker="About Duomi"
-              title="Choosing should be easy too."
-              lede="Duomi is an online shop for robot vacuum cleaners. Many people find it hard to choose one — the technology is new to them, prices are hard to compare, and searching takes time. So we put everything in one simple place. Browse the products, check the specifications and shop with confidence."
+              kicker={t('about.about.kicker')}
+              title={t('about.about.title')}
+              lede={t('about.about.lede')}
             />
           </div>
           <div className="about__story card">
-            <h3>Why we do it</h3>
-            <p>
-              Buying smart-home tech should not feel like homework. We keep every page short,
-              honest and useful: real prices, real specifications, and clear comparisons.
-            </p>
-            <p>
-              And when you own a Duomi, we stay useful — with a user guide, a maintenance
-              schedule, fault codes and a warranty written in plain words.
-            </p>
+            <h3>{t('about.story.title')}</h3>
+            <p>{t('about.story.p1')}</p>
+            <p>{t('about.story.p2')}</p>
           </div>
         </div>
       </section>
@@ -142,18 +115,18 @@ export function AboutContact() {
           <SectionHeading
             center
             id="audiences-title"
-            kicker="Made for you"
-            title="Made for busy homes and curious minds"
-            lede="Whoever you are, we start from your questions."
+            kicker={t('about.audiences.kicker')}
+            title={t('about.audiences.title')}
+            lede={t('about.audiences.lede')}
           />
           <div className="grid-2">
             {AUDIENCES.map((audience) => (
-              <div className="vm-card" key={audience.title}>
+              <div className="vm-card" key={audience.titleKey}>
                 <span className="vm-card__icon">
                   <Icon name={audience.icon} size={26} />
                 </span>
-                <h3>{audience.title}</h3>
-                <p>{audience.text}</p>
+                <h3>{t(audience.titleKey)}</h3>
+                <p>{t(audience.textKey)}</p>
               </div>
             ))}
           </div>
@@ -166,14 +139,14 @@ export function AboutContact() {
           <div>
             <SectionHeading
               id="contact"
-              kicker="Talk to us"
-              title="Tell us what you need, and we will point you to the right person"
-              lede="Questions about a model, an order or a spare part? Send us a message."
+              kicker={t('about.contact.kicker')}
+              title={t('about.contact.title')}
+              lede={t('about.contact.lede')}
             />
             <address className="contact__details">
               <p className="contact__line">
                 <Icon name="map" size={18} />
-                Level 8, Menara Duomi, Jalan Contoh, 50000 Kuala Lumpur, Malaysia
+                {t('about.address')}
               </p>
               <p className="contact__line">
                 <Icon name="message" size={18} />
@@ -191,25 +164,22 @@ export function AboutContact() {
               <span className="form-success__icon">
                 <Icon name="checkCircle" size={40} />
               </span>
-              <h3>Message sent!</h3>
-              <p>
-                Thanks, <strong>{form.name.trim()}</strong>. Your message is on its way — we will
-                get back to you within two working days.
-              </p>
+              <h3>{t('form.success.title')}</h3>
+              <p>{t('form.success.body', { name: form.name.trim() })}</p>
               <button type="button" className="btn btn-primary" onClick={resetForm}>
-                Send another message
+                {t('form.success.again')}
               </button>
             </div>
           ) : (
             <form className="contact-form card" onSubmit={handleSubmit} noValidate>
               <div className="field">
-                <label htmlFor="ct-name">Your name</label>
+                <label htmlFor="ct-name">{t('form.name')}</label>
                 <input
                   id="ct-name"
                   className="input"
                   type="text"
                   autoComplete="name"
-                  placeholder="e.g. Nurul Aisyah"
+                  placeholder={t('form.namePlaceholder')}
                   value={form.name}
                   onChange={(e) => update('name', e.target.value)}
                   aria-invalid={errors.name ? true : undefined}
@@ -223,13 +193,13 @@ export function AboutContact() {
               </div>
 
               <div className="field">
-                <label htmlFor="ct-email">Email address</label>
+                <label htmlFor="ct-email">{t('form.email')}</label>
                 <input
                   id="ct-email"
                   className="input"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder={t('form.emailPlaceholder')}
                   value={form.email}
                   onChange={(e) => update('email', e.target.value)}
                   aria-invalid={errors.email ? true : undefined}
@@ -243,24 +213,23 @@ export function AboutContact() {
               </div>
 
               <div className="field">
-                <label htmlFor="ct-model">Your model (optional)</label>
+                <label htmlFor="ct-model">{t('form.model')}</label>
                 <select
                   id="ct-model"
                   className="input"
                   value={form.model}
                   onChange={(e) => update('model', e.target.value)}
                 >
-                  <option value="">Choose a model…</option>
-                  {MODELS.map((model) => (
-                    <option key={model} value={model}>
-                      {model}
+                  {MODEL_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.key ? t(option.key) : option.value}
                     </option>
                   ))}
                 </select>
               </div>
 
               <div className="field">
-                <label htmlFor="ct-topic">What is it about?</label>
+                <label htmlFor="ct-topic">{t('form.topic')}</label>
                 <select
                   id="ct-topic"
                   className="input"
@@ -269,10 +238,10 @@ export function AboutContact() {
                   aria-invalid={errors.topic ? true : undefined}
                   aria-describedby={errors.topic ? 'ct-topic-error' : undefined}
                 >
-                  <option value="">Choose a topic…</option>
-                  {TOPICS.map((topic) => (
-                    <option key={topic} value={topic}>
-                      {topic}
+                  <option value="">{t('form.topicChoose')}</option>
+                  {TOPIC_KEYS.map((topic) => (
+                    <option key={topic} value={t(`form.topic.${topic}`)}>
+                      {t(`form.topic.${topic}`)}
                     </option>
                   ))}
                 </select>
@@ -284,12 +253,12 @@ export function AboutContact() {
               </div>
 
               <div className="field">
-                <label htmlFor="ct-message">Your message</label>
+                <label htmlFor="ct-message">{t('form.message')}</label>
                 <textarea
                   id="ct-message"
                   className="input"
                   rows={5}
-                  placeholder="Tell us what you would like to know…"
+                  placeholder={t('form.messagePlaceholder')}
                   value={form.message}
                   onChange={(e) => update('message', e.target.value)}
                   aria-invalid={errors.message ? true : undefined}
@@ -303,7 +272,7 @@ export function AboutContact() {
               </div>
 
               <button type="submit" className="btn btn-accent btn-lg">
-                <Icon name="send" size={18} /> Send message
+                <Icon name="send" size={18} /> {t('form.send')}
               </button>
             </form>
           )}

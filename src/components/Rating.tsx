@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n';
+
 interface RatingProps {
   value: number;
   className?: string;
@@ -20,13 +22,14 @@ function Star() {
  * doubled outline ("ghosting") around the stars.
  */
 export function Rating({ value, className }: RatingProps) {
+  const { t } = useI18n();
   const percent = Math.max(0, Math.min(5, value)) / 5;
   return (
     <span
       className={`rating${className ? ` ${className}` : ''}`}
       role="img"
-      aria-label={`Rated ${value.toFixed(1)} out of 5`}
-      title={`Rated ${value.toFixed(1)} out of 5`}
+      aria-label={t('rating.label', { value: value.toFixed(1) })}
+      title={t('rating.label', { value: value.toFixed(1) })}
     >
       <span className="rating__base" aria-hidden="true">
         <Star />

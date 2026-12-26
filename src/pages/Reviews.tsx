@@ -4,41 +4,25 @@ import { REVIEWS, ratingSummary } from '../data/reviews';
 import { ProductCard } from '../components/ProductCard';
 import { Rating } from '../components/Rating';
 import { SectionHeading } from '../components/SectionHeading';
+import { useI18n } from '../i18n';
 
 const HOMES = [
-  {
-    productId: 'lite' as const,
-    label: 'Small flat. Small budget.',
-    reason:
-      'You keep the floor clear and want it cleaned while you are at work. The LITE starts on schedule and covers up to 750 sq ft.',
-  },
-  {
-    productId: 'pro' as const,
-    label: 'Shoes here. Toys there.',
-    reason:
-      'You have several rooms, and there is always something on the floor. The PRO maps your home and steers around it all.',
-  },
-  {
-    productId: 'ultra' as const,
-    label: 'Lots of tiles. No free evenings.',
-    reason:
-      'You want the mopping done too, with as little effort as possible. The ULTRA vacuums, mops and cleans up after itself.',
-  },
+  { productId: 'lite' as const, labelKey: 'reviews.homes.lite.label', reasonKey: 'reviews.homes.lite.reason' },
+  { productId: 'pro' as const, labelKey: 'reviews.homes.pro.label', reasonKey: 'reviews.homes.pro.reason' },
+  { productId: 'ultra' as const, labelKey: 'reviews.homes.ultra.label', reasonKey: 'reviews.homes.ultra.reason' },
 ];
 
 export function Reviews() {
+  const { t } = useI18n();
   const summary = ratingSummary();
 
   return (
     <>
       <header className="page-head">
         <div className="container">
-          <p className="kicker kicker--light">Recommendations and reviews</p>
-          <h1>Find a home like yours, and see which model fits it</h1>
-          <p className="page-head__lede">
-            Three quick recommendations for three kinds of home — then what owners say about
-            living with each model.
-          </p>
+          <p className="kicker kicker--light">{t('reviews.kicker')}</p>
+          <h1>{t('reviews.title')}</h1>
+          <p className="page-head__lede">{t('reviews.lede')}</p>
         </div>
       </header>
 
@@ -48,20 +32,20 @@ export function Reviews() {
           <SectionHeading
             center
             id="recs-title"
-            kicker="Recommended for you"
-            title="Find a home like yours"
-            lede="Not a ranking — a shortcut. Each Duomi wins its own kind of home."
+            kicker={t('reviews.recs.kicker')}
+            title={t('reviews.recs.title')}
+            lede={t('reviews.recs.lede')}
           />
           <div className="grid-3">
-            {HOMES.map(({ productId, label, reason }) => {
+            {HOMES.map(({ productId, labelKey, reasonKey }) => {
               const product = PRODUCTS.find((p) => p.id === productId)!;
               return (
                 <div className="reco" key={productId}>
                   <div className="reco__head">
-                    <span className="reco__label">{label}</span>
+                    <span className="reco__label">{t(labelKey)}</span>
                   </div>
                   <ProductCard product={product} />
-                  <p className="reco__reason">{reason}</p>
+                  <p className="reco__reason">{t(reasonKey)}</p>
                 </div>
               );
             })}
@@ -75,9 +59,9 @@ export function Reviews() {
           <SectionHeading
             center
             id="ratings-title"
-            kicker="At a glance"
-            title="Product ratings"
-            lede="Averages across all customer reviews."
+            kicker={t('reviews.ratings.kicker')}
+            title={t('reviews.ratings.title')}
+            lede={t('reviews.ratings.lede')}
           />
           <div className="grid-3">
             {PRODUCTS.map((product) => {
@@ -91,16 +75,16 @@ export function Reviews() {
                   </p>
                   <Rating value={data.average} />
                   <p className="rating-card__count">
-                    Based on {data.count} review{data.count === 1 ? '' : 's'}
+                    {t('reviews.ratings.basedOn', { count: data.count })}
                   </p>
                   <p className="rating-card__price">{formatRM(product.price)}</p>
                   <Link
                     to="/products"
                     state={{ highlight: product.id }}
                     className="btn btn-outline btn-sm"
-                    aria-label={`View product: ${product.name}`}
+                    aria-label={t('reviews.ratings.viewAria', { name: product.name })}
                   >
-                    View product
+                    {t('reviews.ratings.view')}
                   </Link>
                 </div>
               );
@@ -115,9 +99,9 @@ export function Reviews() {
           <SectionHeading
             center
             id="customer-title"
-            kicker="Customer reviews"
-            title="Homes that already run on Duomi"
-            lede="Different floors, different routines — one robot per home."
+            kicker={t('reviews.cards.kicker')}
+            title={t('reviews.cards.title')}
+            lede={t('reviews.cards.lede')}
           />
           <div className="grid-3">
             {REVIEWS.map((review) => {
@@ -126,13 +110,15 @@ export function Reviews() {
                 <figure className="review-card" key={review.id}>
                   <Rating value={review.rating} />
                   <blockquote>
-                    <p className="review-card__title">“{review.title}”</p>
-                    <p>{review.text}</p>
+                    <p className="review-card__title">“{t(`review.${review.id}.title`)}”</p>
+                    <p>{t(`review.${review.id}.text`)}</p>
                   </blockquote>
                   <figcaption>
-                    <strong>{review.author}</strong> · {review.location}
+                    <strong>{t(`review.${review.id}.author`)}</strong> ·{' '}
+                    {t(`review.${review.id}.location`)}
                     <span className="review-card__model">
-                      Owns: <Link to="/products" state={{ highlight: product.id }}>{product.name}</Link>
+                      {t('reviews.owns')}{' '}
+                      <Link to="/products" state={{ highlight: product.id }}>{product.name}</Link>
                     </span>
                   </figcaption>
                 </figure>
@@ -141,14 +127,14 @@ export function Reviews() {
           </div>
 
           <div className="review-cta">
-            <h3>Seen enough?</h3>
-            <p>Add a model to your cart, or let Smart Model Matching double-check your choice.</p>
+            <h3>{t('reviews.cta.title')}</h3>
+            <p>{t('reviews.cta.text')}</p>
             <div className="review-cta__actions">
               <Link to="/products" className="btn btn-primary">
-                Browse products
+                {t('reviews.cta.browse')}
               </Link>
               <Link to="/compare" className="btn btn-accent">
-                Get my recommendation
+                {t('reviews.cta.match')}
               </Link>
             </div>
           </div>

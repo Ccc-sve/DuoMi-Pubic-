@@ -1,23 +1,23 @@
 import { Link } from 'react-router-dom';
+import { useI18n } from '../i18n';
 import { Icon } from '../components/Icons';
 
 export function NotFound() {
+  const { t } = useI18n();
   return (
     <section className="notfound">
       <div className="container">
         <span className="notfound__icon">
           <Icon name="bot" size={52} />
         </span>
-        <h1>404 — this room has already been cleaned</h1>
-        <p>
-          The page you are looking for rolled under the sofa. Let us guide you back to solid ground.
-        </p>
+        <h1>{t('notfound.title')}</h1>
+        <p>{t('notfound.text')}</p>
         <div className="notfound__actions">
           <Link to="/" className="btn btn-primary">
-            Back to home
+            {t('notfound.home')}
           </Link>
           <Link to="/products" className="btn btn-outline">
-            Browse products
+            {t('notfound.products')}
           </Link>
         </div>
       </div>

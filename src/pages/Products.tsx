@@ -4,10 +4,12 @@ import { FEATURE_FILTERS, PRICE_FILTERS, PRODUCTS } from '../data/products';
 import { filterProducts } from '../utils/filterProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Icon } from '../components/Icons';
+import { useI18n } from '../i18n';
 
 const BANNER_IMAGE = './images/products-banner.jpg';
 
 export function Products() {
+  const { t } = useI18n();
   const [search, setSearch] = useState('');
   const [price, setPrice] = useState('all');
   const [features, setFeatures] = useState<string[]>([]);
@@ -61,39 +63,36 @@ export function Products() {
         }}
       >
         <div className="container">
-          <p className="kicker kicker--light">Our products</p>
-          <h1>Three robot vacuums, from RM499</h1>
-          <p className="page-head__lede">
-            Search, filter by price or feature, and read every spec before you decide. Simple to
-            advanced — pick the model that fits your home.
-          </p>
+          <p className="kicker kicker--light">{t('products.kicker')}</p>
+          <h1>{t('products.title')}</h1>
+          <p className="page-head__lede">{t('products.lede')}</p>
         </div>
       </header>
 
-      <section className="section" aria-label="Product catalogue">
+      <section className="section" aria-label={t('products.title')}>
         <div className="container products__layout">
-          <aside className="products__filters" aria-label="Product filters">
+          <aside className="products__filters" aria-label={t('products.filters')}>
             <div className="filters__head">
               <h2>
-                <Icon name="sliders" size={18} /> Filters
+                <Icon name="sliders" size={18} /> {t('products.filters')}
               </h2>
               {activeFilterCount > 0 && (
                 <button type="button" className="filters__clear" onClick={clearAll}>
-                  Clear all ({activeFilterCount})
+                  {t('products.clearAll', { count: activeFilterCount })}
                 </button>
               )}
             </div>
 
             <div className="filter-group">
               <label htmlFor="product-search" className="filter-label">
-                Search
+                {t('products.search')}
               </label>
               <div className="search-box">
                 <Icon name="search" size={18} />
                 <input
                   id="product-search"
                   type="search"
-                  placeholder="e.g. LiDAR, mop, budget…"
+                  placeholder={t('products.searchPlaceholder')}
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                 />
@@ -101,7 +100,7 @@ export function Products() {
             </div>
 
             <fieldset className="filter-group">
-              <legend className="filter-label">Budget</legend>
+              <legend className="filter-label">{t('products.budget')}</legend>
               <div className="filter-options">
                 {PRICE_FILTERS.map((option) => (
                   <label key={option.id} className="filter-option">
@@ -112,14 +111,14 @@ export function Products() {
                       checked={price === option.id}
                       onChange={() => setPrice(option.id)}
                     />
-                    <span>{option.label}</span>
+                    <span>{t(option.label)}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
 
             <fieldset className="filter-group">
-              <legend className="filter-label">Must-have</legend>
+              <legend className="filter-label">{t('products.mustHave')}</legend>
               <div className="filter-options">
                 {FEATURE_FILTERS.map((option) => (
                   <label key={option.id} className="filter-option">
@@ -129,7 +128,7 @@ export function Products() {
                       checked={features.includes(option.id)}
                       onChange={() => toggleFeature(option.id)}
                     />
-                    <span>{option.label}</span>
+                    <span>{t(option.label)}</span>
                   </label>
                 ))}
               </div>
@@ -138,8 +137,9 @@ export function Products() {
 
           <div className="products__results">
             <p className="results-count" aria-live="polite">
-              Showing <strong>{results.length}</strong> of {PRODUCTS.length} models
-              {activeFilterCount > 0 && ' with your filters'}
+              {activeFilterCount > 0
+                ? t('products.showingFiltered', { shown: results.length, total: PRODUCTS.length })
+                : t('products.showing', { shown: results.length, total: PRODUCTS.length })}
             </p>
 
             {results.length > 0 ? (
@@ -157,18 +157,17 @@ export function Products() {
                 <span className="products__empty-icon">
                   <Icon name="search" size={34} />
                 </span>
-                <h2>No models match those filters</h2>
-                <p>Try a different keyword, relax the price range, or untick a feature or two.</p>
+                <h2>{t('products.emptyTitle')}</h2>
+                <p>{t('products.emptyText')}</p>
                 <button type="button" className="btn btn-primary" onClick={clearAll}>
-                  <Icon name="refresh" size={16} /> Reset all filters
+                  <Icon name="refresh" size={16} /> {t('products.reset')}
                 </button>
               </div>
             )}
 
             <p className="products__delivery">
               <Icon name="info" size={15} />
-              Prices are in Malaysian ringgit. Delivery costs RM12 — it is free when you spend
-              RM200 or more.
+              {t('products.delivery')}
             </p>
           </div>
         </div>

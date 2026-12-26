@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { CartProvider, useCart } from '../context/CartContext';
+import { I18nProvider } from '../i18n';
 
 function Harness() {
   const cart = useCart();
@@ -33,9 +34,11 @@ function Harness() {
 
 function renderHarness() {
   return render(
-    <CartProvider>
-      <Harness />
-    </CartProvider>
+    <I18nProvider>
+      <CartProvider>
+        <Harness />
+      </CartProvider>
+    </I18nProvider>
   );
 }
 
@@ -98,9 +101,11 @@ describe('shopping cart state', () => {
 describe('shopping cart persistence (LocalStorage)', () => {
   it('persists items across provider remounts (page refresh simulation)', () => {
     const first = render(
-      <CartProvider>
-        <Harness />
-      </CartProvider>
+      <I18nProvider>
+        <CartProvider>
+          <Harness />
+        </CartProvider>
+      </I18nProvider>
     );
     fireEvent.click(screen.getByText('add-lite'));
     fireEvent.click(screen.getByText('add-pro-x2'));
@@ -110,9 +115,11 @@ describe('shopping cart persistence (LocalStorage)', () => {
     first.unmount();
 
     render(
-      <CartProvider>
-        <Harness />
-      </CartProvider>
+      <I18nProvider>
+        <CartProvider>
+          <Harness />
+        </CartProvider>
+      </I18nProvider>
     );
     // A fresh provider re-reads LocalStorage, so the cart survives a refresh.
     expect(screen.getByTestId('count')).toHaveTextContent('3');

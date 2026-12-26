@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Product } from '../types';
 import { formatRM } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { useI18n } from '../i18n';
 import { Icon } from './Icons';
 import { Img } from './Img';
 import { Rating } from './Rating';
@@ -17,6 +18,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, badge, highlighted = false }: ProductCardProps) {
   const { addToCart } = useCart();
+  const { t, ta } = useI18n();
   const [modalOpen, setModalOpen] = useState(false);
   const [added, setAdded] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
@@ -45,7 +47,7 @@ export function ProductCard({ product, badge, highlighted = false }: ProductCard
 
       <div className="p-card__body">
         <h3 className="p-card__name">{product.name}</h3>
-        <p className="p-card__tagline">{product.tagline}</p>
+        <p className="p-card__tagline">{t(`product.${product.id}.tagline`)}</p>
 
         <div className="p-card__rating">
           <Rating value={product.rating} />
@@ -56,7 +58,7 @@ export function ProductCard({ product, badge, highlighted = false }: ProductCard
         </p>
 
         <ul className="p-card__features">
-          {product.keyFeatures.slice(0, 3).map((feature) => (
+          {ta(`product.${product.id}.features`).slice(0, 3).map((feature) => (
             <li key={feature}>
               <Icon name="check" size={16} className="p-card__check" />
               <span>{feature}</span>
@@ -66,7 +68,7 @@ export function ProductCard({ product, badge, highlighted = false }: ProductCard
 
         <div className="p-card__actions">
           <button type="button" className="btn btn-outline" onClick={() => setModalOpen(true)}>
-            View Details
+            {t('card.viewDetails')}
           </button>
           <button
             type="button"
@@ -74,7 +76,7 @@ export function ProductCard({ product, badge, highlighted = false }: ProductCard
             onClick={handleAdd}
           >
             <Icon name={added ? 'checkCircle' : 'cart'} size={17} />
-            {added ? 'Added' : 'Add to Cart'}
+            {added ? t('card.added') : t('card.addToCart')}
           </button>
         </div>
       </div>

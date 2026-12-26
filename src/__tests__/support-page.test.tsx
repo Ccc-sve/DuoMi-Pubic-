@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Support } from '../pages/Support';
-import { FAQS } from '../data/faqs';
+import { FAQ_IDS } from '../data/faqs';
+import { en } from '../i18n/en';
 import { renderApp } from '../test/utils';
 
 describe('Support page — FAQ accordion', () => {
@@ -10,10 +11,10 @@ describe('Support page — FAQ accordion', () => {
     renderApp(<Support />, '/support');
     const buttons = screen.getAllByRole('button', { name: /./ });
     const faqButtons = buttons.filter((button) =>
-      FAQS.some((faq) => button.textContent?.includes(faq.question))
+      FAQ_IDS.some((faq) => button.textContent?.includes(en[`faq.${faq.id}.q`] as string))
     );
-    expect(FAQS.length).toBeGreaterThanOrEqual(8);
-    expect(faqButtons.length).toBe(FAQS.length);
+    expect(FAQ_IDS.length).toBeGreaterThanOrEqual(8);
+    expect(faqButtons.length).toBe(FAQ_IDS.length);
   });
 
   it('opens one answer at a time with proper ARIA state', async () => {

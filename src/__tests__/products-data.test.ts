@@ -7,6 +7,7 @@ import {
   formatRM,
   getProduct,
 } from '../data/products';
+import { translate, translateArray } from '../i18n';
 import { filterProducts } from '../utils/filterProducts';
 
 describe('product data consistency (specification §3 prices & features)', () => {
@@ -23,11 +24,11 @@ describe('product data consistency (specification §3 prices & features)', () =>
 
   it('lists the required comparison categories', () => {
     expect(COMPARISON_CATEGORIES.map((c) => c.label)).toEqual([
-      'Navigation',
-      'Obstacle avoidance',
-      'App control',
-      'Automatic dust collection',
-      'Automatic mop cleaning',
+      'cmp.navigation',
+      'cmp.obstacle',
+      'cmp.app',
+      'cmp.dust',
+      'cmp.mop',
     ]);
   });
 
@@ -40,7 +41,6 @@ describe('product data consistency (specification §3 prices & features)', () =>
       autoDustCollection: '—',
       autoMopCleaning: '—',
     });
-    expect(lite.keyFeatures.length).toBeGreaterThanOrEqual(2);
   });
 
   it('gives the PRO LiDAR navigation and obstacle avoidance only', () => {
@@ -61,13 +61,20 @@ describe('product data consistency (specification §3 prices & features)', () =>
     expect(ultra.specs.autoMopCleaning).toBe('Yes');
   });
 
-  it('gives every product an image, description and feature list', () => {
+  it('gives every product an image and a rating', () => {
     for (const product of PRODUCTS) {
       expect(product.image).toMatch(/^\.\/images\//);
-      expect(product.description.length).toBeGreaterThan(60);
-      expect(product.keyFeatures.length).toBeGreaterThanOrEqual(2);
       expect(product.rating).toBeGreaterThanOrEqual(1);
       expect(product.rating).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('provides translated copy for every product', () => {
+    for (const product of PRODUCTS) {
+      for (const lang of ['en', 'zh', 'ms'] as const) {
+        expect(translate(lang, `product.${product.id}.tagline`)).not.toBe(`product.${product.id}.tagline`);
+        expect(translateArray(lang, `product.${product.id}.features`).length).toBeGreaterThanOrEqual(2);
+      }
     }
   });
 });

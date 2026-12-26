@@ -1,4 +1,4 @@
-// Visual verification pass for the DUOMI site.
+﻿// Visual verification pass for the DUOMI site.
 //
 // Opens the production build in headless Chromium at desktop and mobile
 // sizes, walks every route, captures screenshots, and fails if it sees
@@ -155,7 +155,7 @@ for (const viewport of VIEWPORTS) {
     for (const [, option] of answers) {
       await page.getByRole('radio', { name: option }).click();
     }
-    await page.getByRole('button', { name: 'Get My Recommendation' }).click();
+    await page.getByRole('button', { name: 'Get my recommendation' }).click();
     await page.waitForTimeout(700);
     await page.screenshot({ path: join(OUT_DIR, 'desktop-compare-result.png') });
     shots.push({ viewport: 'desktop', route: '/compare', suffix: '-result' });
@@ -205,3 +205,4 @@ console.log(JSON.stringify({ captured: shots.length, errors, auditIssues }, null
 if (allIssues.length > 0) {
   process.exitCode = 1;
 }
+

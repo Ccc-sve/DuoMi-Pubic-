@@ -1,53 +1,26 @@
 import { Link } from 'react-router-dom';
-import { FAQS } from '../data/faqs';
+import { FAQ_IDS } from '../data/faqs';
 import { FAQAccordion } from '../components/FAQAccordion';
 import { SectionHeading } from '../components/SectionHeading';
 import { Img } from '../components/Img';
 import { Icon } from '../components/Icons';
 import { sectionLink } from '../components/ScrollToTop';
+import { useI18n } from '../i18n';
 
 const BANNER_IMAGE = './images/support-underside.png';
 
-const SETUP_STEPS = [
-  {
-    image: './images/support-step-1.png',
-    alt: 'Placing the charging dock against a wall',
-    title: 'Place the dock.',
-    text: 'Find a spot against a wall, with open space on both sides.',
-  },
-  {
-    image: './images/support-step-2.png',
-    alt: 'The robot charging on its dock',
-    title: 'Charge the robot.',
-    text: 'Plug in the dock and park your Duomi on it to charge.',
-  },
-  {
-    image: './images/support-step-3.png',
-    alt: 'A clear floor with cables tidied away',
-    title: 'Clear the floor.',
-    text: 'Move cables, socks and small objects out of the way.',
-  },
-  {
-    image: './images/support-step-4.png',
-    alt: 'Pairing the robot with the app on a phone',
-    title: 'Connect the app.',
-    text: 'Download the Duomi app and pair it over your home Wi-Fi.',
-  },
-  {
-    image: './images/support-step-5.png',
-    alt: 'The robot running its first clean',
-    title: 'Run the first clean.',
-    text: 'Let the robot explore and learn the layout of your home.',
-  },
-  {
-    image: './images/support-step-6.png',
-    alt: 'Setting a cleaning schedule in the app',
-    title: 'Set a schedule.',
-    text: 'Pick the days and times that suit your week — Duomi starts by itself.',
-  },
+const STEP_IMAGES = [
+  './images/support-step-1.png',
+  './images/support-step-2.png',
+  './images/support-step-3.png',
+  './images/support-step-4.png',
+  './images/support-step-5.png',
+  './images/support-step-6.png',
 ];
 
 export function Support() {
+  const { t } = useI18n();
+
   return (
     <>
       <header
@@ -57,12 +30,9 @@ export function Support() {
         }}
       >
         <div className="container">
-          <p className="kicker kicker--light">Support</p>
-          <h1>We are here to help</h1>
-          <p className="page-head__lede">
-            A six-step setup, a maintenance-friendly guide, answers to common questions and a
-            warranty that is easy to understand.
-          </p>
+          <p className="kicker kicker--light">{t('support.kicker')}</p>
+          <h1>{t('support.title')}</h1>
+          <p className="page-head__lede">{t('support.lede')}</p>
         </div>
       </header>
 
@@ -72,34 +42,33 @@ export function Support() {
           <SectionHeading
             center
             id="user-guide"
-            kicker="Set it up"
-            title="Get started in six steps"
-            lede="From unboxing to the first scheduled clean — about fifteen minutes."
+            kicker={t('support.steps.kicker')}
+            title={t('support.steps.title')}
+            lede={t('support.steps.lede')}
           />
           <div className="guide-grid">
-            {SETUP_STEPS.map((step, index) => (
-              <article className="guide-card" key={step.title}>
-                <span className="guide-card__icon" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <div className="guide-card__media">
-                  <Img src={step.image} alt={step.alt} loading="lazy" />
-                </div>
-                <h3>{step.title}</h3>
-                <p className="guide-card__intro">{step.text}</p>
-              </article>
-            ))}
+            {STEP_IMAGES.map((image, index) => {
+              const n = index + 1;
+              return (
+                <article className="guide-card" key={image}>
+                  <span className="guide-card__icon" aria-hidden="true">
+                    {n}
+                  </span>
+                  <div className="guide-card__media">
+                    <Img src={image} alt={t(`support.steps.${n}t`)} loading="lazy" />
+                  </div>
+                  <h3>{t(`support.steps.${n}t`)}</h3>
+                  <p className="guide-card__intro">{t(`support.steps.${n}p`)}</p>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="photo-strip" role="group" aria-label="Real Duomis, up close">
+          <div className="photo-strip" role="group" aria-label={t('support.photos.label')}>
             <figure className="photo-strip__item">
-              <img
-                src="./images/photo-dock.jpg"
-                alt="A real robot vacuum cleaner resting on its charging dock"
-                loading="lazy"
-              />
+              <img src="./images/photo-dock.jpg" alt={t('support.photos.dock')} loading="lazy" />
               <figcaption>
-                A robot vacuum on its charging dock. Photo:{' '}
+                {t('support.photos.dock')}{' '}
                 <a href="https://www.flickr.com/people/16105436@N00" target="_blank" rel="noreferrer">
                   Kai Hendry
                 </a>{' '}
@@ -107,17 +76,13 @@ export function Support() {
                 <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">
                   CC BY 2.0
                 </a>{' '}
-                · via Wikimedia Commons
+                {t('support.photos.via')}
               </figcaption>
             </figure>
             <figure className="photo-strip__item">
-              <img
-                src="./images/photo-underside.jpg"
-                alt="The underside of a real robot vacuum showing the brushes and filter area"
-                loading="lazy"
-              />
+              <img src="./images/photo-underside.jpg" alt={t('support.photos.underside')} loading="lazy" />
               <figcaption>
-                The brushes and filter area under a robot vacuum. Photo:{' '}
+                {t('support.photos.underside')}{' '}
                 <a href="https://commons.wikimedia.org/wiki/User:Piperpet" target="_blank" rel="noreferrer">
                   Piperpet
                 </a>{' '}
@@ -125,7 +90,7 @@ export function Support() {
                 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
                   CC BY-SA 4.0
                 </a>{' '}
-                · via Wikimedia Commons
+                {t('support.photos.via')}
               </figcaption>
             </figure>
           </div>
@@ -138,11 +103,11 @@ export function Support() {
           <SectionHeading
             center
             id="faq"
-            kicker="Questions and answers"
-            title="Questions we hear the most"
-            lede="Tap a question to open the answer. Still stuck? Use the contact form on the About us and contact page."
+            kicker={t('support.faq.kicker')}
+            title={t('support.faq.title')}
+            lede={t('support.faq.lede')}
           />
-          <FAQAccordion items={FAQS} defaultOpenId="what-is-duomi" />
+          <FAQAccordion items={FAQ_IDS} defaultOpenId="what-is-duomi" />
         </div>
       </section>
 
@@ -152,34 +117,31 @@ export function Support() {
           <SectionHeading
             center
             id="warranty"
-            kicker="Warranty"
-            title="Covered, in plain words"
-            lede="Coverage starts on the day of delivery."
+            kicker={t('support.warranty.kicker')}
+            title={t('support.warranty.title')}
+            lede={t('support.warranty.lede')}
           />
           <div className="grid-3">
             <div className="warranty-card">
               <span className="warranty-card__icon">
                 <Icon name="shield" size={22} />
               </span>
-              <h3>24 months — robot</h3>
-              <p>
-                The robot is covered against manufacturing defects for 24 months from the day of
-                delivery.
-              </p>
+              <h3>{t('support.warranty.robot')}</h3>
+              <p>{t('support.warranty.robotP')}</p>
             </div>
             <div className="warranty-card">
               <span className="warranty-card__icon">
                 <Icon name="zap" size={22} />
               </span>
-              <h3>12 months — battery</h3>
-              <p>The battery is covered for 12 months from the day of delivery.</p>
+              <h3>{t('support.warranty.battery')}</h3>
+              <p>{t('support.warranty.batteryP')}</p>
             </div>
             <div className="warranty-card">
               <span className="warranty-card__icon">
                 <Icon name="refresh" size={22} />
               </span>
-              <h3>30 days — wear parts</h3>
-              <p>Mop pads, brushes and other wear parts are covered for 30 days.</p>
+              <h3>{t('support.warranty.parts')}</h3>
+              <p>{t('support.warranty.partsP')}</p>
             </div>
           </div>
           <div className="grid-2 warranty-extra">
@@ -187,27 +149,22 @@ export function Support() {
               <span className="warranty-card__icon">
                 <Icon name="message" size={22} />
               </span>
-              <h3>How to claim</h3>
-              <p>
-                Contact us with your model number and proof of purchase, and we will arrange a
-                repair, replacement or refund.
-              </p>
+              <h3>{t('support.warranty.claim')}</h3>
+              <p>{t('support.warranty.claimP')}</p>
             </div>
             <div className="warranty-card">
               <span className="warranty-card__icon">
                 <Icon name="checkCircle" size={22} />
               </span>
-              <h3>Your rights</h3>
-              <p>
-                These terms add to — and never reduce — your rights under consumer law.
-              </p>
+              <h3>{t('support.warranty.rights')}</h3>
+              <p>{t('support.warranty.rightsP')}</p>
             </div>
           </div>
           <p className="support-cta">
             <Icon name="message" size={18} />
-            Still stuck?
+            {t('support.stuck')}
             <Link {...sectionLink('/about', 'contact')} className="btn btn-outline btn-sm">
-              Contact us
+              {t('support.stuck.cta')}
             </Link>
           </p>
         </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Product } from '../types';
 import { COMPARISON_CATEGORIES, formatRM } from '../data/products';
 import { MAX_QUANTITY, useCart } from '../context/CartContext';
+import { useI18n } from '../i18n';
 import { Icon } from './Icons';
 import { Img } from './Img';
 import { Rating } from './Rating';
@@ -14,6 +15,7 @@ interface ProductModalProps {
 /** Accessible product details dialog opened by "View Details". */
 export function ProductModal({ product, onClose }: ProductModalProps) {
   const { addToCart, openCart } = useCart();
+  const { t, ta } = useI18n();
   const [quantity, setQuantity] = useState(1);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = `product-modal-title-${product.id}`;
@@ -52,7 +54,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           type="button"
           className="modal__close"
           onClick={onClose}
-          aria-label="Close product details"
+          aria-label={t('modal.close')}
         >
           <Icon name="close" size={20} />
         </button>
@@ -63,18 +65,18 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
 
         <div className="modal__body">
           <h2 id={titleId}>{product.name}</h2>
-          <p className="p-card__tagline">{product.tagline}</p>
+          <p className="p-card__tagline">{t(`product.${product.id}.tagline`)}</p>
 
           <div className="modal__price-row">
             <span className="price-value">{formatRM(product.price)}</span>
             <Rating value={product.rating} />
           </div>
 
-          <p className="modal__desc">{product.description}</p>
+          <p className="modal__desc">{t(`product.${product.id}.description`)}</p>
 
-          <h3 className="modal__sub">Key features</h3>
+          <h3 className="modal__sub">{t('modal.keyFeatures')}</h3>
           <ul className="p-card__features">
-            {product.keyFeatures.map((feature) => (
+            {ta(`product.${product.id}.features`).map((feature) => (
               <li key={feature}>
                 <Icon name="check" size={16} className="p-card__check" />
                 <span>{feature}</span>
@@ -82,15 +84,15 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             ))}
           </ul>
 
-          <h3 className="modal__sub">At a glance</h3>
+          <h3 className="modal__sub">{t('modal.atAGlance')}</h3>
           <dl className="modal__specs">
             <div>
-              <dt>Price</dt>
+              <dt>{t('modal.price')}</dt>
               <dd>{formatRM(product.price)}</dd>
             </div>
             {COMPARISON_CATEGORIES.map(({ key, label }) => (
               <div key={key}>
-                <dt>{label}</dt>
+                <dt>{t(label)}</dt>
                 <dd>{product.specs[key]}</dd>
               </div>
             ))}
@@ -100,7 +102,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             <div className="qty">
               <button
                 type="button"
-                aria-label={`Decrease quantity for ${product.name}`}
+                aria-label={t('modal.qtyDecrease', { name: product.name })}
                 disabled={quantity <= 1}
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               >
@@ -111,7 +113,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
               </span>
               <button
                 type="button"
-                aria-label={`Increase quantity for ${product.name}`}
+                aria-label={t('modal.qtyIncrease', { name: product.name })}
                 disabled={quantity >= MAX_QUANTITY}
                 onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
               >
@@ -120,13 +122,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             </div>
             <button type="button" className="btn btn-accent" onClick={handleAdd}>
               <Icon name="cart" size={18} />
-              Add to Cart
+              {t('card.addToCart')}
             </button>
           </div>
 
-          <p className="modal__note">
-            Delivery costs RM12 — free when you spend RM200 or more.
-          </p>
+          <p className="modal__note">{t('modal.delivery')}</p>
         </div>
       </div>
     </div>

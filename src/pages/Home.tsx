@@ -6,46 +6,19 @@ import { SectionHeading } from '../components/SectionHeading';
 import { Rating } from '../components/Rating';
 import { Img } from '../components/Img';
 import { Icon } from '../components/Icons';
+import { useI18n } from '../i18n';
 
 const HERO_IMAGE = './images/hero-cover.jpg';
 
 const NO_HOMEWORK = [
-  {
-    image: './images/home-words.png',
-    alt: 'A Duomi robot vacuum with the words "LiDAR, in a few words" beside it',
-    title: 'LiDAR, in a few words.',
-    text: 'The smart parts, explained in plain language — so you know what you are paying for.',
-  },
-  {
-    image: './images/home-table.png',
-    alt: 'A single comparison table listing every Duomi model',
-    title: 'One table.',
-    text: 'Every model, every spec, side by side. No tabs, no hunting, no fine print.',
-  },
-  {
-    image: './images/home-questions.png',
-    alt: 'A five-question questionnaire matching you to a Duomi model',
-    title: 'Five questions.',
-    text: 'Answer five quick questions and get a clear recommendation, with the reasoning.',
-  },
-];
-
-const STEPS = [
-  {
-    title: 'See every model in one table.',
-    text: 'Prices, features and what each model does best — all in one place.',
-  },
-  {
-    title: 'Compare side by side.',
-    text: 'The details that matter, next to each other, so nothing is missed.',
-  },
-  {
-    title: 'Choose with confidence.',
-    text: 'A clear pick for your home and budget — then straight to the cart.',
-  },
+  { image: './images/home-words.png', titleKey: 'home.nohw.1t', textKey: 'home.nohw.1p' },
+  { image: './images/home-table.png', titleKey: 'home.nohw.2t', textKey: 'home.nohw.2p' },
+  { image: './images/home-questions.png', titleKey: 'home.nohw.3t', textKey: 'home.nohw.3p' },
 ];
 
 export function Home() {
+  const { t } = useI18n();
+
   return (
     <>
       {/* ------------------------------------------------ hero */}
@@ -58,23 +31,23 @@ export function Home() {
       >
         <div className="container">
           <div className="hero__box">
-            <p className="kicker kicker--light">Clean floors. Free evenings.</p>
-            <h1 id="hero-title">A smarter home starts with Duomi.</h1>
-            <p className="hero__lede">Find the model that fits your home and your budget.</p>
+            <p className="kicker kicker--light">{t('home.hero.kicker')}</p>
+            <h1 id="hero-title">{t('home.hero.title')}</h1>
+            <p className="hero__lede">{t('home.hero.lede')}</p>
             <div className="hero__actions">
               <Link to="/products" className="btn btn-accent btn-lg">
-                Our products <Icon name="arrowRight" size={18} />
+                {t('home.hero.ctaProducts')} <Icon name="arrowRight" size={18} />
               </Link>
               <Link to="/compare" className="btn btn-ghost-light btn-lg">
-                <Icon name="columns" size={18} /> Compare models
+                <Icon name="columns" size={18} /> {t('home.hero.ctaCompare')}
               </Link>
             </div>
-            <ul className="hero__trust" aria-label="Why people choose Duomi">
+            <ul className="hero__trust" aria-label={t('home.hero.lede')}>
               <li>
-                <Icon name="checkCircle" size={16} /> Three robot vacuums, from RM499
+                <Icon name="checkCircle" size={16} /> {t('home.hero.trust1')}
               </li>
               <li>
-                <Icon name="checkCircle" size={16} /> Find yours in five questions
+                <Icon name="checkCircle" size={16} /> {t('home.hero.trust2')}
               </li>
             </ul>
           </div>
@@ -82,23 +55,23 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------ stats band */}
-      <section className="stats" aria-label="Duomi at a glance">
+      <section className="stats" aria-label={t('home.hero.title')}>
         <div className="container stats__grid">
           <div className="stats__item">
-            <strong>3</strong>
-            <span>robot vacuums</span>
+            <strong>{t('home.stats.1n')}</strong>
+            <span>{t('home.stats.1t')}</span>
           </div>
           <div className="stats__item">
-            <strong>5</strong>
-            <span>questions to your match</span>
+            <strong>{t('home.stats.2n')}</strong>
+            <span>{t('home.stats.2t')}</span>
           </div>
           <div className="stats__item">
-            <strong>7</strong>
-            <span>features explained</span>
+            <strong>{t('home.stats.3n')}</strong>
+            <span>{t('home.stats.3t')}</span>
           </div>
           <div className="stats__item">
-            <strong>0</strong>
-            <span>subscriptions or hidden fees</span>
+            <strong>{t('home.stats.4n')}</strong>
+            <span>{t('home.stats.4t')}</span>
           </div>
         </div>
       </section>
@@ -109,18 +82,18 @@ export function Home() {
           <SectionHeading
             center
             id="nohw-title"
-            kicker="No homework needed."
-            title="Smart cleaning, made simple."
-            lede="We do the research so you do not have to — and we keep every explanation short."
+            kicker={t('home.nohw.kicker')}
+            title={t('home.nohw.title')}
+            lede={t('home.nohw.lede')}
           />
           <div className="grid-3">
             {NO_HOMEWORK.map((card) => (
-              <div className="home-tile" key={card.title}>
+              <div className="home-tile" key={card.titleKey}>
                 <div className="home-tile__media">
-                  <Img src={card.image} alt={card.alt} loading="lazy" />
+                  <Img src={card.image} alt={t(card.titleKey)} loading="lazy" />
                 </div>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
+                <h3>{t(card.titleKey)}</h3>
+                <p>{t(card.textKey)}</p>
               </div>
             ))}
           </div>
@@ -133,9 +106,9 @@ export function Home() {
           <SectionHeading
             center
             id="featured-title"
-            kicker="The line-up"
-            title="How much help would you like?"
-            lede="Three models, three levels of hands-off. Pick the one that fits your week."
+            kicker={t('home.lineup.kicker')}
+            title={t('home.lineup.title')}
+            lede={t('home.lineup.lede')}
           />
           <div className="grid-3">
             {PRODUCTS.map((product) => (
@@ -144,7 +117,7 @@ export function Home() {
           </div>
           <p className="section-cta">
             <Link to="/products" className="btn btn-outline">
-              See all products <Icon name="arrowRight" size={16} />
+              {t('home.seeAll')} <Icon name="arrowRight" size={16} />
             </Link>
           </p>
         </div>
@@ -154,71 +127,59 @@ export function Home() {
       <section className="section" aria-labelledby="steps-title">
         <div className="container steps__grid">
           <div className="steps__media">
-            <Img
-              src="./images/home-tablet.jpg"
-              alt="Someone comparing Duomi models on a tablet"
-              loading="lazy"
-            />
+            <Img src="./images/home-tablet.jpg" alt={t('home.steps.title')} loading="lazy" />
           </div>
           <div>
             <SectionHeading
               id="steps-title"
-              kicker="Three steps to the right one."
-              title="Comparing should be the easy part."
-              lede="No jargon, no guesswork — just three simple steps."
+              kicker={t('home.steps.kicker')}
+              title={t('home.steps.title')}
+              lede={t('home.steps.lede')}
             />
             <ol className="steps__list">
-              {STEPS.map((step, index) => (
-                <li key={step.title}>
+              {[1, 2, 3].map((step) => (
+                <li key={step}>
                   <span className="steps__num" aria-hidden="true">
-                    {index + 1}
+                    {step}
                   </span>
                   <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
+                    <h3>{t(`home.steps.${step}t`)}</h3>
+                    <p>{t(`home.steps.${step}p`)}</p>
                   </div>
                 </li>
               ))}
             </ol>
             <Link to="/compare" className="btn btn-primary">
-              Compare models <Icon name="arrowRight" size={16} />
+              {t('home.steps.cta')} <Icon name="arrowRight" size={16} />
             </Link>
           </div>
         </div>
       </section>
 
       {/* ------------------------------------------------ promos */}
-      <section className="section section-alt" aria-label="More from Duomi">
+      <section className="section section-alt" aria-label={t('footer.learn')}>
         <div className="container grid-2">
           <div className="promo-card">
             <div className="promo-card__media">
-              <Img
-                src="./images/home-long-day.jpg"
-                alt="A Duomi robot vacuum cleaning a home at the end of a long day"
-                loading="lazy"
-              />
+              <Img src="./images/home-long-day.jpg" alt={t('home.promo.longDay.title')} loading="lazy" />
             </div>
             <div className="promo-card__body">
-              <h3>Long day?</h3>
-              <p>Set a schedule and let Duomi clean while you are out. You come home to tidy floors.</p>
+              <h3>{t('home.promo.longDay.title')}</h3>
+              <p>{t('home.promo.longDay.text')}</p>
               <Link to="/support" className="btn btn-outline btn-sm">
-                See the user guide
+                {t('home.promo.longDay.cta')}
               </Link>
             </div>
           </div>
           <div className="promo-card">
             <div className="promo-card__media">
-              <Img
-                src="./images/home-owner.jpg"
-                alt="A Duomi owner relaxing while the robot vacuum works"
-                loading="lazy"
-              />
+              <Img src="./images/home-owner.jpg" alt={t('home.promo.owner.title')} loading="lazy" />
             </div>
             <div className="promo-card__body">
-              <h3>Already have a Duomi?</h3>
-              <p>Find the user guide, a maintenance schedule, fault codes and warranty answers.</p>
+              <h3>{t('home.promo.owner.title')}</h3>
+              <p>{t('home.promo.owner.text')}</p>
               <Link to="/support" className="btn btn-outline btn-sm">
-                Get help
+                {t('home.promo.owner.cta')}
               </Link>
             </div>
           </div>
@@ -231,9 +192,9 @@ export function Home() {
           <SectionHeading
             center
             id="reviews-title"
-            kicker="What people say"
-            title="Homes like yours"
-            lede="Real households, real routines — here is how Duomi fits into them."
+            kicker={t('home.reviews.kicker')}
+            title={t('home.reviews.title')}
+            lede={t('home.reviews.lede')}
           />
           <div className="review-preview">
             {REVIEWS.slice(0, 2).map((review) => {
@@ -242,11 +203,12 @@ export function Home() {
                 <figure className="review-card" key={review.id}>
                   <Rating value={review.rating} />
                   <blockquote>
-                    <p className="review-card__title">“{review.title}”</p>
-                    <p>{review.text}</p>
+                    <p className="review-card__title">“{t(`review.${review.id}.title`)}”</p>
+                    <p>{t(`review.${review.id}.text`)}</p>
                   </blockquote>
                   <figcaption>
-                    <strong>{review.author}</strong> · {review.location} · {product.name}
+                    <strong>{t(`review.${review.id}.author`)}</strong> ·{' '}
+                    {t(`review.${review.id}.location`)} · {product.name}
                   </figcaption>
                 </figure>
               );
@@ -254,7 +216,7 @@ export function Home() {
           </div>
           <p className="section-cta">
             <Link to="/reviews" className="btn btn-outline">
-              See all recommendations and reviews <Icon name="arrowRight" size={16} />
+              {t('home.seeAllReviews')} <Icon name="arrowRight" size={16} />
             </Link>
           </p>
         </div>
@@ -263,14 +225,14 @@ export function Home() {
       {/* ------------------------------------------------ closing CTA */}
       <section className="cta-band">
         <div className="container cta-band__inner">
-          <h2>Not sure which Duomi fits your home?</h2>
-          <p>Answer five quick questions and get a clear recommendation — with the reasoning behind it.</p>
+          <h2>{t('home.cta.title')}</h2>
+          <p>{t('home.cta.text')}</p>
           <div className="cta-band__actions">
             <Link to="/compare" className="btn btn-accent btn-lg">
-              Get my recommendation
+              {t('home.cta.match')}
             </Link>
             <Link to="/products" className="btn btn-ghost-light btn-lg">
-              Browse all products
+              {t('home.cta.browse')}
             </Link>
           </div>
         </div>

@@ -1,53 +1,73 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ComparisonTable } from '../components/ComparisonTable';
 import { RecommendationForm } from '../components/RecommendationForm';
 import { RecommendationResultPanel } from '../components/RecommendationResult';
 import { SectionHeading } from '../components/SectionHeading';
-import type { RecommendationResult } from '../data/recommendations';
+import { useI18n } from '../i18n';
+import { getRecommendation, QUESTIONS } from '../data/recommendations';
+import type { Answers, RecommendationResult } from '../data/recommendations';
 
-const STORAGE_KEY = 'duomi-recommendation-v1';
+const STORAGE_KEY = 'duomi-matching-answers-v1';
 
-function loadSaved(): RecommendationResult | null {
+/** Load the user's saved answers, validating the shape. */
+function loadSavedAnswers(): Answers | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as RecommendationResult;
-    if (!parsed || typeof parsed !== 'object' || !parsed.topId || !parsed.alternativeId) return null;
-    return parsed;
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    const answers = {} as Answers;
+    for (const question of QUESTIONS) {
+      const value = parsed[question.id];
+      if (!question.values.includes(value)) return null;
+      answers[question.id] = value;
+    }
+    return answers;
   } catch {
     return null;
   }
 }
 
 export function CompareModels() {
-  const [result, setResult] = useState<RecommendationResult | null>(loadSaved);
+  const { t } = useI18n();
+  const [answers, setAnswers] = useState<Answers | null>(loadSavedAnswers);
   const [formKey, setFormKey] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  // Keep the last recommendation so a refresh does not lose the answer.
+  // Recompute the recommendation from the saved answers whenever they change,
+  // so switching language never shows stale copy.
+  const result: RecommendationResult | null = useMemo(
+    () => (answers ? getRecommendation(answers) : null),
+    [answers]
+  );
+
   useEffect(() => {
     try {
-      if (result) {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+      if (answers) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
       } else {
         window.localStorage.removeItem(STORAGE_KEY);
       }
     } catch {
       // Storage unavailable — the in-page result still works.
     }
-  }, [result]);
+  }, [answers]);
 
   const handleResult = (next: RecommendationResult) => {
-    setResult(next);
+    // Rebuild the answers object from the matched rows so it persists.
+    const saved = {} as Answers;
+    for (const row of next.matchedAnswers) {
+      saved[row.questionId as keyof Answers] = row.answerValue;
+    }
+    setAnswers(saved);
     window.setTimeout(() => {
       resultRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
     }, 60);
   };
 
-  // "Start over" clears the result and remounts the questionnaire so the
-  // answers are reset too.
+  // "Start over" clears the answers and remounts the questionnaire so the
+  // form resets too.
   const handleReset = () => {
-    setResult(null);
+    setAnswers(null);
     setFormKey((key) => key + 1);
   };
 
@@ -55,71 +75,51 @@ export function CompareModels() {
     <>
       <header className="page-head">
         <div className="container">
-          <p className="kicker kicker--light">Compare models</p>
-          <h1>Answer five questions, or go straight to the table</h1>
-          <p className="page-head__lede">
-            Smart Model Matching recommends the right Duomi for your home — then the side-by-side
-            table lets you check every detail for yourself.
-          </p>
+          <p className="kicker kicker--light">{t('compare.kicker')}</p>
+          <h1>{t('compare.title')}</h1>
+          <p className="page-head__lede">{t('compare.lede')}</p>
         </div>
       </header>
 
-      <section className="section" aria-label="Smart Model Matching">
+      <section className="section" aria-label={t('matcher.title')}>
         <div className="container compare-grid">
-          <RecommendationForm key={formKey} onResult={handleResult} />
+          <RecommendationForm key={formKey} onResult={handleResult} initialAnswers={answers ?? {}} />
           <div ref={resultRef}>
             <RecommendationResultPanel result={result} onReset={handleReset} />
           </div>
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="Product comparison table">
+      <section className="section section-alt" aria-label={t('cmp.title')}>
         <div className="container">
           <SectionHeading
             center
             id="comparison-title"
-            kicker="Side by side"
-            title="Side by side"
-            lede={
-              result
-                ? 'Your best match is highlighted so you can spot the differences at a glance.'
-                : 'Every spec that matters, in one honest table. Answer the questions above to highlight your match.'
-            }
+            kicker={t('cmp.kicker')}
+            title={t('cmp.title')}
+            lede={result ? t('cmp.ledeWithMatch') : t('cmp.lede')}
           />
           <ComparisonTable highlightedId={result?.topId ?? null} />
         </div>
       </section>
 
-      <section className="section" aria-label="How the matching works">
+      <section className="section" aria-label={t('method.title')}>
         <div className="container">
           <SectionHeading
             center
             id="method-title"
-            kicker="Transparency"
-            title="How the matching works"
-            lede="Here is exactly how your answers become a recommendation."
+            kicker={t('method.kicker')}
+            title={t('method.title')}
+            lede={t('method.lede')}
           />
           <div className="grid-4">
-            <div className="method-card">
-              <span className="method-card__num">1</span>
-              <h3>Your budget sets the limit</h3>
-              <p>We only suggest a model you can afford — and we say so if the feature match goes over.</p>
-            </div>
-            <div className="method-card">
-              <span className="method-card__num">2</span>
-              <h3>Every answer adds points</h3>
-              <p>Each choice adds points to the models it suits. “Self-cleaning: yes”, for example, only helps the ULTRA.</p>
-            </div>
-            <div className="method-card">
-              <span className="method-card__num">3</span>
-              <h3>The highest score wins</h3>
-              <p>The model with the most points becomes your recommendation, with the runner-up shown as the alternative.</p>
-            </div>
-            <div className="method-card">
-              <span className="method-card__num">4</span>
-              <h3>On a tie, we suggest the cheaper model</h3>
-              <p>If two models score the same, the more affordable one wins — no surprise prices, ever.</p>
-            </div>
+            {[1, 2, 3, 4].map((step) => (
+              <div className="method-card" key={step}>
+                <span className="method-card__num">{step}</span>
+                <h3>{t(`method.${step}t`)}</h3>
+                <p>{t(`method.${step}p`)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

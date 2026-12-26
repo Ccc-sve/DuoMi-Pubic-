@@ -3,19 +3,18 @@ import { Logo } from './Logo';
 import { Icon } from './Icons';
 import type { IconName } from './Icons';
 import { sectionLink } from './ScrollToTop';
-import { NAV_LINKS } from './Navbar';
+import { useI18n } from '../i18n';
 
-const SHOP_LINKS = ['/products', '/compare', '/reviews'];
-const LEARN_LINKS = ['/technology', '/support', '/about'];
-
-const SOCIALS: { icon: IconName; label: string; href: string }[] = [
-  { icon: 'facebook', label: 'Duomi on Facebook', href: 'https://www.facebook.com/duomi' },
-  { icon: 'instagram', label: 'Duomi on Instagram', href: 'https://www.instagram.com/duomi' },
-  { icon: 'tiktok', label: 'Duomi on TikTok', href: 'https://www.tiktok.com/@duomi' },
-  { icon: 'youtube', label: 'Duomi on YouTube', href: 'https://www.youtube.com/@duomi' },
+const SOCIALS: { icon: IconName; key: string; href: string }[] = [
+  { icon: 'facebook', key: 'social.facebook', href: 'https://www.facebook.com/duomi' },
+  { icon: 'instagram', key: 'social.instagram', href: 'https://www.instagram.com/duomi' },
+  { icon: 'tiktok', key: 'social.tiktok', href: 'https://www.tiktok.com/@duomi' },
+  { icon: 'youtube', key: 'social.youtube', href: 'https://www.youtube.com/@duomi' },
 ];
 
 export function Footer() {
+  const { t } = useI18n();
+
   return (
     <footer className="footer">
       <div className="container">
@@ -24,13 +23,9 @@ export function Footer() {
             <Link to="/">
               <Logo light />
             </Link>
-            <p>
-              Duomi helps Malaysian homes pick the right robot vacuum — with honest comparisons,
-              plain-language technology guides and a smart matcher that takes the guesswork out
-              of choosing.
-            </p>
+            <p>{t('footer.blurb')}</p>
             <address className="footer__contact">
-              <p>Level 8, Menara Duomi, Jalan Contoh, 50000 Kuala Lumpur, Malaysia</p>
+              <p>{t('about.address')}</p>
               <p>
                 <a href="mailto:hello@duomi.com">hello@duomi.com</a>
               </p>
@@ -38,14 +33,14 @@ export function Footer() {
                 <a href="tel:+60301234567">+60 3-0123 4567</a>
               </p>
             </address>
-            <ul className="footer__socials" aria-label="Follow Duomi">
+            <ul className="footer__socials" aria-label={t('footer.follow')}>
               {SOCIALS.map((social) => (
-                <li key={social.label}>
+                <li key={social.key}>
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={social.label}
+                    aria-label={t(social.key)}
                   >
                     <Icon name={social.icon} size={18} />
                   </a>
@@ -54,59 +49,57 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav className="footer__col" aria-label="Shop">
-            <h2 className="footer__heading">Shop</h2>
+          <nav className="footer__col" aria-label={t('footer.shop')}>
+            <h2 className="footer__heading">{t('footer.shop')}</h2>
             <ul>
-              {SHOP_LINKS.map((to) => {
-                const label = NAV_LINKS.find((l) => l.to === to)?.label ?? to;
-                return (
-                  <li key={to}>
-                    <Link to={to} className="footer__link">
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
+              <li>
+                <Link to="/products" className="footer__link">{t('nav.products')}</Link>
+              </li>
+              <li>
+                <Link to="/compare" className="footer__link">{t('nav.compare')}</Link>
+              </li>
+              <li>
+                <Link to="/reviews" className="footer__link">{t('nav.reviews')}</Link>
+              </li>
             </ul>
           </nav>
 
-          <nav className="footer__col" aria-label="Learn">
-            <h2 className="footer__heading">Learn</h2>
+          <nav className="footer__col" aria-label={t('footer.learn')}>
+            <h2 className="footer__heading">{t('footer.learn')}</h2>
             <ul>
-              {LEARN_LINKS.map((to) => {
-                const label = NAV_LINKS.find((l) => l.to === to)?.label ?? to;
-                return (
-                  <li key={to}>
-                    <Link to={to} className="footer__link">
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
+              <li>
+                <Link to="/technology" className="footer__link">{t('nav.technology')}</Link>
+              </li>
+              <li>
+                <Link to="/support" className="footer__link">{t('nav.support')}</Link>
+              </li>
+              <li>
+                <Link to="/about" className="footer__link">{t('nav.about')}</Link>
+              </li>
             </ul>
           </nav>
 
-          <nav className="footer__col" aria-label="Get help">
-            <h2 className="footer__heading">Get help</h2>
+          <nav className="footer__col" aria-label={t('footer.help')}>
+            <h2 className="footer__heading">{t('footer.help')}</h2>
             <ul>
               <li>
                 <Link {...sectionLink('/support', 'faq')} className="footer__link">
-                  Questions and answers
+                  {t('footer.faq')}
                 </Link>
               </li>
               <li>
                 <Link {...sectionLink('/support', 'user-guide')} className="footer__link">
-                  User guide
+                  {t('footer.guide')}
                 </Link>
               </li>
               <li>
                 <Link {...sectionLink('/support', 'warranty')} className="footer__link">
-                  Warranty
+                  {t('footer.warranty')}
                 </Link>
               </li>
               <li>
                 <Link {...sectionLink('/about', 'contact')} className="footer__link">
-                  Contact us
+                  {t('footer.contact')}
                 </Link>
               </li>
             </ul>
@@ -114,8 +107,8 @@ export function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <p>© 2026 Duomi. All rights reserved.</p>
-          <p>Prices are in Malaysian ringgit. Delivery costs RM12 — free when you spend RM200 or more.</p>
+          <p>{t('footer.rights')}</p>
+          <p>{t('footer.deliveryNote')}</p>
         </div>
       </div>
     </footer>

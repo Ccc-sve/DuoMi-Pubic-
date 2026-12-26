@@ -453,7 +453,7 @@ button {
 .nav__inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   min-height: 68px;
 }
 
@@ -472,7 +472,7 @@ button {
 
 .logo__mark {
   width: auto;
-  height: 30px;
+  height: 28px;
   flex-shrink: 0;
 }
 
@@ -518,9 +518,9 @@ button {
 
 .nav-link {
   display: block;
-  padding: 10px 9px;
+  padding: 10px 7px;
   border-radius: var(--radius-sm);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-soft);
   text-decoration: none;
@@ -3532,4 +3532,46 @@ select.input {
   color: #fff;
   border-color: var(--orange-400);
   background: rgba(255, 181, 71, 0.12);
+}
+
+/* ------------------------------ language switcher ------------------------------ */
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.lang-switcher__btn {
+  border: 0;
+  background: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.lang-switcher__btn:hover {
+  background: var(--blue-50);
+}
+
+.lang-switcher__btn.is-active {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+@media (max-width: 1180px) {
+  .lang-switcher--desktop {
+    display: none;
+  }
+}
+
+.nav__mobile-lang {
+  padding: 10px 12px;
 }

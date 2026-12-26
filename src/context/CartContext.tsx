@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from 'react';
 import type { CartItem, ProductId } from '../types';
 import { PRODUCT_BY_ID, formatRM } from '../data/products';
+import { useI18n } from '../i18n';
 
 const STORAGE_KEY = 'duomi-cart-v1';
 export const MAX_QUANTITY = 10;
@@ -123,6 +124,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, undefined, loadInitialState);
   const [isOpen, setIsOpen] = useState(false);
   const [announcement, setAnnouncement] = useState<{ id: number; text: string } | null>(null);
+  const { t } = useI18n();
 
   // Persist the cart so it survives page refreshes and browser restarts.
   useEffect(() => {
@@ -166,14 +168,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [state.items]
   );
 
-  const addToCart = useCallback((productId: ProductId, quantity?: number) => {
-    dispatch({ type: 'add', productId, quantity });
-    const product = PRODUCT_BY_ID[productId];
-    setAnnouncement({
-      id: Date.now(),
-      text: `${product?.name ?? 'Product'} added to your cart.`,
-    });
-  }, []);
+  const addToCart = useCallback(
+    (productId: ProductId, quantity?: number) => {
+      dispatch({ type: 'add', productId, quantity });
+      const product = PRODUCT_BY_ID[productId];
+      setAnnouncement({
+        id: Date.now(),
+        text: t('card.announce', { name: product?.name ?? 'Product' }),
+      });
+    },
+    [t]
+  );
 
   const removeFromCart = useCallback((productId: ProductId) => {
     dispatch({ type: 'remove', productId });

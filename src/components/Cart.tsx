@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { MAX_QUANTITY, useCart } from '../context/CartContext';
 import { PRODUCT_BY_ID, formatRM } from '../data/products';
+import { useI18n } from '../i18n';
 import { Icon } from './Icons';
 import { Img } from './Img';
 
@@ -30,6 +31,7 @@ export function Cart() {
     setQuantity,
     clearCart,
   } = useCart();
+  const { t } = useI18n();
 
   const [phase, setPhase] = useState<Phase>('cart');
   const [form, setForm] = useState<CheckoutForm>(EMPTY_FORM);
@@ -64,8 +66,8 @@ export function Cart() {
   const placeOrder = (event: FormEvent) => {
     event.preventDefault();
     const nextErrors: typeof errors = {};
-    if (form.name.trim().length < 2) nextErrors.name = 'Please enter your full name (at least 2 characters).';
-    if (form.address.trim().length < 5) nextErrors.address = 'Please enter a delivery address (at least 5 characters).';
+    if (form.name.trim().length < 2) nextErrors.name = t('checkout.error.name');
+    if (form.address.trim().length < 5) nextErrors.address = t('checkout.error.address');
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
@@ -78,18 +80,18 @@ export function Cart() {
   return (
     <>
       <div className="cart-overlay" onClick={closeCart} aria-hidden="true" />
-      <aside className="cart" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <aside className="cart" role="dialog" aria-modal="true" aria-label={t('cart.aria')}>
         <header className="cart__head">
           <h2>
             {phase === 'cart' && (
               <>
-                Your cart <span className="cart__count">({count})</span>
+                {t('cart.title')} <span className="cart__count">{t('cart.count', { count })}</span>
               </>
             )}
-            {phase === 'checkout' && 'Checkout'}
-            {phase === 'success' && 'Order confirmed'}
+            {phase === 'checkout' && t('checkout.title')}
+            {phase === 'success' && t('success.title')}
           </h2>
-          <button ref={closeRef} type="button" className="cart__close" onClick={closeCart} aria-label="Close cart">
+          <button ref={closeRef} type="button" className="cart__close" onClick={closeCart} aria-label={t('cart.close')}>
             <Icon name="close" size={20} />
           </button>
         </header>
@@ -99,10 +101,8 @@ export function Cart() {
             {items.length === 0 ? (
               <div className="cart__empty">
                 <Icon name="cart" size={44} />
-                <p>Your cart is empty.</p>
-                <p className="cart__empty-sub">
-                  Head to Our products and pick the Duomi that fits your home.
-                </p>
+                <p>{t('cart.empty')}</p>
+                <p className="cart__empty-sub">{t('cart.emptySub')}</p>
               </div>
             ) : (
               <>
@@ -124,7 +124,7 @@ export function Cart() {
                           <div className="qty">
                             <button
                               type="button"
-                              aria-label={`Decrease quantity of ${product.name}`}
+                              aria-label={t('cart.qtyDecrease', { name: product.name })}
                               disabled={item.quantity <= 1}
                               onClick={() => setQuantity(item.productId, item.quantity - 1)}
                             >
@@ -135,7 +135,7 @@ export function Cart() {
                             </span>
                             <button
                               type="button"
-                              aria-label={`Increase quantity of ${product.name}`}
+                              aria-label={t('cart.qtyIncrease', { name: product.name })}
                               disabled={item.quantity >= MAX_QUANTITY}
                               onClick={() => setQuantity(item.productId, item.quantity + 1)}
                             >
@@ -151,10 +151,10 @@ export function Cart() {
                             type="button"
                             className="cart__remove"
                             onClick={() => removeFromCart(item.productId)}
-                            aria-label={`Remove ${product.name} from cart`}
+                            aria-label={t('cart.removeAria', { name: product.name })}
                           >
                             <Icon name="trash" size={16} />
-                            <span>Remove</span>
+                            <span>{t('cart.remove')}</span>
                           </button>
                         </div>
                       </li>
@@ -164,18 +164,16 @@ export function Cart() {
 
                 <footer className="cart__foot">
                   <p className="cart__subtotal">
-                    <span>Subtotal</span>
+                    <span>{t('cart.subtotal')}</span>
                     <strong>{subtotalLabel}</strong>
                   </p>
-                  <p className="cart__delivery">
-                    Delivery RM12 — free when you spend RM200 or more.
-                  </p>
+                  <p className="cart__delivery">{t('cart.delivery')}</p>
                   <button type="button" className="btn btn-accent btn-block" onClick={beginCheckout}>
-                    Checkout
+                    {t('cart.checkout')}
                   </button>
                   <button type="button" className="cart__clear-all" onClick={clearCart}>
                     <Icon name="trash" size={14} />
-                    Clear cart
+                    {t('cart.clear')}
                   </button>
                 </footer>
               </>
@@ -185,10 +183,7 @@ export function Cart() {
 
         {phase === 'checkout' && (
           <form className="checkout" onSubmit={placeOrder} noValidate>
-            <p className="checkout__intro">
-              Where should we deliver your Duomi? Delivery costs RM12, and it is free when you
-              spend RM200 or more.
-            </p>
+            <p className="checkout__intro">{t('checkout.intro')}</p>
 
             <div className="checkout__summary">
               {items.map((item) => {
@@ -203,13 +198,13 @@ export function Cart() {
                 );
               })}
               <p className="checkout__total">
-                <span>Total</span>
+                <span>{t('checkout.total')}</span>
                 <strong>{subtotalLabel}</strong>
               </p>
             </div>
 
             <div className="field">
-              <label htmlFor="co-name">Full name</label>
+              <label htmlFor="co-name">{t('checkout.name')}</label>
               <input
                 id="co-name"
                 className="input"
@@ -228,7 +223,7 @@ export function Cart() {
             </div>
 
             <div className="field">
-              <label htmlFor="co-address">Delivery address</label>
+              <label htmlFor="co-address">{t('checkout.address')}</label>
               <textarea
                 id="co-address"
                 className="input"
@@ -247,22 +242,22 @@ export function Cart() {
             </div>
 
             <div className="field">
-              <label htmlFor="co-note">Delivery note (optional)</label>
+              <label htmlFor="co-note">{t('checkout.note')}</label>
               <input
                 id="co-note"
                 className="input"
                 type="text"
-                placeholder="e.g. leave with security if nobody is home"
+                placeholder={t('checkout.notePlaceholder')}
                 value={form.note}
                 onChange={(e) => setForm({ ...form, note: e.target.value })}
               />
             </div>
 
             <button type="submit" className="btn btn-accent btn-block">
-              Place order
+              {t('checkout.placeOrder')}
             </button>
             <button type="button" className="btn btn-ghost btn-block" onClick={() => setPhase('cart')}>
-              Back to cart
+              {t('checkout.back')}
             </button>
           </form>
         )}
@@ -272,13 +267,10 @@ export function Cart() {
             <span className="order-success__icon">
               <Icon name="checkCircle" size={40} />
             </span>
-            <h3>Thank you, {form.name.trim() || 'friend'}!</h3>
-            <p>
-              Your order <strong>{orderRef}</strong> is confirmed. We have sent the receipt to
-              your email and will let you know as soon as your Duomi ships.
-            </p>
+            <h3>{t('success.thanks', { name: form.name.trim() || 'friend' })}</h3>
+            <p>{t('success.body', { orderRef })}</p>
             <button type="button" className="btn btn-primary btn-block" onClick={closeCart}>
-              Continue browsing
+              {t('success.continue')}
             </button>
           </div>
         )}

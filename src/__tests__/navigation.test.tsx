@@ -39,6 +39,31 @@ describe('navigation — every main link opens its page', () => {
     ).toBeInTheDocument();
   });
 
+  it('switches the whole site between English, Chinese and Malay', async () => {
+    const user = userEvent.setup();
+    renderApp(<App />, '/');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /A smarter home starts with Duomi/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '中文' }));
+    expect(
+      screen.getByRole('heading', { level: 1, name: '更聪明的家，从 Duomi 开始。' })
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: '产品' }).length).toBeGreaterThan(0);
+
+    await user.click(screen.getByRole('button', { name: 'BM' }));
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Rumah yang lebih pintar bermula dengan Duomi.' })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'EN' }));
+    expect(
+      screen.getByRole('heading', { level: 1, name: /A smarter home starts with Duomi/i })
+    ).toBeInTheDocument();
+  });
+
   it('shows a friendly 404 page for unknown routes', () => {
     renderApp(<App />, '/does-not-exist');
     expect(screen.getByRole('heading', { level: 1, name: /404/ })).toBeInTheDocument();

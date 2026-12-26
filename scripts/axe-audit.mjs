@@ -1,4 +1,4 @@
-// Full accessibility audit with axe-core (WCAG 2.0/2.1/2.2 A + AA rules).
+﻿// Full accessibility audit with axe-core (WCAG 2.0/2.1/2.2 A + AA rules).
 // Runs against the production preview on every page and key interaction state.
 //
 // Usage: pnpm run preview (in another terminal), then: node scripts/axe-audit.mjs
@@ -65,7 +65,7 @@ for (const viewport of [
       await page.getByRole('radio', { name: opt }).click();
       await page.waitForTimeout(100);
     }
-    await page.getByRole('button', { name: 'Get My Recommendation' }).click();
+    await page.getByRole('button', { name: 'Get my recommendation' }).click();
     await page.waitForTimeout(900);
     await runAxe(page, 'desktop compare result');
 
@@ -122,3 +122,4 @@ const incompleteSummary = [...new Set(incomplete.map((i) => `${i.id} (${i.target
 
 console.log(JSON.stringify({ violations: list.length, details: list, incompleteRuleIds: incompleteSummary }, null, 2));
 if (list.length > 0) process.exitCode = 1;
+

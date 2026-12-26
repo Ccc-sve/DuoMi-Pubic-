@@ -4,6 +4,7 @@ import { Footer } from './components/Footer';
 import { Cart } from './components/Cart';
 import { ScrollToTop, useScrollToSection } from './components/ScrollToTop';
 import { useCart } from './context/CartContext';
+import { useI18n } from './i18n';
 import { Home } from './pages/Home';
 import { Products } from './pages/Products';
 import { CompareModels } from './pages/CompareModels';
@@ -16,11 +17,12 @@ import { NotFound } from './pages/NotFound';
 export function App() {
   useScrollToSection();
   const { announcement } = useCart();
+  const { t } = useI18n();
 
   return (
     <>
       <a href="#main-content" className="skip-link">
-        Skip to main content
+        {t('skipLink')}
       </a>
 
       <ScrollToTop />
