@@ -11,7 +11,7 @@
 //
 // Output: screenshots/*.png and screenshots/visual-check-report.json
 
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -29,7 +29,11 @@ const errors = [];
 const auditIssues = [];
 const shots = [];
 
-const browser = await chromium.launch();
+const USE_WEBKIT = process.argv.includes('--webkit');
+const ENGINE = USE_WEBKIT ? 'webkit' : 'chromium';
+const PREFIX = USE_WEBKIT ? 'webkit-' : '';
+
+const browser = await (USE_WEBKIT ? webkit : chromium).launch();
 
 for (const viewport of VIEWPORTS) {
   const context = await browser.newContext({
@@ -126,7 +130,7 @@ for (const viewport of VIEWPORTS) {
     }, route);
     await page.waitForTimeout(550);
     const slug = route === '/' ? 'home' : route.slice(1).replace(/\//g, '-');
-    const file = join(OUT_DIR, `${viewport.name}-${slug}${suffix}.png`);
+    const file = join(OUT_DIR, `${PREFIX}${viewport.name}-${slug}${suffix}.png`);
     await page.screenshot({ path: file });
     shots.push({ viewport: viewport.name, route, suffix, file });
   };
@@ -157,7 +161,7 @@ for (const viewport of VIEWPORTS) {
     }
     await page.getByRole('button', { name: 'Get my recommendation' }).click();
     await page.waitForTimeout(700);
-    await page.screenshot({ path: join(OUT_DIR, 'desktop-compare-result.png') });
+    await page.screenshot({ path: join(OUT_DIR, PREFIX + 'desktop-compare-result.png') });
     shots.push({ viewport: 'desktop', route: '/compare', suffix: '-result' });
 
     // Cart drawer with an item.
@@ -169,7 +173,7 @@ for (const viewport of VIEWPORTS) {
     await page.waitForTimeout(300);
     await page.getByRole('button', { name: /Open shopping cart/i }).click();
     await page.waitForTimeout(500);
-    await page.screenshot({ path: join(OUT_DIR, 'desktop-cart.png') });
+    await page.screenshot({ path: join(OUT_DIR, PREFIX + 'desktop-cart.png') });
     shots.push({ viewport: 'desktop', route: '/products', suffix: '-cart' });
   }
 
@@ -181,7 +185,7 @@ for (const viewport of VIEWPORTS) {
     await page.waitForTimeout(550);
     await page.getByRole('button', { name: 'Open menu' }).click();
     await page.waitForTimeout(400);
-    await page.screenshot({ path: join(OUT_DIR, 'mobile-home-menu.png') });
+    await page.screenshot({ path: join(OUT_DIR, PREFIX + 'mobile-home-menu.png') });
     shots.push({ viewport: 'mobile', route: '/', suffix: '-menu' });
   }
 
@@ -199,7 +203,7 @@ const report = {
   errors,
   auditIssues,
 };
-writeFileSync(join(OUT_DIR, 'visual-check-report.json'), JSON.stringify(report, null, 2));
+writeFileSync(join(OUT_DIR, PREFIX ? 'visual-check-report-webkit.json' : 'visual-check-report.json'), JSON.stringify(report, null, 2));
 
 console.log(JSON.stringify({ captured: shots.length, errors, auditIssues }, null, 2));
 if (allIssues.length > 0) {
