@@ -200,10 +200,12 @@ export const en: Record<string, string | string[]> = {
   'rec.tablePoints': 'Points towards',
   'rec.noLean': 'No strong lean',
   'rec.howNote':
-    'Every answer adds points to the models it suits (for example, “self-cleaning: yes” only helps the ULTRA, because it is the only model with that feature). The model with the highest total is recommended.',
+    'We first set aside every model above your budget. Each remaining answer adds points to the models it suits (for example, “self-cleaning: yes” only helps the ULTRA, because it is the only model with that feature). The model with the highest total is recommended.',
   'rec.startOver': 'Start over',
   'rec.noteFit':
     '{top} is the best overall match for your answers at {price}. If you want a second option, {alt} is our alternative pick.',
+  'rec.noteFitSolo':
+    '{top} is the best match for your answers at {price} — and the only Duomi that fits this budget.',
   'rec.noteOver':
     '{top} is the best feature match for your answers, but at {price} it exceeds your budget. {alt} is our more affordable alternative — and the table below shows how they compare.',
   'rec.budgetFit': 'Your budget is below RM500 and the {model} costs RM499 — it fits without stretching.',
@@ -291,13 +293,13 @@ export const en: Record<string, string | string[]> = {
   'method.lede': 'Here is exactly how your answers become a recommendation.',
   'method.1t': 'Your budget sets the limit',
   'method.1p':
-    'We only suggest a model you can afford — and we say so if the feature match goes over.',
+    'Your budget is a hard limit: we only recommend models within the range you picked, never one above it.',
   'method.2t': 'Every answer adds points',
   'method.2p':
     'Each choice adds points to the models it suits. “Self-cleaning: yes”, for example, only helps the ULTRA.',
   'method.3t': 'The highest score wins',
   'method.3p':
-    'The model with the most points becomes your recommendation, with the runner-up shown as the alternative.',
+    'Among the models that fit your budget, the one with the most points becomes your recommendation — with the in-budget runner-up shown as the alternative.',
   'method.4t': 'On a tie, we suggest the cheaper model',
   'method.4p':
     'If two models score the same, the more affordable one wins — no surprise prices, ever.',

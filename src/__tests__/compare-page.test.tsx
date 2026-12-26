@@ -34,7 +34,7 @@ describe('Compare models page', () => {
     expect(screen.getByText('5 of 5 questions answered')).toBeInTheDocument();
   });
 
-  it('applies the special rule: self-cleaning on a low budget → ULTRA flagged over budget, PRO alternative', async () => {
+  it('never recommends above the selected budget: below RM500 + self-cleaning → LITE', async () => {
     const user = userEvent.setup();
     renderApp(<CompareModels />, '/compare');
 
@@ -47,12 +47,14 @@ describe('Compare models page', () => {
     await user.click(screen.getByRole('button', { name: 'Get my recommendation' }));
 
     expect(screen.getByText('Your recommendation')).toBeInTheDocument();
-    expect(screen.getAllByText('Duomi ULTRA').length).toBeGreaterThan(0);
-    expect(screen.getByText('Above your budget — see the note below.')).toBeInTheDocument();
-    expect(screen.getByText('More affordable alternative')).toBeInTheDocument();
-    expect(screen.getByText(/Duomi PRO · RM999/)).toBeInTheDocument();
-    expect(screen.getAllByText(/exceeds your budget/).length).toBeGreaterThan(0);
-    // The comparison table highlights the ULTRA column.
+    const top = document.querySelector('.rec__top') as HTMLElement;
+    expect(within(top).getByRole('heading', { name: 'Duomi LITE' })).toBeInTheDocument();
+    expect(within(top).queryByText('Duomi ULTRA')).not.toBeInTheDocument();
+    expect(screen.queryByText('Above your budget — see the note below.')).not.toBeInTheDocument();
+    // Under RM500 only the LITE fits, so there is no alternative block.
+    expect(document.querySelector('.rec__alt')).toBeNull();
+    expect(screen.getAllByText(/the only Duomi that fits this budget/).length).toBeGreaterThan(0);
+    // The comparison table highlights the LITE column.
     expect(screen.getAllByText('Best Match for You').length).toBeGreaterThanOrEqual(2);
   });
 

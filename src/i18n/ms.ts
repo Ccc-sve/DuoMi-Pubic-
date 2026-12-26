@@ -191,10 +191,12 @@ export const ms: Record<string, string | string[]> = {
   'rec.tablePoints': 'Mata ke arah',
   'rec.noLean': 'Tiada kecenderungan kuat',
   'rec.howNote':
-    'Setiap jawapan menambah mata kepada model yang sesuai dengannya (contohnya, "pembersihan sendiri: ya" hanya membantu ULTRA, kerana ia satu-satunya model dengan ciri itu). Model dengan jumlah tertinggi disyorkan.',
+    'Kami mula dengan menyingkirkan model yang melebihi bajet anda. Setiap jawapan kemudian menambah mata kepada model yang sesuai dengannya (contohnya, "pembersihan sendiri: ya" hanya membantu ULTRA, kerana ia satu-satunya model dengan ciri itu). Model dengan jumlah tertinggi disyorkan.',
   'rec.startOver': 'Mula semula',
   'rec.noteFit':
     '{top} ialah padanan keseluruhan terbaik untuk jawapan anda pada harga {price}. Jika anda mahu pilihan kedua, {alt} ialah pilihan alternatif kami.',
+  'rec.noteFitSolo':
+    '{top} ialah padanan terbaik untuk jawapan anda pada harga {price} — dan satu-satunya Duomi dalam bajet ini.',
   'rec.noteOver':
     '{top} ialah padanan ciri terbaik untuk jawapan anda, tetapi pada harga {price} ia melebihi bajet anda. {alt} ialah alternatif kami yang lebih berpatutan — dan jadual di bawah menunjukkan perbandingannya.',
   'rec.budgetFit': 'Bajet anda bawah RM500 dan {model} berharga RM499 — sesuai tanpa perlu memaksa.',
@@ -284,13 +286,13 @@ export const ms: Record<string, string | string[]> = {
   'method.lede': 'Beginilah jawapan anda menjadi cadangan.',
   'method.1t': 'Bajet anda menetapkan had',
   'method.1p':
-    'Kami hanya cadangkan model yang anda mampu — dan kami beritahu jika padanan ciri melebihi bajet.',
+    'Bajet anda ialah had mutlak: kami hanya syorkan model dalam julat harga yang anda pilih, tidak sekali-kali di atasnya.',
   'method.2t': 'Setiap jawapan menambah mata',
   'method.2p':
     'Setiap pilihan menambah mata kepada model yang sesuai. Contohnya, "pembersihan sendiri: ya" hanya membantu ULTRA.',
   'method.3t': 'Skor tertinggi menang',
   'method.3p':
-    'Model dengan mata tertinggi menjadi cadangan anda, dengan naib juara ditunjukkan sebagai alternatif.',
+    'Antara model yang muat dalam bajet anda, yang mendapat mata tertinggi menjadi cadangan anda — dengan naib juara dalam bajet ditunjukkan sebagai alternatif.',
   'method.4t': 'Jika seri, kami cadangkan model yang lebih murah',
   'method.4p': 'Jika dua model mendapat skor sama, yang lebih berpatutan menang — tiada harga mengejut, selamanya.',
 

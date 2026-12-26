@@ -69,7 +69,8 @@ export function Products() {
         </div>
       </header>
 
-      <section className="section" aria-label={t('products.title')}>
+      <div className="page-tint page-tint--blue">
+      <section className="section cards-accented" aria-label={t('products.title')}>
         <div className="container products__layout">
           <aside className="products__filters" aria-label={t('products.filters')}>
             <div className="filters__head">
@@ -172,6 +173,7 @@ export function Products() {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

@@ -75,7 +75,8 @@ const BUDGET_MAX: Record<string, number> = {
 
 export interface RecommendationResult {
   topId: ProductId;
-  alternativeId: ProductId;
+  /** Best in-budget runner-up, or null when only one model fits the budget. */
+  alternativeId: ProductId | null;
   overBudget: boolean;
   /** Transparent explanation of the deciding rule. */
   note: Reason;
@@ -174,17 +175,11 @@ export function getRecommendation(answers: Answers): RecommendationResult {
   const ranked = sortByScore(answers);
   const budgetMax = BUDGET_MAX[answers.budget];
 
-  let topId = ranked[0];
-  let alternativeId = ranked[1];
-
-  // Special rule: self-cleaning is only available on the ULTRA.
-  if (answers.selfClean === 'yes' && answers.budget !== 'above1000') {
-    topId = 'ultra';
-    alternativeId = 'pro';
-  } else if (getProduct(topId).price > budgetMax) {
-    const inBudget = ranked.filter((id) => getProduct(id).price <= budgetMax);
-    alternativeId = inBudget[0] ?? alternativeId;
-  }
+  // Budget is a hard limit: models above the chosen budget never take part.
+  // We score only the models the user can actually afford and pick the best.
+  const inBudget = ranked.filter((id) => getProduct(id).price <= budgetMax);
+  const topId = inBudget[0] ?? ranked[0];
+  const alternativeId = inBudget[1] ?? null;
 
   const top = getProduct(topId);
   const overBudget = top.price > budgetMax;
@@ -196,17 +191,20 @@ export function getRecommendation(answers: Answers): RecommendationResult {
     { key: `rec.self${answers.selfClean === 'yes' ? 'Yes' : 'No'}.${topId}` },
   ];
 
-  const alt = getProduct(alternativeId);
-  const alternativeReasons: Reason[] = [
-    { key: `rec.alt.${topId}${alternativeId[0].toUpperCase()}${alternativeId.slice(1)}` },
-  ];
-  if (answers.budget === 'below500' && alt.price > 500) {
-    alternativeReasons.push({ key: 'rec.alt.noteBelow500' });
-  }
+  const alt = alternativeId ? getProduct(alternativeId) : null;
+  const alternativeReasons: Reason[] = alt
+    ? [
+        {
+          key: `rec.alt.${topId}${alternativeId![0].toUpperCase()}${alternativeId!.slice(1)}`,
+        },
+      ]
+    : [];
 
   const note: Reason = overBudget
-    ? { key: 'rec.noteOver', params: { top: top.name, alt: alt.name, price: formatRM(top.price) } }
-    : { key: 'rec.noteFit', params: { top: top.name, alt: alt.name, price: formatRM(top.price) } };
+    ? { key: 'rec.noteOver', params: { top: top.name, alt: alt?.name ?? '', price: formatRM(top.price) } }
+    : alt
+      ? { key: 'rec.noteFit', params: { top: top.name, alt: alt.name, price: formatRM(top.price) } }
+      : { key: 'rec.noteFitSolo', params: { top: top.name, price: formatRM(top.price) } };
 
   const matchedAnswers: MatchedAnswer[] = QUESTIONS.map((q) => ({
     questionId: q.id,

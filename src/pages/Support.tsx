@@ -7,8 +7,6 @@ import { Icon } from '../components/Icons';
 import { sectionLink } from '../components/ScrollToTop';
 import { useI18n } from '../i18n';
 
-const BANNER_IMAGE = './images/support-underside.png';
-
 const STEP_IMAGES = [
   './images/support-step-1.png',
   './images/support-step-2.png',
@@ -22,13 +20,8 @@ export function Support() {
   const { t } = useI18n();
 
   return (
-    <>
-      <header
-        className="page-head page-head--image"
-        style={{
-          backgroundImage: `linear-gradient(rgba(7, 21, 38, 0.78), rgba(7, 21, 38, 0.78)), url(${BANNER_IMAGE})`,
-        }}
-      >
+    <div className="support-dark">
+      <header className="page-head">
         <div className="container">
           <p className="kicker kicker--light">{t('support.kicker')}</p>
           <h1>{t('support.title')}</h1>
@@ -41,6 +34,7 @@ export function Support() {
         <div className="container">
           <SectionHeading
             center
+            light
             id="user-guide"
             kicker={t('support.steps.kicker')}
             title={t('support.steps.title')}
@@ -102,6 +96,7 @@ export function Support() {
         <div className="container container--narrow">
           <SectionHeading
             center
+            light
             id="faq"
             kicker={t('support.faq.kicker')}
             title={t('support.faq.title')}
@@ -116,6 +111,7 @@ export function Support() {
         <div className="container">
           <SectionHeading
             center
+            light
             id="warranty"
             kicker={t('support.warranty.kicker')}
             title={t('support.warranty.title')}
@@ -169,6 +165,6 @@ export function Support() {
           </p>
         </div>
       </section>
-    </>
+    </div>
   );
 }

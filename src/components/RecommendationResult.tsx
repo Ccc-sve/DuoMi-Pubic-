@@ -31,7 +31,7 @@ export function RecommendationResultPanel({ result, onReset }: RecommendationRes
   }
 
   const top = getProduct(result.topId);
-  const alternative = getProduct(result.alternativeId);
+  const alternative = result.alternativeId ? getProduct(result.alternativeId) : null;
 
   return (
     <div className="rec" aria-live="polite">
@@ -71,27 +71,29 @@ export function RecommendationResultPanel({ result, onReset }: RecommendationRes
         </ul>
       </div>
 
-      <div className="rec__alt">
-        <h4>{result.overBudget ? t('rec.altTitle') : t('rec.altTitleNormal')}</h4>
-        <div className="rec__product rec__product--alt">
-          <div className={`rec__thumb rec__thumb--${alternative.accent}`}>
-            <Img src={alternative.image} alt={`${alternative.name} robot vacuum cleaner`} loading="lazy" />
-          </div>
-          <div className="rec__product-info">
-            <p className="rec__alt-name">
-              {alternative.name} · {formatRM(alternative.price)}
-            </p>
-            <ul className="rec__reasons">
-              {result.alternativeReasons.map((reason) => (
-                <li key={reason.key + JSON.stringify(reason.params ?? {})}>
-                  <Icon name="check" size={15} />
-                  <span>{t(reason.key, reason.params)}</span>
-                </li>
-              ))}
-            </ul>
+      {alternative && (
+        <div className="rec__alt">
+          <h4>{result.overBudget ? t('rec.altTitle') : t('rec.altTitleNormal')}</h4>
+          <div className="rec__product rec__product--alt">
+            <div className={`rec__thumb rec__thumb--${alternative.accent}`}>
+              <Img src={alternative.image} alt={`${alternative.name} robot vacuum cleaner`} loading="lazy" />
+            </div>
+            <div className="rec__product-info">
+              <p className="rec__alt-name">
+                {alternative.name} · {formatRM(alternative.price)}
+              </p>
+              <ul className="rec__reasons">
+                {result.alternativeReasons.map((reason) => (
+                  <li key={reason.key + JSON.stringify(reason.params ?? {})}>
+                    <Icon name="check" size={15} />
+                    <span>{t(reason.key, reason.params)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <details className="rec__how">
         <summary>{t('rec.howMatched')}</summary>

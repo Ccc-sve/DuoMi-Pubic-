@@ -103,7 +103,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------ featured products */}
-      <section className="section section-alt" aria-labelledby="featured-title">
+      <section className="section section-alt cards-accented" aria-labelledby="featured-title">
         <div className="container">
           <SectionHeading
             center

@@ -26,6 +26,7 @@ export function Reviews() {
         </div>
       </header>
 
+      <div className="page-tint page-tint--blue">
       {/* ------------------------------------------------ recommended products */}
       <section className="section" aria-labelledby="recs-title">
         <div className="container">
@@ -140,6 +141,7 @@ export function Reviews() {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

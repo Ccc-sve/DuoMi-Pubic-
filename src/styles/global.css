@@ -207,12 +207,12 @@ button {
   text-align: center;
 }
 
-.section-head--light h2,
-.section-head--light .kicker {
+.section-head.section-head--light h2,
+.section-head.section-head--light .kicker {
   color: #fff;
 }
 
-.section-head--light .lede {
+.section-head.section-head--light .lede {
   color: var(--blue-200);
 }
 
@@ -693,7 +693,7 @@ button {
     ),
     var(--hero-image);
   background-size: cover;
-  background-position: center;
+  background-position: 60% 88%;
   background-repeat: no-repeat;
   padding: 120px 0 96px;
   color: #fff;
@@ -3689,4 +3689,74 @@ select.input {
 
 .nav__mobile-lang {
   padding: 10px 12px;
+}
+
+/* ==========================================================================
+   Page colour washes (taken from the supplied design gradients)
+   ========================================================================== */
+
+/* First supplied gradient — cream/white → soft blue.
+   Used as the page wash on Our products and Recommendations & reviews. */
+.page-tint--blue {
+  background: linear-gradient(
+    135deg,
+    #fbf8f3 0%,
+    #f5f4f2 20%,
+    #e5ecf6 30%,
+    #d3e0f0 40%,
+    #bbcfe8 50%,
+    #a5c2e0 60%,
+    #96b6dc 70%,
+    #8eafd8 80%,
+    #8aadd7 100%
+  );
+  /* darker supporting text so it stays readable on every stop of the wash */
+  --ink-soft: #223247;
+  --muted: #2a3c50;
+  --blue-600: #0d3580;
+  --line: rgba(16, 35, 58, 0.16);
+}
+
+.page-tint--blue .section,
+.page-tint--blue .section-alt {
+  background: transparent;
+}
+
+/* Second supplied gradient — dark slate. Whole Support page. */
+.support-dark {
+  background: linear-gradient(100deg, #1a222f 0%, #303845 24%, #3a424f 55%, #3d4552 100%);
+}
+
+.support-dark .section,
+.support-dark .section-alt {
+  background: transparent;
+}
+
+.support-dark .page-head {
+  background: transparent;
+}
+
+.support-dark .section-head--light .kicker {
+  color: var(--orange-400);
+}
+
+.support-dark .support-cta {
+  color: #e8eef5;
+}
+
+.support-dark .support-cta svg {
+  color: var(--orange-400);
+}
+
+/* Three studio colours from the design for the product-card image panels. */
+.cards-accented .p-card__media--lite {
+  background: #f1f2f6;
+}
+
+.cards-accented .p-card__media--pro {
+  background: #ff7a21;
+}
+
+.cards-accented .p-card__media--ultra {
+  background: #1c1d21;
 }
