@@ -416,10 +416,6 @@ export const ms: Record<string, string | string[]> = {
   'support.steps.5p': 'Biarkan robot meneroka dan mempelajari susun atur rumah anda.',
   'support.steps.6t': 'Tetapkan jadual.',
   'support.steps.6p': 'Pilih hari dan masa yang sesuai dengan minggu anda — Duomi bermula sendiri.',
-  'support.photos.label': 'Duomi sebenar, dari dekat',
-  'support.photos.dock': 'Robot vakum di dok pengecasannya. Foto:',
-  'support.photos.underside': 'Kawasan berus dan penapis di bawah robot vakum. Foto:',
-  'support.photos.via': 'melalui Wikimedia Commons',
   'support.faq.kicker': 'Soalan dan jawapan',
   'support.faq.title': 'Soalan yang paling kerap kami dengar',
   'support.faq.lede':

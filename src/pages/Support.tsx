@@ -57,37 +57,6 @@ export function Support() {
               );
             })}
           </div>
-
-          <div className="photo-strip" role="group" aria-label={t('support.photos.label')}>
-            <figure className="photo-strip__item">
-              <img src="./images/photo-dock.jpg" alt={t('support.photos.dock')} loading="lazy" />
-              <figcaption>
-                {t('support.photos.dock')}{' '}
-                <a href="https://www.flickr.com/people/16105436@N00" target="_blank" rel="noreferrer">
-                  Kai Hendry
-                </a>{' '}
-                ·{' '}
-                <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">
-                  CC BY 2.0
-                </a>{' '}
-                {t('support.photos.via')}
-              </figcaption>
-            </figure>
-            <figure className="photo-strip__item">
-              <img src="./images/photo-underside.jpg" alt={t('support.photos.underside')} loading="lazy" />
-              <figcaption>
-                {t('support.photos.underside')}{' '}
-                <a href="https://commons.wikimedia.org/wiki/User:Piperpet" target="_blank" rel="noreferrer">
-                  Piperpet
-                </a>{' '}
-                ·{' '}
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
-                  CC BY-SA 4.0
-                </a>{' '}
-                {t('support.photos.via')}
-              </figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 

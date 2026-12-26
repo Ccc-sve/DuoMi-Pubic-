@@ -425,10 +425,6 @@ export const en: Record<string, string | string[]> = {
   'support.steps.5p': 'Let the robot explore and learn the layout of your home.',
   'support.steps.6t': 'Set a schedule.',
   'support.steps.6p': 'Pick the days and times that suit your week — Duomi starts by itself.',
-  'support.photos.label': 'Real Duomis, up close',
-  'support.photos.dock': 'A robot vacuum on its charging dock. Photo:',
-  'support.photos.underside': 'The brushes and filter area under a robot vacuum. Photo:',
-  'support.photos.via': 'via Wikimedia Commons',
   'support.faq.kicker': 'Questions and answers',
   'support.faq.title': 'Questions we hear the most',
   'support.faq.lede':
