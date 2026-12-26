@@ -66,9 +66,11 @@ pnpm exec playwright install chromium   # one-time browser download
 npm run build
 npm run preview                         # keep running in another terminal
 npm run screenshots                     # → screenshots/ + visual-check-report.json
+npm run audit:contrast                  # WCAG AA contrast for every visible text element
+npm run audit:axe                       # axe-core WCAG 2.1/2.2 A+AA audit
 ```
 
-Test details are documented in [`TESTING.md`](./TESTING.md).
+Test details and results are documented in [`TESTING.md`](./TESTING.md).
 
 ## 5. Enable GitHub Pages
 

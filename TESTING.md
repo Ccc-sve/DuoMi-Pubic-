@@ -72,7 +72,57 @@ The audit found and fixed three real issues during development: the desktop
 navbar overflowed at 1280 px (links tightened), and several inline text links
 were below the 24 px touch target (padding added).
 
-## 5. Remaining manual checks (for the team — not yet performed)
+The GitHub Actions deployment was also run on the real repository and the
+published Pages URL was verified (HTTP 200 for the page and its assets).
+
+## 5. Accessibility audits (performed — WCAG 2.1 / 2.2 AA)
+
+Two dedicated scripts check the course's accessibility requirements. Both run
+against the production build in real Chromium on all seven pages, desktop
+(1280×800) and mobile (390×844), plus the interaction states (recommendation
+result, product modal, cart drawer, checkout, contact errors, mobile menu).
+
+### 5a. Colour contrast — `pnpm run audit:contrast`
+
+`scripts/contrast-audit.mjs` computes the real contrast ratio of **every
+visible text element** (walking ancestor backgrounds and gradient layers).
+Result after fixes: **0 failures** (normal text ≥ 4.5:1, large text ≥ 3:1).
+
+The audit initially found 23 real shortfalls, all fixed by darkening the
+text-colour tokens (recorded for the report):
+
+| Problem found | Before | After |
+| --- | --- | --- |
+| Muted grey text (taglines, hints, counts) on white / light grey | 4.46 / 4.22 | 5.30 / 5.01 |
+| Blue small text (kickers, FAQ categories, chips) on light blue | 4.00 – 4.39 | 4.75 – 5.20 |
+| Orange small text (Simulated example chip, budget warning) on pale orange | 3.14 | 5.16 |
+| Orange slogan on hero background | 3.02 | 4.85 |
+| Star decorations / "not included" dash | 1.95 – 2.15 | 5.3+ (inherit / muted) |
+| White initials on member avatar gradient | 3.63 | 7.75 |
+
+### 5b. axe-core — `pnpm run audit:axe`
+
+`scripts/axe-audit.mjs` runs the axe-core engine with the WCAG 2.0/2.1/2.2
+A + AA rule tags. Result: **0 violations**.
+
+Fixed from the axe findings:
+
+- **WCAG 2.5.3 Label in Name** — footer logo link and reviews buttons had
+  aria-labels that did not contain their visible text; corrected/removed.
+- **aria-prohibited-attr** — the photo strip had an `aria-label` on a plain
+  div; now `role="group"`. The comparison-table "—" cells previously carried
+  `aria-label` on a span; they now read "Not included" to screen readers via
+  visually-hidden text while still showing "—" visually.
+
+axe's only "incomplete" items are colour-contrast checks on gradient
+backgrounds, which the contrast audit above evaluates directly (0 failures).
+
+Content is never conveyed by colour alone: the recommended model carries the
+text label "Best Match for You", the budget warning reads "Above your budget",
+feature cells say "Included" / "Not included", active navigation uses
+`aria-current`, and inline links in paragraphs are underlined.
+
+## 6. Remaining manual checks (for the team — not yet performed)
 
 Marked honestly so nothing is overclaimed:
 
@@ -81,10 +131,8 @@ Marked honestly so nothing is overclaimed:
 - [ ] Full screen-reader walkthrough (NVDA/VoiceOver).
 - [ ] Keyboard-only pass on a real browser (the automated tests cover
       ARIA states and the interactions; a human pass is still worthwhile).
-- [ ] Run the GitHub Actions deployment once on the real repository and
-      confirm the Pages URL.
 
-## 6. Known limitations (by design)
+## 7. Known limitations (by design)
 
 - The checkout and contact form do not contact a backend — they are clearly
   labelled demonstrations and never request payment details.

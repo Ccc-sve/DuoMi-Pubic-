@@ -12,7 +12,7 @@ export function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <Link to="/" aria-label="DUOMI home">
+            <Link to="/">
               <Logo light />
             </Link>
             <p>

@@ -72,7 +72,11 @@ export function Reviews() {
                     <span className="reco__label">
                       <span aria-hidden="true">★</span> {label}
                     </span>
-                    <Link to="/compare" className="reco__link">
+                    <Link
+                      to="/compare"
+                      className="reco__link"
+                      aria-label={`Compare ${product.name} with the other models`}
+                    >
                       Compare <Icon name="arrowRight" size={14} />
                     </Link>
                   </div>
@@ -110,7 +114,12 @@ export function Reviews() {
                     Based on {data.count} simulated review{data.count === 1 ? '' : 's'}
                   </p>
                   <p className="rating-card__price">{formatRM(product.price)}</p>
-                  <Link to="/products" state={{ highlight: product.id }} className="btn btn-outline btn-sm">
+                  <Link
+                    to="/products"
+                    state={{ highlight: product.id }}
+                    className="btn btn-outline btn-sm"
+                    aria-label={`View product: ${product.name}`}
+                  >
                     View product
                   </Link>
                 </div>

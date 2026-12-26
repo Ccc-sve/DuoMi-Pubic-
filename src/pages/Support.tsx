@@ -155,7 +155,7 @@ export function Support() {
             ))}
           </div>
 
-          <div className="photo-strip" aria-label="Real robot vacuums up close">
+          <div className="photo-strip" role="group" aria-label="Real robot vacuums up close">
             <figure className="photo-strip__item">
               <img
                 src="./images/photo-dock.jpg"

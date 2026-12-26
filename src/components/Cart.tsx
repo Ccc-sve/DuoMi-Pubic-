@@ -177,7 +177,6 @@ export function Cart() {
                     type="button"
                     className="cart__clear-all"
                     onClick={clearCart}
-                    aria-label="Remove all items from cart"
                   >
                     <Icon name="trash" size={14} />
                     Clear cart

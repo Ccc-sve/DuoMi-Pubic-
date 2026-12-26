@@ -62,8 +62,9 @@ export function ComparisonTable({ highlightedId }: ComparisonTableProps) {
                   return (
                     <td key={product.id} className={highlighted ? 'is-highlighted' : undefined}>
                       {value === '—' ? (
-                        <span className="cmp__no" aria-label="Not included">
-                          —
+                        <span className="cmp__no">
+                          <span aria-hidden="true">—</span>
+                          <span className="visually-hidden">Not included</span>
                         </span>
                       ) : value === 'Yes' || value === 'Yes (AI)' ? (
                         <span className="cmp__yes">

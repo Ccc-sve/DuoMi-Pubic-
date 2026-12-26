@@ -129,7 +129,7 @@ describe('shopping flow — add to cart, adjust quantity, simulated checkout', (
     expect(within(drawer).getByText('DUOMI LITE')).toBeInTheDocument();
     expect(within(drawer).getByText('DUOMI PRO')).toBeInTheDocument();
 
-    await user.click(within(drawer).getByRole('button', { name: 'Remove all items from cart' }));
+    await user.click(within(drawer).getByRole('button', { name: 'Clear cart' }));
     expect(within(drawer).getByText('Your cart is empty.')).toBeInTheDocument();
 
     await user.click(within(drawer).getByRole('button', { name: 'Close cart' }));

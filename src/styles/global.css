@@ -14,14 +14,14 @@
   --navy-700: #16406f;
   --navy-600: #1b548f;
 
-  --blue-600: #1f6feb;
+  --blue-600: #1a63d8;
   --blue-500: #2e86f0;
   --blue-400: #5fa8f5;
   --blue-200: #b9d7f8;
   --blue-100: #e3f0fc;
   --blue-50: #f2f8fe;
 
-  --orange-600: #c77700;
+  --orange-600: #8f5200;
   --orange-500: #f59e0b;
   --orange-400: #ffb547;
   --orange-100: #fef3dc;
@@ -30,7 +30,7 @@
 
   --ink: #10233a;
   --ink-soft: #42556c;
-  --muted: #67798f;
+  --muted: #5b6d84;
   --line: #dfe8f2;
   --surface: #ffffff;
   --bg: #f6f9fc;
@@ -426,7 +426,7 @@ button {
 }
 
 .match-label span[aria-hidden] {
-  color: var(--orange-500);
+  color: inherit;
 }
 
 /* ------------------------------ announcement & navbar ------------------------------ */
@@ -679,11 +679,11 @@ button {
 }
 
 .hero__copy .kicker {
-  color: var(--blue-600);
+  color: var(--navy-700);
 }
 
 .hero__accent {
-  color: var(--blue-500);
+  color: var(--blue-600);
 }
 
 .hero__slogan {
@@ -1579,6 +1579,11 @@ button {
   box-shadow: 0 0 0 3px rgba(47, 134, 240, 0.2);
 }
 
+.input::placeholder {
+  color: #6c7e93;
+  opacity: 1;
+}
+
 .input[aria-invalid='true'] {
   border-color: var(--danger);
 }
@@ -1724,7 +1729,7 @@ select.input {
 }
 
 .search-box input::placeholder {
-  color: #9fb0c2;
+  color: #6c7e93;
 }
 
 .filter-options {
@@ -2335,7 +2340,8 @@ select.input {
 }
 
 .cmp__no {
-  color: #a8b8c9;
+  position: relative;
+  color: var(--muted);
   font-size: 1.1rem;
 }
 
@@ -2633,7 +2639,7 @@ select.input {
 }
 
 .reco__label span {
-  color: var(--orange-500);
+  color: var(--orange-600);
 }
 
 .reco__link {
@@ -2747,6 +2753,14 @@ select.input {
   display: inline-block;
   padding: 3px 2px;
   margin: -3px -2px;
+}
+
+/* Inline links inside running text are underlined, so they never rely on
+   colour alone to be recognised as links (WCAG 1.4.1). */
+.photo-strip__item figcaption a,
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .review-cta {
@@ -3105,7 +3119,7 @@ select.input {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: linear-gradient(140deg, var(--blue-500), var(--navy-700));
+  background: linear-gradient(140deg, #1b548f, var(--navy-900));
   color: #fff;
   font-weight: 800;
   font-size: 1.05rem;
