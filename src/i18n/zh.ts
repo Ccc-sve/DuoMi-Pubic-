@@ -41,7 +41,7 @@ export const zh: Record<string, string | string[]> = {
   'social.youtube': 'Duomi 的 YouTube',
 
   'home.hero.kicker': '地板干干净净，晚上自由自在。',
-  'home.hero.title': '更聪明的家，从 Duomi 开始。',
+  'home.hero.title': '更智能的家，从 Duomi 开始。',
   'home.hero.lede': '找到适合你家、也适合你预算的那一台。',
   'home.hero.ctaProducts': '看看产品',
   'home.hero.ctaCompare': '对比型号',

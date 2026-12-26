@@ -49,7 +49,7 @@ describe('navigation — every main link opens its page', () => {
 
     await user.click(screen.getByRole('button', { name: '中文' }));
     expect(
-      screen.getByRole('heading', { level: 1, name: '更聪明的家，从 Duomi 开始。' })
+      screen.getByRole('heading', { level: 1, name: '更智能的家，从 Duomi 开始。' })
     ).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: '产品' }).length).toBeGreaterThan(0);
 
