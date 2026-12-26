@@ -893,24 +893,12 @@ button {
   padding-inline: 12px;
 }
 
-/* rating stars */
+/* rating stars — each star is drawn individually with its own clip path */
 .rating {
-  position: relative;
   display: inline-flex;
-  color: #c3d2e2;
-}
-
-.rating__base {
-  display: inline-flex;
-}
-
-.rating__fill {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  overflow: hidden;
-  color: var(--orange-500);
-  white-space: nowrap;
+  align-items: center;
+  gap: 1px;
+  color: var(--orange-600);
 }
 
 /* ------------------------------ product modal ------------------------------ */
